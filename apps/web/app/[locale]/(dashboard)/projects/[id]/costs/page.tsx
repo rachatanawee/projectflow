@@ -17,14 +17,13 @@ export default function CostsPage() {
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
+    async function loadData() {
+      const data = await mockProjectsAPI.get(projectId)
+      setProject(data)
+      setIsLoading(false)
+    }
     loadData()
   }, [projectId])
-
-  async function loadData() {
-    const data = await mockProjectsAPI.get(projectId)
-    setProject(data)
-    setIsLoading(false)
-  }
 
   const costData = mockChartData.costTrends()
   const workloadData = mockChartData.workloadDistribution()

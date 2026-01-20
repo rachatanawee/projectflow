@@ -18,20 +18,18 @@ export default function ProjectsPage() {
   const [searchQuery, setSearchQuery] = useState('')
 
   useEffect(() => {
-    // Load projects
+    async function loadProjects() {
+      try {
+        const data = await mockProjectsAPI.list()
+        setProjects(data)
+      } catch (error) {
+        toast.error('Failed to load projects')
+      } finally {
+        setIsLoading(false)
+      }
+    }
     loadProjects()
   }, [])
-
-  async function loadProjects() {
-    try {
-      const data = await mockProjectsAPI.list()
-      setProjects(data)
-    } catch (error) {
-      toast.error('Failed to load projects')
-    } finally {
-      setIsLoading(false)
-    }
-  }
 
   const filteredProjects = projects.filter(p => 
     p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||

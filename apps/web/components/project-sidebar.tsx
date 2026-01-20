@@ -44,6 +44,7 @@ export function ProjectSidebar({ collapsed, onToggle, projectId }: ProjectSideba
   }
 
   const menuItems = projectId ? [
+    { href: `/${locale}/projects`, icon: GitBranch, label: '← All Projects', isBack: true },
     { href: `/${locale}/projects/${projectId}/dashboard`, icon: LayoutDashboard, label: 'Dashboard' },
     { href: `/${locale}/projects/${projectId}/tasks`, icon: ListTodo, label: 'Tasks' },
     { href: `/${locale}/projects/${projectId}/gantt`, icon: Calendar, label: 'Gantt Chart' },
@@ -87,23 +88,29 @@ export function ProjectSidebar({ collapsed, onToggle, projectId }: ProjectSideba
 
       {/* Navigation */}
       <nav className="flex-1 space-y-1 p-2 overflow-y-auto">
-        {menuItems.map((item) => {
+        {menuItems.map((item, index) => {
           const Icon = item.icon
           const isActive = pathname === item.href || pathname.startsWith(item.href + '/')
+          const isBackButton = (item as any).isBack
           
           return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`flex items-center gap-3 px-3 py-2.5 text-sm font-medium transition-all duration-200 rounded-lg ${
-                isActive
-                  ? 'bg-purple-100 text-purple-700'
-                  : 'text-gray-700 hover:bg-gray-100'
-              } ${collapsed ? 'justify-center' : ''}`}
-            >
-              <Icon className="h-5 w-5 flex-shrink-0" />
-              {!collapsed && <span>{item.label}</span>}
-            </Link>
+            <div key={item.href}>
+              {isBackButton && <div className="border-b my-2"></div>}
+              <Link
+                href={item.href}
+                className={`flex items-center gap-3 px-3 py-2.5 text-sm font-medium transition-all duration-200 rounded-lg ${
+                  isActive
+                    ? 'bg-purple-100 text-purple-700'
+                    : isBackButton
+                    ? 'text-gray-600 hover:bg-gray-50 border border-gray-200'
+                    : 'text-gray-700 hover:bg-gray-100'
+                } ${collapsed ? 'justify-center' : ''}`}
+              >
+                <Icon className="h-5 w-5 flex-shrink-0" />
+                {!collapsed && <span>{item.label}</span>}
+              </Link>
+              {isBackButton && <div className="border-b my-2"></div>}
+            </div>
           )
         })}
       </nav>

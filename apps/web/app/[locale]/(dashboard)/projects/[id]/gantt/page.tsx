@@ -23,19 +23,18 @@ export default function GanttPage() {
   const [currentMonth, setCurrentMonth] = useState(new Date())
 
   useEffect(() => {
+    async function loadTasks() {
+      try {
+        const data = await mockTasksAPI.list(projectId)
+        setTasks(data)
+      } catch (error) {
+        toast.error('Failed to load tasks')
+      } finally {
+        setIsLoading(false)
+      }
+    }
     loadTasks()
   }, [projectId])
-
-  async function loadTasks() {
-    try {
-      const data = await mockTasksAPI.list(projectId)
-      setTasks(data)
-    } catch (error) {
-      toast.error('Failed to load tasks')
-    } finally {
-      setIsLoading(false)
-    }
-  }
 
   // Generate calendar days for current month
   const getDaysInMonth = () => {

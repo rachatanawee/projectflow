@@ -33,19 +33,18 @@ export default function TasksPage() {
   const [priorityFilter, setPriorityFilter] = useState<string>('all')
 
   useEffect(() => {
+    async function loadTasks() {
+      try {
+        const data = await mockTasksAPI.list(projectId)
+        setTasks(data)
+      } catch (error) {
+        toast.error('Failed to load tasks')
+      } finally {
+        setIsLoading(false)
+      }
+    }
     loadTasks()
   }, [projectId])
-
-  async function loadTasks() {
-    try {
-      const data = await mockTasksAPI.list(projectId)
-      setTasks(data)
-    } catch (error) {
-      toast.error('Failed to load tasks')
-    } finally {
-      setIsLoading(false)
-    }
-  }
 
   const filteredTasks = tasks.filter(task => {
     const matchesSearch = task.title.toLowerCase().includes(searchQuery.toLowerCase()) ||

@@ -23,23 +23,22 @@ export default function ProjectDashboardPage() {
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
+    async function loadData() {
+      try {
+        const [projectData, tasksData] = await Promise.all([
+          mockProjectsAPI.get(projectId),
+          mockTasksAPI.list(projectId)
+        ])
+        setProject(projectData)
+        setTasks(tasksData)
+      } catch (error) {
+        toast.error('Failed to load project data')
+      } finally {
+        setIsLoading(false)
+      }
+    }
     loadData()
   }, [projectId])
-
-  async function loadData() {
-    try {
-      const [projectData, tasksData] = await Promise.all([
-        mockProjectsAPI.get(projectId),
-        mockTasksAPI.list(projectId)
-      ])
-      setProject(projectData)
-      setTasks(tasksData)
-    } catch (error) {
-      toast.error('Failed to load project data')
-    } finally {
-      setIsLoading(false)
-    }
-  }
 
   if (isLoading) {
     return (
