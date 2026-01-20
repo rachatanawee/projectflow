@@ -1,6 +1,5 @@
 'use client'
 
-import { useEffect, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { ProjectLayout } from '@/components/project-layout'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -13,12 +12,6 @@ export default function AcceptancePage() {
   const params = useParams()
   const router = useRouter()
   const projectId = params.id as string
-  
-  const [isLoading, setIsLoading] = useState(true)
-
-  useEffect(() => {
-    setTimeout(() => setIsLoading(false), 500)
-  }, [projectId])
 
   const requirements = mockRequirements.filter(r => r.projectId === projectId)
   const totalCriteria = requirements.reduce((sum, r) => sum + r.acceptanceCriteria.length, 0)
@@ -33,19 +26,6 @@ export default function AcceptancePage() {
       case 'failed': return <XCircle className="h-4 w-4 text-red-500" />
       default: return <div className="h-4 w-4 border-2 rounded-full" />
     }
-  }
-
-  if (isLoading) {
-    return (
-      <ProjectLayout projectId={projectId}>
-        <div className="flex items-center justify-center min-h-screen">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto mb-4"></div>
-            <p className="text-gray-600">Loading acceptance criteria...</p>
-          </div>
-        </div>
-      </ProjectLayout>
-    )
   }
 
   return (

@@ -1,6 +1,5 @@
 'use client'
 
-import { useEffect, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { ProjectLayout } from '@/components/project-layout'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
@@ -11,12 +10,6 @@ export default function AIToolsPage() {
   const params = useParams()
   const router = useRouter()
   const projectId = params.id as string
-  
-  const [isLoading, setIsLoading] = useState(true)
-
-  useEffect(() => {
-    setTimeout(() => setIsLoading(false), 500)
-  }, [projectId])
 
   const aiTools = [
     {
@@ -44,19 +37,6 @@ export default function AIToolsPage() {
       color: 'bg-orange-100 text-orange-600'
     }
   ]
-
-  if (isLoading) {
-    return (
-      <ProjectLayout projectId={projectId}>
-        <div className="flex items-center justify-center min-h-screen">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto mb-4"></div>
-            <p className="text-gray-600">Loading AI tools...</p>
-          </div>
-        </div>
-      </ProjectLayout>
-    )
-  }
 
   return (
     <ProjectLayout projectId={projectId}>

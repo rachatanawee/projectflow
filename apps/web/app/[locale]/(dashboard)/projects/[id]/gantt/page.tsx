@@ -18,7 +18,6 @@ export default function GanttPage() {
   const projectId = params.id as string
   
   const [tasks, setTasks] = useState<MockTask[]>([])
-  const [isLoading, setIsLoading] = useState(true)
   const [zoom, setZoom] = useState(1)
   const [currentMonth, setCurrentMonth] = useState(new Date())
 
@@ -29,8 +28,6 @@ export default function GanttPage() {
         setTasks(data)
       } catch (error) {
         toast.error('Failed to load tasks')
-      } finally {
-        setIsLoading(false)
       }
     }
     loadTasks()
@@ -81,19 +78,6 @@ export default function GanttPage() {
 
   const scheduledTasks = tasks.filter(t => t.startDate && t.dueDate)
   const unscheduledTasks = tasks.filter(t => !t.startDate || !t.dueDate)
-
-  if (isLoading) {
-    return (
-      <ProjectLayout projectId={projectId}>
-        <div className="flex items-center justify-center min-h-screen">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto mb-4"></div>
-            <p className="text-gray-600">Loading Gantt chart...</p>
-          </div>
-        </div>
-      </ProjectLayout>
-    )
-  }
 
   return (
     <ProjectLayout projectId={projectId}>

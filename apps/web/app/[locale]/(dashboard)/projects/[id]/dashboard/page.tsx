@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -22,7 +22,8 @@ export default function ProjectDashboardPage() {
   const [tasks, setTasks] = useState<MockTask[]>([])
   const [isLoading, setIsLoading] = useState(true)
 
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
+    setIsLoading(true)
     try {
       const [projectData, tasksData] = await Promise.all([
         mockProjectsAPI.get(projectId),
@@ -35,11 +36,11 @@ export default function ProjectDashboardPage() {
     } finally {
       setIsLoading(false)
     }
-  }
+  }, [projectId])
 
   useEffect(() => {
     loadData()
-  }, [projectId])
+  }, [loadData])
 
   if (isLoading) {
     return (

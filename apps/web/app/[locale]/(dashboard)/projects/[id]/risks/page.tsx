@@ -1,6 +1,5 @@
 'use client'
 
-import { useEffect, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { ProjectLayout } from '@/components/project-layout'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -13,12 +12,6 @@ export default function RisksPage() {
   const params = useParams()
   const router = useRouter()
   const projectId = params.id as string
-  
-  const [isLoading, setIsLoading] = useState(true)
-
-  useEffect(() => {
-    setTimeout(() => setIsLoading(false), 500)
-  }, [projectId])
 
   const risks = mockRisks.filter(r => r.projectId === projectId)
 
@@ -37,19 +30,6 @@ export default function RisksPage() {
     if (score >= 10) return { label: 'High', color: 'bg-orange-500' }
     if (score >= 5) return { label: 'Medium', color: 'bg-yellow-500' }
     return { label: 'Low', color: 'bg-green-500' }
-  }
-
-  if (isLoading) {
-    return (
-      <ProjectLayout projectId={projectId}>
-        <div className="flex items-center justify-center min-h-screen">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto mb-4"></div>
-            <p className="text-gray-600">Loading risks...</p>
-          </div>
-        </div>
-      </ProjectLayout>
-    )
   }
 
   return (

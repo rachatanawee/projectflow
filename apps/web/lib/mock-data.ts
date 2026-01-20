@@ -200,6 +200,7 @@ export const mockProjects: MockProject[] = [
 ]
 
 export const mockTasks: MockTask[] = [
+  // Phase 1 - Foundation (Week 1-2)
   {
     id: '1',
     projectId: '1',
@@ -211,8 +212,8 @@ export const mockTasks: MockTask[] = [
     assigneeName: 'John Doe',
     labels: ['backend', 'security'],
     milestone: 'Phase 1',
-    dueDate: '2024-02-15',
-    startDate: '2024-02-01',
+    dueDate: '2025-01-15',
+    startDate: '2025-01-08',
     timeEstimate: 16,
     timeSpent: 14,
     epicId: '1',
@@ -223,32 +224,34 @@ export const mockTasks: MockTask[] = [
     projectId: '1',
     title: 'Design Dashboard UI',
     description: 'Create responsive dashboard with charts and metrics',
-    status: 'in_progress',
+    status: 'done',
     priority: 'high',
     assignee: '2',
     assigneeName: 'Jane Smith',
     labels: ['frontend', 'ui'],
     milestone: 'Phase 1',
-    dueDate: '2024-02-20',
-    startDate: '2024-02-10',
+    dueDate: '2025-01-20',
+    startDate: '2025-01-10',
     timeEstimate: 24,
-    timeSpent: 12,
+    timeSpent: 22,
     epicId: '1'
   },
   {
     id: '3',
     projectId: '1',
-    title: 'Implement Payment Gateway',
-    description: 'Integrate Stripe payment processing',
-    status: 'todo',
+    title: 'Setup Database Schema',
+    description: 'Design and implement PostgreSQL database schema',
+    status: 'done',
     priority: 'critical',
-    assignee: '3',
-    assigneeName: 'Bob Wilson',
-    labels: ['backend', 'payment'],
-    milestone: 'Phase 2',
-    dueDate: '2024-03-01',
-    timeEstimate: 32,
-    epicId: '2'
+    assignee: '1',
+    assigneeName: 'John Doe',
+    labels: ['backend', 'database'],
+    milestone: 'Phase 1',
+    dueDate: '2025-01-12',
+    startDate: '2025-01-08',
+    timeEstimate: 12,
+    timeSpent: 10,
+    epicId: '1'
   },
   {
     id: '4',
@@ -261,13 +264,141 @@ export const mockTasks: MockTask[] = [
     assigneeName: 'Alice Johnson',
     labels: ['devops', 'ci-cd'],
     milestone: 'Phase 1',
-    dueDate: '2024-02-18',
-    startDate: '2024-02-08',
+    dueDate: '2025-01-25',
+    startDate: '2025-01-18',
     timeEstimate: 16,
     timeSpent: 8
   },
+  
+  // Phase 2 - Core Features (Week 3-4)
   {
     id: '5',
+    projectId: '1',
+    title: 'Implement User Management',
+    description: 'CRUD operations for user accounts and profiles',
+    status: 'in_progress',
+    priority: 'high',
+    assignee: '1',
+    assigneeName: 'John Doe',
+    labels: ['backend', 'users'],
+    milestone: 'Phase 2',
+    dueDate: '2025-01-30',
+    startDate: '2025-01-22',
+    timeEstimate: 20,
+    timeSpent: 12
+  },
+  {
+    id: '6',
+    projectId: '1',
+    title: 'Build Project List View',
+    description: 'Create project listing with search and filters',
+    status: 'in_progress',
+    priority: 'high',
+    assignee: '2',
+    assigneeName: 'Jane Smith',
+    labels: ['frontend', 'ui'],
+    milestone: 'Phase 2',
+    dueDate: '2025-02-02',
+    startDate: '2025-01-25',
+    timeEstimate: 16,
+    timeSpent: 6
+  },
+  {
+    id: '7',
+    projectId: '1',
+    title: 'Implement Task Management',
+    description: 'Create, update, delete tasks with status tracking',
+    status: 'todo',
+    priority: 'high',
+    assignee: '3',
+    assigneeName: 'Bob Wilson',
+    labels: ['backend', 'tasks'],
+    milestone: 'Phase 2',
+    dueDate: '2025-02-05',
+    startDate: '2025-01-29',
+    timeEstimate: 24
+  },
+  {
+    id: '8',
+    projectId: '1',
+    title: 'Design Task Board UI',
+    description: 'Kanban-style task board with drag and drop',
+    status: 'todo',
+    priority: 'medium',
+    assignee: '2',
+    assigneeName: 'Jane Smith',
+    labels: ['frontend', 'ui'],
+    milestone: 'Phase 2',
+    dueDate: '2025-02-08',
+    startDate: '2025-02-03',
+    timeEstimate: 20
+  },
+  
+  // Phase 3 - Advanced Features (Week 5-6)
+  {
+    id: '9',
+    projectId: '1',
+    title: 'Implement Payment Gateway',
+    description: 'Integrate Stripe payment processing',
+    status: 'todo',
+    priority: 'critical',
+    assignee: '3',
+    assigneeName: 'Bob Wilson',
+    labels: ['backend', 'payment'],
+    milestone: 'Phase 3',
+    dueDate: '2025-02-15',
+    startDate: '2025-02-08',
+    timeEstimate: 32
+  },
+  {
+    id: '10',
+    projectId: '1',
+    title: 'Build Gantt Chart View',
+    description: 'Interactive Gantt chart for project timeline',
+    status: 'todo',
+    priority: 'medium',
+    assignee: '2',
+    assigneeName: 'Jane Smith',
+    labels: ['frontend', 'charts'],
+    milestone: 'Phase 3',
+    dueDate: '2025-02-18',
+    startDate: '2025-02-10',
+    timeEstimate: 28
+  },
+  {
+    id: '11',
+    projectId: '1',
+    title: 'Implement Real-time Notifications',
+    description: 'WebSocket-based real-time notifications',
+    status: 'todo',
+    priority: 'medium',
+    assignee: '1',
+    assigneeName: 'John Doe',
+    labels: ['backend', 'websocket'],
+    milestone: 'Phase 3',
+    dueDate: '2025-02-20',
+    startDate: '2025-02-12',
+    timeEstimate: 24
+  },
+  {
+    id: '12',
+    projectId: '1',
+    title: 'Add File Upload System',
+    description: 'Support for file attachments and document management',
+    status: 'todo',
+    priority: 'medium',
+    assignee: '3',
+    assigneeName: 'Bob Wilson',
+    labels: ['backend', 'storage'],
+    milestone: 'Phase 3',
+    dueDate: '2025-02-22',
+    startDate: '2025-02-15',
+    timeEstimate: 20
+  },
+  
+  // Phase 4 - Polish & Testing (Week 7-8)
+  {
+    id: '13',
     projectId: '1',
     title: 'Write API Documentation',
     description: 'Create comprehensive API documentation with examples',
@@ -276,9 +407,85 @@ export const mockTasks: MockTask[] = [
     assignee: '5',
     assigneeName: 'Charlie Brown',
     labels: ['documentation'],
-    milestone: 'Phase 2',
-    dueDate: '2024-03-10',
-    timeEstimate: 12
+    milestone: 'Phase 4',
+    dueDate: '2025-02-28',
+    startDate: '2025-02-20',
+    timeEstimate: 16
+  },
+  {
+    id: '14',
+    projectId: '1',
+    title: 'Implement Unit Tests',
+    description: 'Write comprehensive unit tests for all modules',
+    status: 'todo',
+    priority: 'high',
+    assignee: '4',
+    assigneeName: 'Alice Johnson',
+    labels: ['testing', 'quality'],
+    milestone: 'Phase 4',
+    dueDate: '2025-03-05',
+    startDate: '2025-02-24',
+    timeEstimate: 32
+  },
+  {
+    id: '15',
+    projectId: '1',
+    title: 'Performance Optimization',
+    description: 'Optimize database queries and frontend rendering',
+    status: 'todo',
+    priority: 'medium',
+    assignee: '1',
+    assigneeName: 'John Doe',
+    labels: ['performance', 'optimization'],
+    milestone: 'Phase 4',
+    dueDate: '2025-03-08',
+    startDate: '2025-03-01',
+    timeEstimate: 24
+  },
+  {
+    id: '16',
+    projectId: '1',
+    title: 'Security Audit',
+    description: 'Conduct security review and penetration testing',
+    status: 'todo',
+    priority: 'critical',
+    assignee: '4',
+    assigneeName: 'Alice Johnson',
+    labels: ['security', 'testing'],
+    milestone: 'Phase 4',
+    dueDate: '2025-03-12',
+    startDate: '2025-03-05',
+    timeEstimate: 20
+  },
+  {
+    id: '17',
+    projectId: '1',
+    title: 'User Acceptance Testing',
+    description: 'Conduct UAT with stakeholders',
+    status: 'todo',
+    priority: 'high',
+    assignee: '5',
+    assigneeName: 'Charlie Brown',
+    labels: ['testing', 'uat'],
+    milestone: 'Phase 4',
+    dueDate: '2025-03-15',
+    startDate: '2025-03-10',
+    timeEstimate: 16
+  },
+  {
+    id: '18',
+    projectId: '1',
+    title: 'Production Deployment',
+    description: 'Deploy to production environment',
+    status: 'todo',
+    priority: 'critical',
+    assignee: '4',
+    assigneeName: 'Alice Johnson',
+    labels: ['deployment', 'production'],
+    milestone: 'Phase 4',
+    dueDate: '2025-03-20',
+    startDate: '2025-03-18',
+    timeEstimate: 8
   },
 ]
 
@@ -424,32 +631,43 @@ export const mockMilestones: MockMilestone[] = [
     projectId: '1',
     title: 'Phase 1: Foundation',
     description: 'Core infrastructure and authentication',
-    dueDate: '2024-02-28',
-    startDate: '2024-02-01',
-    progress: 75,
-    issueCount: 12,
-    completedIssues: 9
+    dueDate: '2025-01-25',
+    startDate: '2025-01-08',
+    progress: 85,
+    issueCount: 4,
+    completedIssues: 3
   },
   {
     id: '2',
     projectId: '1',
-    title: 'Phase 2: Features',
-    description: 'Main features implementation',
-    dueDate: '2024-03-31',
-    startDate: '2024-03-01',
-    progress: 20,
-    issueCount: 25,
-    completedIssues: 5
+    title: 'Phase 2: Core Features',
+    description: 'User management and task system',
+    dueDate: '2025-02-08',
+    startDate: '2025-01-22',
+    progress: 40,
+    issueCount: 4,
+    completedIssues: 1
   },
   {
     id: '3',
     projectId: '1',
-    title: 'Phase 3: Polish',
-    description: 'Testing, optimization, and deployment',
-    dueDate: '2024-04-30',
-    startDate: '2024-04-01',
+    title: 'Phase 3: Advanced Features',
+    description: 'Payment, charts, and real-time features',
+    dueDate: '2025-02-22',
+    startDate: '2025-02-08',
     progress: 0,
-    issueCount: 15,
+    issueCount: 4,
+    completedIssues: 0
+  },
+  {
+    id: '4',
+    projectId: '1',
+    title: 'Phase 4: Launch',
+    description: 'Testing, optimization, and deployment',
+    dueDate: '2025-03-20',
+    startDate: '2025-02-20',
+    progress: 0,
+    issueCount: 6,
     completedIssues: 0
   },
 ]
@@ -533,12 +751,12 @@ export const mockAuth = {
  */
 export const mockProjectsAPI = {
   list: async () => {
-    await delay(600)
+    await delay(100)
     return mockProjects
   },
   
   get: async (id: string) => {
-    await delay(400)
+    await delay(100)
     return mockProjects.find(p => p.id === id) || null
   },
   
@@ -572,7 +790,7 @@ export const mockProjectsAPI = {
  */
 export const mockTasksAPI = {
   list: async (projectId: string) => {
-    await delay(500)
+    await delay(100)
     return mockTasks.filter(t => t.projectId === projectId)
   },
   
