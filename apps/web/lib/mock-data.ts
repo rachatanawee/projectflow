@@ -760,6 +760,10 @@ export const mockProjectsAPI = {
     return mockProjects.find(p => p.id === id) || null
   },
   
+  getSync: (id: string) => {
+    return mockProjects.find(p => p.id === id) || null
+  },
+  
   create: async (data: Partial<MockProject>) => {
     await delay(800)
     return {
@@ -791,6 +795,10 @@ export const mockProjectsAPI = {
 export const mockTasksAPI = {
   list: async (projectId: string) => {
     await delay(100)
+    return mockTasks.filter(t => t.projectId === projectId)
+  },
+  
+  listSync: (projectId: string) => {
     return mockTasks.filter(t => t.projectId === projectId)
   },
   

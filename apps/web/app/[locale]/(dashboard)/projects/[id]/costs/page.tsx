@@ -13,33 +13,10 @@ export default function CostsPage() {
   const router = useRouter()
   const projectId = params.id as string
   
-  const [project, setProject] = useState<any>(null)
-  const [isLoading, setIsLoading] = useState(true)
-
-  useEffect(() => {
-    async function loadData() {
-      const data = await mockProjectsAPI.get(projectId)
-      setProject(data)
-      setIsLoading(false)
-    }
-    loadData()
-  }, [projectId])
+  const project = mockProjectsAPI.getSync(projectId)
 
   const costData = mockChartData.costTrends()
   const workloadData = mockChartData.workloadDistribution()
-
-  if (isLoading) {
-    return (
-      <ProjectLayout projectId={projectId}>
-        <div className="flex items-center justify-center min-h-screen">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto mb-4"></div>
-            <p className="text-gray-600">Loading costs...</p>
-          </div>
-        </div>
-      </ProjectLayout>
-    )
-  }
 
   const budgetPercentage = project ? Math.round((project.spent / project.budget) * 100) : 0
 

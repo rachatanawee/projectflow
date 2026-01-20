@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useCallback } from 'react'
+import { useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -18,42 +18,8 @@ export default function ProjectDashboardPage() {
   const router = useRouter()
   const projectId = params.id as string
   
-  const [project, setProject] = useState<MockProject | null>(null)
-  const [tasks, setTasks] = useState<MockTask[]>([])
-  const [isLoading, setIsLoading] = useState(true)
-
-  const loadData = useCallback(async () => {
-    setIsLoading(true)
-    try {
-      const [projectData, tasksData] = await Promise.all([
-        mockProjectsAPI.get(projectId),
-        mockTasksAPI.list(projectId)
-      ])
-      setProject(projectData)
-      setTasks(tasksData)
-    } catch (error) {
-      toast.error('Failed to load project data')
-    } finally {
-      setIsLoading(false)
-    }
-  }, [projectId])
-
-  useEffect(() => {
-    loadData()
-  }, [loadData])
-
-  if (isLoading) {
-    return (
-      <ProjectLayout projectId={projectId}>
-        <div className="flex items-center justify-center min-h-screen">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto mb-4"></div>
-            <p className="text-gray-600">Loading dashboard...</p>
-          </div>
-        </div>
-      </ProjectLayout>
-    )
-  }
+  const [project] = useState<MockProject | null>(mockProjectsAPI.getSync(projectId))
+  const [tasks] = useState<MockTask[]>(mockTasksAPI.listSync(projectId))
 
   if (!project) {
     return (
@@ -104,7 +70,7 @@ export default function ProjectDashboardPage() {
                 <p className="text-sm text-gray-600">{project.description}</p>
               </div>
             </div>
-            <Button variant="outline" size="sm" onClick={loadData}>
+            <Button variant="outline" size="sm">
               <RefreshCw className="h-4 w-4 mr-2" />
               Refresh
             </Button>

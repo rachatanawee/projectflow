@@ -26,25 +26,10 @@ export default function TasksPage() {
   const router = useRouter()
   const projectId = params.id as string
   
-  const [tasks, setTasks] = useState<MockTask[]>([])
-  const [isLoading, setIsLoading] = useState(true)
+  const [tasks] = useState<MockTask[]>(mockTasksAPI.listSync(projectId))
   const [searchQuery, setSearchQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState<string>('all')
   const [priorityFilter, setPriorityFilter] = useState<string>('all')
-
-  useEffect(() => {
-    async function loadTasks() {
-      try {
-        const data = await mockTasksAPI.list(projectId)
-        setTasks(data)
-      } catch (error) {
-        toast.error('Failed to load tasks')
-      } finally {
-        setIsLoading(false)
-      }
-    }
-    loadTasks()
-  }, [projectId])
 
   const filteredTasks = tasks.filter(task => {
     const matchesSearch = task.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -81,19 +66,6 @@ export default function TasksPage() {
       low: 'bg-gray-100 text-gray-700'
     }
     return variants[priority] || variants.medium
-  }
-
-  if (isLoading) {
-    return (
-      <ProjectLayout projectId={projectId}>
-        <div className="flex items-center justify-center min-h-screen">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto mb-4"></div>
-            <p className="text-gray-600">Loading tasks...</p>
-          </div>
-        </div>
-      </ProjectLayout>
-    )
   }
 
   return (

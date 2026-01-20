@@ -16,17 +16,7 @@ export default function SettingsPage() {
   const router = useRouter()
   const projectId = params.id as string
   
-  const [project, setProject] = useState<any>(null)
-  const [isLoading, setIsLoading] = useState(true)
-
-  useEffect(() => {
-    async function loadData() {
-      const data = await mockProjectsAPI.get(projectId)
-      setProject(data)
-      setIsLoading(false)
-    }
-    loadData()
-  }, [projectId])
+  const project = mockProjectsAPI.getSync(projectId)
 
   if (isLoading) {
     return (
