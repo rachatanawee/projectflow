@@ -17,13 +17,8 @@ export default function CostsPage() {
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
-    const token = localStorage.getItem('mock_token')
-    if (!token) {
-      router.push('/en/login')
-      return
-    }
     loadData()
-  }, [projectId, router])
+  }, [projectId])
 
   async function loadData() {
     const data = await mockProjectsAPI.get(projectId)

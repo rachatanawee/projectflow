@@ -17,13 +17,8 @@ export default function RisksPage() {
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
-    const token = localStorage.getItem('mock_token')
-    if (!token) {
-      router.push('/en/login')
-      return
-    }
     setTimeout(() => setIsLoading(false), 500)
-  }, [projectId, router])
+  }, [projectId])
 
   const risks = mockRisks.filter(r => r.projectId === projectId)
 

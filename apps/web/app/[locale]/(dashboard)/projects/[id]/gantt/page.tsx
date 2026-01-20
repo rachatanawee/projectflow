@@ -23,13 +23,8 @@ export default function GanttPage() {
   const [currentMonth, setCurrentMonth] = useState(new Date())
 
   useEffect(() => {
-    const token = localStorage.getItem('mock_token')
-    if (!token) {
-      router.push('/en/login')
-      return
-    }
     loadTasks()
-  }, [projectId, router])
+  }, [projectId])
 
   async function loadTasks() {
     try {

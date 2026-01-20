@@ -17,13 +17,8 @@ export default function AcceptancePage() {
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
-    const token = localStorage.getItem('mock_token')
-    if (!token) {
-      router.push('/en/login')
-      return
-    }
     setTimeout(() => setIsLoading(false), 500)
-  }, [projectId, router])
+  }, [projectId])
 
   const requirements = mockRequirements.filter(r => r.projectId === projectId)
   const totalCriteria = requirements.reduce((sum, r) => sum + r.acceptanceCriteria.length, 0)

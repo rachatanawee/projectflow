@@ -33,13 +33,8 @@ export default function TasksPage() {
   const [priorityFilter, setPriorityFilter] = useState<string>('all')
 
   useEffect(() => {
-    const token = localStorage.getItem('mock_token')
-    if (!token) {
-      router.push('/en/login')
-      return
-    }
     loadTasks()
-  }, [projectId, router])
+  }, [projectId])
 
   async function loadTasks() {
     try {

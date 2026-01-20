@@ -18,16 +18,9 @@ export default function ProjectsPage() {
   const [searchQuery, setSearchQuery] = useState('')
 
   useEffect(() => {
-    // Check authentication
-    const token = localStorage.getItem('mock_token')
-    if (!token) {
-      router.push('/en/login')
-      return
-    }
-
     // Load projects
     loadProjects()
-  }, [router])
+  }, [])
 
   async function loadProjects() {
     try {
