@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge'
 import { Plus, Search, GitBranch, Users, DollarSign, Calendar } from 'lucide-react'
 import { mockProjectsAPI, type MockProject } from '@/lib/mock-data'
 import { toast } from 'sonner'
+import { ProjectLayout } from '@/components/project-layout'
 
 export default function ProjectsPage() {
   const router = useRouter()
@@ -72,7 +73,8 @@ export default function ProjectsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <ProjectLayout>
+      <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <div className="bg-white border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -196,5 +198,6 @@ export default function ProjectsPage() {
         )}
       </div>
     </div>
+    </ProjectLayout>
   )
 }
