@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useMemo } from 'react'
 import { useParams } from 'next/navigation'
 import { ProjectLayout } from '@/components/project-layout'
 import { Card, CardContent } from '@/components/ui/card'
@@ -97,9 +97,9 @@ export default function GanttPage() {
     return days
   }
 
-  const days = getAllDays()
-  const dayWidth = 40 * zoom
-  const dateRange = getDateRange()
+  const dateRange = useMemo(() => getDateRange(), [tasks])
+  const days = useMemo(() => getAllDays(), [tasks])
+  const dayWidth = useMemo(() => 40 * zoom, [zoom])
 
   // Calculate task position and width
   const getTaskPosition = (task: MockTask) => {
@@ -154,14 +154,16 @@ export default function GanttPage() {
   }
 
   const toggleAllMilestones = () => {
-    if (collapsedMilestones.length === orderedMilestones.length) {
-      // Expand all
-      setCollapsedMilestones([])
-    } else {
-      // Collapse all
-      setCollapsedMilestones([...orderedMilestones])
-    }
+    setCollapsedMilestones(prev => {
+      if (prev.length === orderedMilestones.length) {
+        return []
+      }
+      return [...orderedMilestones]
+    })
   }
+
+  const handleZoomOut = () => setZoom(prev => Math.max(0.5, prev - 0.25))
+  const handleZoomIn = () => setZoom(prev => Math.min(4, prev + 0.25))
 
   const handleGenerateTasks = async () => {
     if (!requirements.trim()) {
@@ -284,7 +286,8 @@ export default function GanttPage() {
             <Button
               variant="outline"
               size="sm"
-              onClick={() => setZoom(Math.max(0.5, zoom - 0.25))}
+              type="button"
+              onClick={handleZoomOut}
               disabled={zoom <= 0.5}
             >
               <ZoomOut className="h-4 w-4" />
@@ -292,8 +295,9 @@ export default function GanttPage() {
             <Button
               variant="outline"
               size="sm"
-              onClick={() => setZoom(Math.min(2, zoom + 0.25))}
-              disabled={zoom >= 2}
+              type="button"
+              onClick={handleZoomIn}
+              disabled={zoom >= 4}
             >
               <ZoomIn className="h-4 w-4" />
             </Button>
@@ -303,6 +307,7 @@ export default function GanttPage() {
             <Button
               variant="outline"
               size="sm"
+              type="button"
               onClick={toggleAllMilestones}
             >
               {collapsedMilestones.length === orderedMilestones.length ? (
@@ -323,145 +328,144 @@ export default function GanttPage() {
         {/* Gantt Chart */}
         <Card>
           <CardContent className="p-0">
-            <div className="overflow-x-auto overflow-y-visible relative">
-              <div className="min-w-max">
-                {/* Timeline Header */}
-                <div className="flex border-b bg-gray-50 sticky top-0 z-20">
-                  <div className="w-64 flex-shrink-0 p-3 border-r font-semibold bg-gray-50 sticky left-0 z-30 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)]">Task</div>
-                  <div className="flex">
-                    {days.map((day, idx) => {
-                      const isFirstOfMonth = day.getDate() === 1
-                      return (
-                        <div
-                          key={idx}
-                          className={`border-r text-center p-2 text-xs ${isFirstOfMonth ? 'border-l-2 border-l-purple-400' : ''}`}
-                          style={{ width: dayWidth }}
-                        >
-                          {isFirstOfMonth && (
-                            <div className="font-bold text-purple-700 mb-1">
-                              {day.toLocaleDateString('en-US', { month: 'short' })}
-                            </div>
-                          )}
-                          <div className="font-semibold">{day.getDate()}</div>
-                          <div className="text-gray-500">
-                            {day.toLocaleDateString('en-US', { weekday: 'short' })}
-                          </div>
-                        </div>
-                      )
-                    })}
-                  </div>
-                </div>
-
-                {/* Milestones */}
-                {mockMilestones.filter(m => m.projectId === projectId).map((milestone) => {
-                  const milestoneDate = new Date(milestone.dueDate)
-                  const firstDay = days[0]
-                  const offset = Math.floor((milestoneDate.getTime() - firstDay.getTime()) / (1000 * 60 * 60 * 24))
-                  
-                  return (
-                    <div key={milestone.id} className="flex border-b bg-purple-50">
-                      <div className="w-64 flex-shrink-0 p-3 border-r bg-purple-50 sticky left-0 z-10 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)]">
-                        <div className="flex items-center gap-2">
-                          <div className="w-3 h-3 bg-purple-600 rounded-full"></div>
-                          <span className="font-semibold text-sm">{milestone.title}</span>
-                        </div>
-                        <div className="text-xs text-gray-600 ml-5">
-                          Due: {new Date(milestone.dueDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
-                        </div>
-                      </div>
-                      <div className="flex-1 relative h-12">
-                        {/* Milestone marker */}
-                        {offset >= 0 && offset < days.length && (
-                          <div 
-                            className="absolute top-0 bottom-0 w-0.5 bg-purple-600" 
-                            style={{ left: offset * dayWidth }}
-                          >
-                            <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 bg-purple-600 rotate-45"></div>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  )
-                })}
-
-                {/* Tasks grouped by milestone */}
-                {orderedMilestones.map((milestoneName) => {
-                  const isCollapsed = collapsedMilestones.includes(milestoneName)
-                  const tasksInMilestone = tasksByMilestone[milestoneName]
-                  
-                  return (
-                    <React.Fragment key={milestoneName}>
-                      {/* Milestone header row */}
-                      <div 
-                        className="flex border-b bg-gray-100 sticky cursor-pointer hover:bg-gray-200 transition-colors" 
-                        style={{ top: '73px', zIndex: 15 }}
-                        onClick={() => toggleMilestone(milestoneName)}
-                      >
-                        <div className="w-64 flex-shrink-0 p-2 border-r flex items-center gap-2 bg-gray-100 sticky left-0 z-20 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)]">
-                          {isCollapsed ? (
-                            <ChevronRight className="h-4 w-4 text-gray-600" />
-                          ) : (
-                            <ChevronDown className="h-4 w-4 text-gray-600" />
-                          )}
-                          <span className="font-semibold text-sm text-gray-700">{milestoneName}</span>
-                          <span className="text-xs text-gray-500">({tasksInMilestone.length})</span>
-                        </div>
-                        <div className="flex-1"></div>
-                      </div>
-                      
-                      {/* Tasks in this milestone */}
-                      {!isCollapsed && tasksInMilestone.map((task) => {
-                        const position = getTaskPosition(task)
-                        if (!position) return null
-
-                        return (
-                          <div key={task.id} className="flex border-b hover:bg-gray-50">
-                            <div className="w-64 flex-shrink-0 p-3 border-r bg-white sticky left-0 z-10 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)]">
-                              <div className="text-sm font-medium truncate">{task.title}</div>
-                              <div className="text-xs text-gray-500">{task.assigneeName}</div>
-                            </div>
-                            <div className="flex-1 relative h-16 p-2">
+            <div className="relative" style={{ height: 'calc(100vh - 300px)' }}>
+              <div className="absolute inset-0 overflow-auto">
+                <table className="w-full border-collapse" style={{ minWidth: 'max-content' }}>
+                  <thead className="sticky top-0 z-30 bg-gray-50">
+                    <tr>
+                      <th className="w-64 p-3 border-r font-semibold text-left sticky left-0 z-40 bg-gray-50 shadow-[4px_0_8px_-2px_rgba(0,0,0,0.15)]">Task</th>
+                      <th className="p-0 border-0">
+                        <div className="flex" style={{ width: days.length * dayWidth }}>
+                          {days.map((day, idx) => {
+                            const isFirstOfMonth = day.getDate() === 1
+                            return (
                               <div
-                                className={`absolute top-1/2 -translate-y-1/2 h-8 rounded ${getStatusColor(task.status)} opacity-80 hover:opacity-100 transition-opacity cursor-pointer`}
-                                style={{
-                                  left: position.left,
-                                  width: position.width
-                                }}
+                                key={idx}
+                                className={`border-r text-center p-2 text-xs ${isFirstOfMonth ? 'border-l-2 border-l-purple-400' : ''}`}
+                                style={{ width: dayWidth }}
                               >
-                                <div className="px-2 py-1 text-white text-xs truncate">
-                                  {task.title}
+                                {isFirstOfMonth && (
+                                  <div className="font-bold text-purple-700 mb-1">
+                                    {day.toLocaleDateString('en-US', { month: 'short' })}
+                                  </div>
+                                )}
+                                <div className="font-semibold">{day.getDate()}</div>
+                                <div className="text-gray-500">
+                                  {day.toLocaleDateString('en-US', { weekday: 'short' })}
                                 </div>
                               </div>
-                            </div>
-                          </div>
-                        )
-                      })}
-                    </React.Fragment>
-                  )
-                })}
+                            )
+                          })}
+                        </div>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
 
-                {/* Unscheduled Tasks Section */}
-                {unscheduledTasks.length > 0 && (
-                  <>
-                    <div className="flex border-b bg-gray-100">
-                      <div className="w-64 flex-shrink-0 p-3 border-r font-semibold bg-gray-100 sticky left-0 z-10 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)]">
-                        Unscheduled Tasks
-                      </div>
-                      <div className="flex-1"></div>
-                    </div>
-                    {unscheduledTasks.map((task) => (
-                      <div key={task.id} className="flex border-b hover:bg-gray-50">
-                        <div className="w-64 flex-shrink-0 p-3 border-r bg-white sticky left-0 z-10 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)]">
-                          <div className="text-sm font-medium truncate">{task.title}</div>
-                          <div className="text-xs text-gray-500">{task.assigneeName || 'Unassigned'}</div>
-                        </div>
-                        <div className="flex-1 p-3">
-                          <Badge variant="outline" className="text-xs">No dates set</Badge>
-                        </div>
-                      </div>
-                    ))}
-                  </>
-                )}
+                    {/* Milestones */}
+                    {mockMilestones.filter(m => m.projectId === projectId).map((milestone) => {
+                      const milestoneDate = new Date(milestone.dueDate)
+                      const firstDay = days[0]
+                      const offset = Math.floor((milestoneDate.getTime() - firstDay.getTime()) / (1000 * 60 * 60 * 24))
+                      
+                      return (
+                        <tr key={milestone.id} className="border-b bg-purple-50">
+                          <td className="w-64 p-3 border-r bg-purple-50 sticky left-0 z-20 shadow-[4px_0_8px_-2px_rgba(0,0,0,0.15)]">
+                            <div className="flex items-center gap-2">
+                              <div className="w-3 h-3 bg-purple-600 rounded-full"></div>
+                              <span className="font-semibold text-sm">{milestone.title}</span>
+                            </div>
+                            <div className="text-xs text-gray-600 ml-5">
+                              Due: {new Date(milestone.dueDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                            </div>
+                          </td>
+                          <td className="p-0">
+                            <div className="relative h-12" style={{ width: days.length * dayWidth }}>
+                              {offset >= 0 && offset < days.length && (
+                                <div
+                                  className="absolute top-0 bottom-0 w-0.5 bg-purple-600"
+                                  style={{ left: offset * dayWidth }}
+                                >
+                                  <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 bg-purple-600 rotate-45"></div>
+                                </div>
+                              )}
+                            </div>
+                          </td>
+                        </tr>
+                      )
+                    })}
+
+                    {/* Tasks grouped by milestone */}
+                    {orderedMilestones.map((milestoneName) => {
+                      const isCollapsed = collapsedMilestones.includes(milestoneName)
+                      const tasksInMilestone = tasksByMilestone[milestoneName]
+                      
+                      return (
+                        <React.Fragment key={milestoneName}>
+                          <tr className="border-b bg-gray-100 cursor-pointer hover:bg-gray-200" onClick={() => toggleMilestone(milestoneName)}>
+                            <td className="w-64 p-2 border-r bg-gray-100 sticky left-0 z-20 shadow-[4px_0_8px_-2px_rgba(0,0,0,0.15)]">
+                              <div className="flex items-center gap-2">
+                                {isCollapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                                <span className="font-semibold text-sm">{milestoneName}</span>
+                                <span className="text-xs text-gray-500">({tasksInMilestone.length})</span>
+                              </div>
+                            </td>
+                            <td className="p-0">
+                              <div style={{ width: days.length * dayWidth }}></div>
+                            </td>
+                          </tr>
+                          {!isCollapsed && tasksInMilestone.map((task) => {
+                            const position = getTaskPosition(task)
+                            if (!position) return null
+                            return (
+                              <tr key={task.id} className="border-b hover:bg-gray-50">
+                                <td className="w-64 p-3 border-r bg-white sticky left-0 z-20 shadow-[4px_0_8px_-2px_rgba(0,0,0,0.15)]">
+                                  <div className="text-sm font-medium truncate">{task.title}</div>
+                                  <div className="text-xs text-gray-500">{task.assigneeName}</div>
+                                </td>
+                                <td className="p-0">
+                                  <div className="relative h-16 p-2" style={{ width: days.length * dayWidth }}>
+                                    <div
+                                      className={`absolute top-1/2 -translate-y-1/2 h-8 rounded ${getStatusColor(task.status)} opacity-80 hover:opacity-100 transition-opacity cursor-pointer`}
+                                      style={{ left: position.left, width: position.width }}
+                                    >
+                                      <div className="px-2 py-1 text-white text-xs truncate">{task.title}</div>
+                                    </div>
+                                  </div>
+                                </td>
+                              </tr>
+                            )
+                          })}
+                        </React.Fragment>
+                      )
+                    })}
+
+                    {/* Unscheduled Tasks */}
+                    {unscheduledTasks.length > 0 && (
+                      <>
+                        <tr className="border-b bg-gray-100">
+                          <td className="w-64 p-3 border-r font-semibold bg-gray-100 sticky left-0 z-20 shadow-[4px_0_8px_-2px_rgba(0,0,0,0.15)]">
+                            Unscheduled Tasks
+                          </td>
+                          <td className="p-0">
+                            <div style={{ width: days.length * dayWidth }}></div>
+                          </td>
+                        </tr>
+                        {unscheduledTasks.map((task) => (
+                          <tr key={task.id} className="border-b hover:bg-gray-50">
+                            <td className="w-64 p-3 border-r bg-white sticky left-0 z-20 shadow-[4px_0_8px_-2px_rgba(0,0,0,0.15)]">
+                              <div className="text-sm font-medium truncate">{task.title}</div>
+                              <div className="text-xs text-gray-500">{task.assigneeName || 'Unassigned'}</div>
+                            </td>
+                            <td className="p-3">
+                              <Badge variant="outline" className="text-xs">No dates set</Badge>
+                            </td>
+                          </tr>
+                        ))}
+                      </>
+                    )}
+                  </tbody>
+                </table>
               </div>
             </div>
           </CardContent>
