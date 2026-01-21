@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/badge'
 import { 
   BookOpen, Users, FileText, GitBranch, ListTodo, Calendar, 
   CheckSquare, DollarSign, AlertTriangle, Sparkles, ArrowRight,
-  Target, Workflow, BarChart3, Zap, Shield, TrendingUp
+  Target, Workflow, BarChart3, Zap, Shield, TrendingUp, Download
 } from 'lucide-react'
 
 export default function GuidePage() {
@@ -362,6 +362,13 @@ export default function GuidePage() {
                     title: 'Team Collaboration',
                     desc: 'จัดการทีม บทบาท และการกระจาย Workload อย่างมีประสิทธิภาพ',
                     benefits: ['Team Member Management', 'Workload Distribution', 'Performance Tracking']
+                  },
+                  {
+                    icon: Download,
+                    color: 'teal',
+                    title: 'Export SRS Document',
+                    desc: 'Export Requirements เป็นเอกสาร SRS (Software Requirements Specification) ในรูปแบบ MS Word',
+                    benefits: ['Export เป็น MS Word (.docx)', 'Wizard แบบ Step-by-Step', 'ปรับแต่ง Format และเนื้อหาได้', 'เหมาะสำหรับนำเสนอผู้บริหาร']
                   }
                 ].map((feature, idx) => {
                   const Icon = feature.icon
@@ -499,6 +506,10 @@ export default function GuidePage() {
                   {
                     q: 'สามารถ Export รายงานเป็น PDF หรือ Excel ได้ไหม?',
                     a: 'ได้ครับ ระบบรองรับการ Export Dashboard, Gantt Chart, Cost Report และ Risk Report เป็น PDF และ Excel สำหรับนำเสนอผู้บริหารหรือ Stakeholders'
+                  },
+                  {
+                    q: 'Export SRS Document ทำอย่างไร?',
+                    a: 'ไปที่หน้า Requirements แล้วคลิกปุ่ม "Export SRS" ระบบจะพาคุณผ่าน Wizard 4 ขั้นตอน: (1) กรอกข้อมูลเอกสาร (ชื่อ, เวอร์ชัน, ผู้เขียน) (2) เลือกรายการที่ต้องการ Export (Acceptance Criteria, Priority, Category, Epic) (3) Preview เอกสาร (4) Export เป็น MS Word (.docx) เหมาะสำหรับนำเสนอผู้บริหารหรือเก็บเป็นเอกสารอ้างอิง'
                   }
                 ].map((faq, idx) => (
                   <div key={idx} className="border-b border-gray-200 pb-5 last:border-0 last:pb-0">

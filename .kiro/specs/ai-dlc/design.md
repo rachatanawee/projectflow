@@ -369,6 +369,73 @@ interface NotificationService {
 }
 ```
 
+#### 12. SRS Export Service
+
+**Responsibilities:**
+- Generate Software Requirements Specification documents
+- Format requirements in professional document structure
+- Export to MS Word (.docx) format
+- Support customizable templates and sections
+- Include project metadata and revision history
+
+**Interface:**
+```typescript
+interface SRSExportService {
+  exportToWord(projectId: string, options: SRSExportOptions): Promise<Blob>
+  generateSRSContent(projectId: string, requirementIds?: string[]): Promise<SRSDocument>
+  applyTemplate(content: SRSDocument, template: SRSTemplate): Promise<FormattedDocument>
+  createCoverPage(project: Project, metadata: DocumentMetadata): CoverPage
+  createTableOfContents(sections: Section[]): TableOfContents
+  formatRequirements(requirements: Requirement[], groupBy: 'category' | 'priority' | 'status'): FormattedSection[]
+  generateRevisionHistory(projectId: string): RevisionHistory[]
+  createGlossary(terms: GlossaryTerm[]): GlossarySection
+}
+
+interface SRSExportOptions {
+  requirementIds?: string[]  // Export specific requirements only
+  includeAcceptanceCriteria: boolean
+  includeLinkedTasks: boolean
+  includeProgressTracking: boolean
+  groupBy: 'category' | 'priority' | 'status'
+  template?: SRSTemplate
+  metadata: DocumentMetadata
+}
+
+interface SRSDocument {
+  coverPage: CoverPage
+  tableOfContents: TableOfContents
+  introduction: IntroductionSection
+  glossary: GlossarySection
+  requirements: RequirementSection[]
+  revisionHistory: RevisionHistory[]
+}
+
+interface DocumentMetadata {
+  projectName: string
+  version: string
+  date: Date
+  author: string
+  company?: string
+  status: 'Draft' | 'Review' | 'Approved' | 'Final'
+}
+
+interface SRSTemplate {
+  id: string
+  name: string
+  styles: DocumentStyles
+  sections: TemplateSection[]
+  headerFooter: HeaderFooterConfig
+}
+```
+
+**Implementation Notes:**
+- Use `docx` library (npm package) for generating MS Word documents
+- Support IEEE 830-1998 SRS standard structure
+- Apply professional formatting with consistent styles
+- Include hyperlinked table of contents
+- Generate documents server-side for better performance
+- Cache generated documents for quick re-download
+
 ## Data Models
 
 ### Supabase Database Schema

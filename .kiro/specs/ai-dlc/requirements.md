@@ -753,3 +753,28 @@ ProjectFlow is an AI-powered project management web application that integrates 
 6. THE ProjectFlow SHALL display progress percentage in the progress bar
 7. WHEN a requirement has no linked tasks, THE ProjectFlow SHALL not display a progress bar
 8. THE ProjectFlow SHALL use color coding for progress (green for complete, blue for in-progress)
+
+### Requirement 42: SRS Export to MS Word
+
+**User Story:** As a business analyst or project manager, I want to export requirements as a Software Requirements Specification (SRS) document in MS Word format, so that I can share formal documentation with stakeholders and maintain project records.
+
+#### Acceptance Criteria
+
+1. WHEN viewing the requirements page, THE ProjectFlow SHALL display an "Export SRS" button
+2. WHEN a user clicks "Export SRS", THE ProjectFlow SHALL generate a formatted SRS document containing all project requirements
+3. WHEN generating the SRS document, THE ProjectFlow SHALL include a cover page with project name, version, date, and author
+4. WHEN generating the SRS document, THE ProjectFlow SHALL include a table of contents with hyperlinks to sections
+5. WHEN generating the SRS document, THE ProjectFlow SHALL organize requirements by category (Functional, Non-Functional, Technical, Business)
+6. WHEN generating the SRS document, THE ProjectFlow SHALL include for each requirement: ID, title, description, priority (MoSCoW), category, status, and acceptance criteria
+7. WHEN generating the SRS document, THE ProjectFlow SHALL format acceptance criteria as numbered lists under each requirement
+8. WHEN generating the SRS document, THE ProjectFlow SHALL include linked tasks count and progress percentage for each requirement
+9. WHEN generating the SRS document, THE ProjectFlow SHALL apply professional formatting with headers, footers, page numbers, and consistent styling
+10. WHEN generating the SRS document, THE ProjectFlow SHALL include a glossary section with project-specific terms
+11. WHEN generating the SRS document, THE ProjectFlow SHALL include a revision history table showing document versions and changes
+12. THE ProjectFlow SHALL generate the document in .docx format compatible with Microsoft Word 2016 and later
+13. WHEN generation completes, THE ProjectFlow SHALL automatically download the file with naming format: "SRS_{ProjectName}_{Date}.docx"
+14. WHEN generation fails, THE ProjectFlow SHALL display an error message and allow retry
+15. THE ProjectFlow SHALL support exporting all requirements or selected requirements only
+16. WHEN a user selects specific requirements, THE ProjectFlow SHALL include only those requirements in the exported SRS
+17. THE ProjectFlow SHALL include project metadata in the document properties (author, company, subject, keywords)
+18. THE ProjectFlow SHALL support customizable SRS templates with configurable sections and formatting

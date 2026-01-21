@@ -5,7 +5,7 @@ import { useParams } from 'next/navigation'
 import { ProjectLayout } from '@/components/project-layout'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { Sparkles, FileText, Trash2, Plus, Save, ListTodo, ArrowRight, CheckSquare, ChevronLeft, ChevronRight, PlusCircle, Search, GitBranch } from 'lucide-react'
+import { Sparkles, FileText, Trash2, Save, ListTodo, CheckSquare, ChevronLeft, ChevronRight, PlusCircle, Search, GitBranch, Download } from 'lucide-react'
 import { toast } from 'sonner'
 import { useRouter } from 'next/navigation'
 import { Input } from '@/components/ui/input'
@@ -707,6 +707,12 @@ export default function RequirementsPage() {
     }, 1500)
   }
 
+  const handleExportSRS = () => {
+    // Save requirements to localStorage before navigating
+    localStorage.setItem(`requirements_${projectId}`, JSON.stringify(requirements))
+    router.push(`/${locale}/projects/${projectId}/requirements/export`)
+  }
+
   return (
     <ProjectLayout projectId={projectId}>
       <div className="p-6">
@@ -882,10 +888,21 @@ PM: ดีครับ เรามี requirements พื้นฐานแล�
                       {isSyncing ? 'Syncing...' : 'Sync'}
                     </Button>
                     {requirements.length > 0 && (
-                      <Button onClick={() => toast.success('Saved')} className="bg-green-600">
-                        <Save className="h-4 w-4 mr-2" />
-                        Save
-                      </Button>
+                      <>
+                        <Button 
+                          onClick={handleExportSRS} 
+                          size="sm"
+                          variant="outline"
+                          className="border-blue-200 text-blue-700 hover:bg-blue-50"
+                        >
+                          <Download className="h-3 w-3 mr-1" />
+                          Export SRS
+                        </Button>
+                        <Button onClick={() => toast.success('Saved')} size="sm" className="bg-green-600">
+                          <Save className="h-4 w-4 mr-2" />
+                          Save
+                        </Button>
+                      </>
                     )}
                     <Button
                       variant="ghost"
@@ -1007,7 +1024,7 @@ PM: ดีครับ เรามี requirements พื้นฐานแล�
                         value={req.priority}
                         onChange={(e) => {
                           setRequirements(prev => prev.map(r => 
-                            r.id === req.id ? { ...r, priority: e.target.value as any } : r
+                            r.id === req.id ? { ...r, priority: e.target.value as 'must' | 'should' | 'could' | 'wont' } : r
                           ))
                         }}
                         className="flex-1 p-2 border rounded text-sm"
@@ -1024,7 +1041,7 @@ PM: ดีครับ เรามี requirements พื้นฐานแล�
                         value={req.category}
                         onChange={(e) => {
                           setRequirements(prev => prev.map(r => 
-                            r.id === req.id ? { ...r, category: e.target.value as any } : r
+                            r.id === req.id ? { ...r, category: e.target.value as 'functional' | 'non-functional' | 'technical' | 'business' } : r
                           ))
                         }}
                         className="flex-1 p-2 border rounded text-sm"

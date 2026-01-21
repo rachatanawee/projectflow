@@ -512,33 +512,58 @@ The implementation is organized into 8 phases:
   - _Requirements: 24.1-24.8_
   - _Estimated: 2 days_
 
-- [ ] 4.11 Build global command palette (Cmd+K)
-  - [ ] 4.11.1 Create command palette component
-  - [ ] 4.11.2 Implement command registry
-  - [ ] 4.11.3 Add navigation commands
-  - [ ] 4.11.4 Add action commands
-  - [ ] 4.11.5 Implement fuzzy search
-  - [ ] 4.11.6 Add keyboard shortcuts
+- [ ] 4.11 Implement SRS export to MS Word
+  - [ ] 4.11.1 Install and configure docx library (bun add docx)
+  - [ ] 4.11.2 Create SRS export service in lib/services/srs-export.ts
+  - [ ] 4.11.3 Implement cover page generation with project metadata
+  - [ ] 4.11.4 Implement table of contents with hyperlinks
+  - [ ] 4.11.5 Implement requirements formatting by category
+  - [ ] 4.11.6 Add acceptance criteria formatting as numbered lists
+  - [ ] 4.11.7 Include linked tasks count and progress tracking
+  - [ ] 4.11.8 Implement glossary section generation
+  - [ ] 4.11.9 Implement revision history table
+  - [ ] 4.11.10 Apply professional document styling (headers, footers, page numbers)
+  - [ ] 4.11.11 Create API endpoint for SRS export (POST /api/projects/:id/export/srs)
+  - [ ] 4.11.12 Add "Export SRS" button to requirements page
+  - [ ] 4.11.13 Implement file download with proper naming (SRS_{ProjectName}_{Date}.docx)
+  - [ ] 4.11.14 Add loading state during document generation
+  - [ ] 4.11.15 Implement error handling and retry mechanism
+  - [ ] 4.11.16 Add support for exporting selected requirements only
+  - [ ] 4.11.17 Create SRS template configuration system
+  - [ ] 4.11.18 Add document metadata (author, company, properties)
+  - [ ] 4.11.19 Write unit tests for SRS generation
+  - [ ] 4.11.20 Test with various requirement counts and content sizes
+  - _Requirements: 42.1-42.18_
+  - _Estimated: 3 days_
+
+- [ ] 4.12 Build global command palette (Cmd+K)
+  - [ ] 4.12.1 Create command palette component
+  - [ ] 4.12.2 Implement command registry
+  - [ ] 4.12.3 Add navigation commands
+  - [ ] 4.12.4 Add action commands
+  - [ ] 4.12.5 Implement fuzzy search
+  - [ ] 4.12.6 Add keyboard shortcuts
   - _Requirements: 13.4, 29.1-29.9_
   - _Estimated: 1 day_
 
-- [ ] 4.12 Implement semantic search with pgvector
-  - [ ] 4.12.1 Enable pgvector extension
-  - [ ] 4.12.2 Create embeddings service
-  - [ ] 4.12.3 Implement content indexing
-  - [ ] 4.12.4 Add semantic search API
-  - [ ] 4.12.5 Create search UI
-  - [ ] 4.12.6 Implement search result ranking
+- [ ] 4.13 Implement semantic search with pgvector
+  - [ ] 4.13.1 Enable pgvector extension
+  - [ ] 4.13.2 Create embeddings service
+  - [ ] 4.13.3 Implement content indexing
+  - [ ] 4.13.4 Add semantic search API
+  - [ ] 4.13.5 Create search UI
+  - [ ] 4.13.6 Implement search result ranking
   - _Requirements: 30.1-30.9_
   - _Estimated: 2 days_
 
-- [ ] 4.13 Checkpoint - Verify advanced features
-  - [ ] 4.13.1 Test all feature integrations
-  - [ ] 4.13.2 Verify data consistency
-  - [ ] 4.13.3 Test performance under load
+- [ ] 4.14 Checkpoint - Verify advanced features
+  - [ ] 4.14.1 Test all feature integrations
+  - [ ] 4.14.2 Verify data consistency
+  - [ ] 4.14.3 Test performance under load
+  - [ ] 4.14.4 Test SRS export with various scenarios
   - _Estimated: 1 day_
 
-**Phase 4 Total: ~26 days**
+**Phase 4 Total: ~29 days**
 
 ---
 
