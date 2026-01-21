@@ -1,0 +1,18 @@
+module.exports = {
+  apps: [{
+    name: 'pf-prototype',
+    script: 'server.js',
+    cwd: '/share/projectflow/apps/prototype',
+    instances: 1,
+    exec_mode: 'fork',
+    env: {
+      NODE_ENV: 'production',
+      PORT: 26790,
+      API_URL: 'http://192.168.11.80:26791',
+      HOSTNAME: '0.0.0.0',
+    },
+    error_file: './logs/err.log',
+    out_file: './logs/out.log',
+    log_date_format: 'YYYY-MM-DD HH:mm:ss Z',
+  }]
+};
