@@ -5,7 +5,7 @@ import { useParams, useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { 
   GitBranch, Users, DollarSign, AlertTriangle, 
-  CheckCircle2, Clock, Printer, ArrowLeft
+  CheckCircle2, Clock, Printer, ArrowLeft, Brain, TrendingUp, AlertCircle, Code2, FileCode, Bug, TrendingDown, Wallet
 } from 'lucide-react'
 import { mockProjectsAPI, mockTasksAPI, type MockProject, type MockTask } from '@/lib/mock-data'
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts'
@@ -159,6 +159,108 @@ export default function ProjectReportPage() {
           <h2 className="text-2xl font-bold text-gray-900 mb-4 border-b-2 border-purple-600 pb-2">
             สรุปผู้บริหาร (Executive Summary)
           </h2>
+          
+          {/* AI Insights Section */}
+          <div className="mb-6 bg-gradient-to-br from-purple-50 to-white border-2 border-purple-200 rounded-lg p-6">
+            <div className="flex items-center gap-2 mb-4">
+              <Brain className="h-6 w-6 text-purple-600" />
+              <h3 className="text-xl font-bold text-gray-900">AI Project Analysis</h3>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="bg-white p-4 rounded-lg border border-purple-100">
+                <div className="flex items-start gap-3">
+                  <TrendingUp className="h-5 w-5 text-green-600 mt-1" />
+                  <div>
+                    <h4 className="font-semibold text-sm mb-2">Project Health: Good</h4>
+                    <p className="text-xs text-gray-600 leading-relaxed">
+                      Project is on track with {progressPercentage}% completion. 
+                      Budget utilization is healthy at {budgetPercentage}%. 
+                      Team velocity is {taskStats.inProgress > 5 ? 'high' : 'moderate'} with {taskStats.inProgress} active tasks.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="bg-white p-4 rounded-lg border border-purple-100">
+                <div className="flex items-start gap-3">
+                  <AlertCircle className="h-5 w-5 text-amber-600 mt-1" />
+                  <div>
+                    <h4 className="font-semibold text-sm mb-2">Risk Assessment</h4>
+                    <p className="text-xs text-gray-600 leading-relaxed">
+                      {taskStats.blocked > 0 ? `${taskStats.blocked} blocked tasks detected. ` : 'No blocked tasks. '}
+                      {risks.length} active risks require monitoring. 
+                      {budgetPercentage > 80 ? 'Budget approaching limit - review spending.' : 'Budget is within acceptable range.'}
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="bg-white p-4 rounded-lg border border-purple-100">
+                <div className="flex items-start gap-3">
+                  <Brain className="h-5 w-5 text-purple-600 mt-1" />
+                  <div>
+                    <h4 className="font-semibold text-sm mb-2">AI Recommendations</h4>
+                    <p className="text-xs text-gray-600 leading-relaxed">
+                      {taskStats.todo > 10 ? 'Consider adding resources for upcoming sprint. ' : ''}
+                      {taskStats.blocked > 0 ? 'Prioritize unblocking tasks to maintain velocity. ' : ''}
+                      {budgetPercentage > 75 ? 'Review cost optimization opportunities.' : 'Continue current resource allocation.'}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            {/* Code Analysis */}
+            <div className="bg-white p-4 rounded-lg border border-purple-100 mt-4">
+              <div className="flex items-center gap-2 mb-3">
+                <Code2 className="h-5 w-5 text-purple-600" />
+                <h4 className="font-semibold text-sm">Code Quality Metrics</h4>
+              </div>
+              <div className="grid grid-cols-4 gap-4">
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-green-600">A</div>
+                  <div className="text-xs text-gray-600 mt-1">Quality Grade</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-blue-600">72%</div>
+                  <div className="text-xs text-gray-600 mt-1">Test Coverage</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-gray-900">18.5K</div>
+                  <div className="text-xs text-gray-600 mt-1">Lines of Code</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-red-600">3</div>
+                  <div className="text-xs text-gray-600 mt-1">Critical Issues</div>
+                </div>
+              </div>
+            </div>
+            
+            {/* Cost Analysis */}
+            <div className="bg-white p-4 rounded-lg border border-purple-100 mt-4">
+              <div className="flex items-center gap-2 mb-3">
+                <Wallet className="h-5 w-5 text-purple-600" />
+                <h4 className="font-semibold text-sm">Cost Efficiency Analysis</h4>
+              </div>
+              <div className="grid grid-cols-4 gap-4">
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-green-600">{budgetPercentage > 90 ? 'Critical' : budgetPercentage > 75 ? 'Warning' : 'Healthy'}</div>
+                  <div className="text-xs text-gray-600 mt-1">Budget Health</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-blue-600">฿{Math.round(project.spent / 6).toLocaleString()}</div>
+                  <div className="text-xs text-gray-600 mt-1">Burn Rate/mo</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-gray-900">฿{Math.round(project.spent / taskStats.done).toLocaleString()}</div>
+                  <div className="text-xs text-gray-600 mt-1">Cost per Task</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-purple-600">฿{Math.round(project.spent * 1.15).toLocaleString()}</div>
+                  <div className="text-xs text-gray-600 mt-1">Projected Total</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div className="grid grid-cols-4 gap-4">
             <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
               <div className="flex items-center gap-2 mb-2">

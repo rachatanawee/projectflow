@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { 
   GitBranch, Users, DollarSign, AlertTriangle, 
-  CheckCircle2, Clock, RefreshCw, Printer
+  CheckCircle2, Clock, RefreshCw, Printer, Brain, TrendingUp, AlertCircle, Code2, FileCode, Bug, TrendingDown, Wallet
 } from 'lucide-react'
 import { mockProjectsAPI, mockTasksAPI, mockChartData, type MockProject, type MockTask } from '@/lib/mock-data'
 import { ProjectLayout } from '@/components/project-layout'
@@ -163,6 +163,183 @@ export default function ProjectDashboardPage() {
 
         {/* Charts Section */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+          {/* AI Insights Card */}
+          <Card className="lg:col-span-2 border-purple-200 bg-gradient-to-br from-purple-50 to-white">
+            <CardHeader>
+              <div className="flex items-center gap-2">
+                <Brain className="h-5 w-5 text-purple-600" />
+                <CardTitle>AI Project Insights</CardTitle>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                <div className="bg-white p-4 rounded-lg border border-purple-100">
+                  <div className="flex items-start gap-3">
+                    <TrendingUp className="h-5 w-5 text-green-600 mt-1" />
+                    <div>
+                      <h4 className="font-semibold text-sm mb-1">Project Health: Good</h4>
+                      <p className="text-xs text-gray-600">On track with {Math.round((taskStats.done / taskStats.total) * 100)}% completion. Budget utilization is healthy at {budgetPercentage}%.</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="bg-white p-4 rounded-lg border border-purple-100">
+                  <div className="flex items-start gap-3">
+                    <AlertCircle className="h-5 w-5 text-amber-600 mt-1" />
+                    <div>
+                      <h4 className="font-semibold text-sm mb-1">Bottleneck Detected</h4>
+                      <p className="text-xs text-gray-600">{taskStats.blocked} blocked tasks may delay sprint. Consider resource reallocation.</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="bg-white p-4 rounded-lg border border-purple-100">
+                  <div className="flex items-start gap-3">
+                    <Brain className="h-5 w-5 text-purple-600 mt-1" />
+                    <div>
+                      <h4 className="font-semibold text-sm mb-1">Recommendation</h4>
+                      <p className="text-xs text-gray-600">Team velocity is {taskStats.inProgress > 5 ? 'high' : 'moderate'}. Consider adding {taskStats.todo > 10 ? 'more resources' : 'buffer time'} for upcoming sprint.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Code Analysis Section */}
+              <div className="bg-white p-4 rounded-lg border border-purple-100">
+                <div className="flex items-center gap-2 mb-3">
+                  <Code2 className="h-5 w-5 text-purple-600" />
+                  <h4 className="font-semibold text-sm">AI Code Analysis</h4>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs text-gray-600">Code Quality</span>
+                      <span className="text-xs font-semibold text-green-600">A</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-1.5">
+                      <div className="bg-green-500 h-1.5 rounded-full" style={{ width: '85%' }}></div>
+                    </div>
+                    <p className="text-xs text-gray-500">85% maintainability score</p>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs text-gray-600">Test Coverage</span>
+                      <span className="text-xs font-semibold text-blue-600">72%</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-1.5">
+                      <div className="bg-blue-500 h-1.5 rounded-full" style={{ width: '72%' }}></div>
+                    </div>
+                    <p className="text-xs text-gray-500">Target: 80% coverage</p>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs text-gray-600">Technical Debt</span>
+                      <span className="text-xs font-semibold text-amber-600">Low</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-1.5">
+                      <div className="bg-amber-500 h-1.5 rounded-full" style={{ width: '25%' }}></div>
+                    </div>
+                    <p className="text-xs text-gray-500">~12 hours to resolve</p>
+                  </div>
+                </div>
+                <div className="mt-4 pt-4 border-t border-gray-100 grid grid-cols-3 gap-4 text-center">
+                  <div>
+                    <div className="flex items-center justify-center gap-1 mb-1">
+                      <FileCode className="h-4 w-4 text-gray-600" />
+                      <span className="text-xs text-gray-600">Files</span>
+                    </div>
+                    <p className="text-lg font-bold text-gray-900">247</p>
+                  </div>
+                  <div>
+                    <div className="flex items-center justify-center gap-1 mb-1">
+                      <Code2 className="h-4 w-4 text-gray-600" />
+                      <span className="text-xs text-gray-600">Lines</span>
+                    </div>
+                    <p className="text-lg font-bold text-gray-900">18.5K</p>
+                  </div>
+                  <div>
+                    <div className="flex items-center justify-center gap-1 mb-1">
+                      <Bug className="h-4 w-4 text-red-600" />
+                      <span className="text-xs text-gray-600">Issues</span>
+                    </div>
+                    <p className="text-lg font-bold text-red-600">3</p>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Cost Analysis Section */}
+              <div className="bg-white p-4 rounded-lg border border-purple-100 mt-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <Wallet className="h-5 w-5 text-purple-600" />
+                  <h4 className="font-semibold text-sm">AI Cost Analysis</h4>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs text-gray-600">Budget Health</span>
+                      <span className={`text-xs font-semibold ${
+                        budgetPercentage > 90 ? 'text-red-600' : 
+                        budgetPercentage > 75 ? 'text-amber-600' : 
+                        'text-green-600'
+                      }`}>
+                        {budgetPercentage > 90 ? 'Critical' : budgetPercentage > 75 ? 'Warning' : 'Healthy'}
+                      </span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-1.5">
+                      <div className={`h-1.5 rounded-full ${
+                        budgetPercentage > 90 ? 'bg-red-500' : 
+                        budgetPercentage > 75 ? 'bg-amber-500' : 
+                        'bg-green-500'
+                      }`} style={{ width: `${budgetPercentage}%` }}></div>
+                    </div>
+                    <p className="text-xs text-gray-500">฿{project.spent.toLocaleString()} / ฿{project.budget.toLocaleString()}</p>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs text-gray-600">Burn Rate</span>
+                      <span className="text-xs font-semibold text-blue-600">฿{Math.round(project.spent / 6).toLocaleString()}/mo</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-1.5">
+                      <div className="bg-blue-500 h-1.5 rounded-full" style={{ width: '65%' }}></div>
+                    </div>
+                    <p className="text-xs text-gray-500">Avg monthly spending</p>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs text-gray-600">Cost Efficiency</span>
+                      <span className="text-xs font-semibold text-green-600">Good</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-1.5">
+                      <div className="bg-green-500 h-1.5 rounded-full" style={{ width: '78%' }}></div>
+                    </div>
+                    <p className="text-xs text-gray-500">฿{Math.round(project.spent / taskStats.done).toLocaleString()} per task</p>
+                  </div>
+                </div>
+                <div className="mt-4 pt-4 border-t border-gray-100 grid grid-cols-3 gap-4 text-center">
+                  <div>
+                    <div className="flex items-center justify-center gap-1 mb-1">
+                      <DollarSign className="h-4 w-4 text-gray-600" />
+                      <span className="text-xs text-gray-600">Remaining</span>
+                    </div>
+                    <p className="text-lg font-bold text-gray-900">฿{(project.budget - project.spent).toLocaleString()}</p>
+                  </div>
+                  <div>
+                    <div className="flex items-center justify-center gap-1 mb-1">
+                      <TrendingDown className="h-4 w-4 text-green-600" />
+                      <span className="text-xs text-gray-600">Saved</span>
+                    </div>
+                    <p className="text-lg font-bold text-green-600">฿{Math.round((project.budget * 0.05)).toLocaleString()}</p>
+                  </div>
+                  <div>
+                    <div className="flex items-center justify-center gap-1 mb-1">
+                      <TrendingUp className="h-4 w-4 text-blue-600" />
+                      <span className="text-xs text-gray-600">Projected</span>
+                    </div>
+                    <p className="text-lg font-bold text-blue-600">฿{Math.round(project.spent * 1.15).toLocaleString()}</p>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
           {/* Task Status Pie Chart */}
           <Card>
             <CardHeader>
