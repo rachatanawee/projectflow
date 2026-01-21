@@ -83,21 +83,27 @@ ProjectFlow is an AI-powered project management web application that integrates 
 7. WHEN a user is removed from a project, THE ProjectFlow SHALL revoke their access to project data
 8. THE ProjectFlow SHALL allow a user to have different roles in different projects
 
-### Requirement 5: AI-Powered Task Generation
+### Requirement 5: AI-Powered Task Generation with Iterative Refinement
 
-**User Story:** As a project manager, I want to use AI to generate tasks, labels, and milestones from project descriptions, so that I can quickly set up project structures without manual effort.
+**User Story:** As a project manager, I want to use AI to generate tasks through an interactive chat interface with iterative refinement, so that I can progressively build and refine my project plan.
 
 #### Acceptance Criteria
 
 1. WHEN a user provides a project description, THE ProjectFlow SHALL send the description to the configured AI_Provider for processing
 2. WHEN the AI_Provider returns generated tasks, THE ProjectFlow SHALL parse and validate the response structure
-3. WHEN generated tasks are validated, THE ProjectFlow SHALL create corresponding issues in GitLab_CE via the GitLab API using the project's configured credentials
-4. WHEN generated labels are validated, THE ProjectFlow SHALL create corresponding labels in GitLab_CE via the GitLab API
-5. WHEN generated milestones are validated, THE ProjectFlow SHALL create corresponding milestones in GitLab_CE via the GitLab API
-6. IF the AI_Provider request fails, THEN THE ProjectFlow SHALL log the error and notify the user with a descriptive message
-7. WHEN tasks are created in GitLab_CE, THE ProjectFlow SHALL return confirmation with links to the created issues
-8. THE ProjectFlow SHALL associate generated tasks with appropriate labels and milestones during creation
-9. IF a project lacks AI provider configuration, THEN THE ProjectFlow SHALL prevent AI task generation and prompt for configuration
+3. WHEN a user wants to refine generated tasks, THE ProjectFlow SHALL support iterative refinement through "Add More" functionality
+4. WHEN generating tasks, THE ProjectFlow SHALL accept sprint configuration (start date, duration) to calculate due dates
+5. WHEN tasks are generated, THE ProjectFlow SHALL display them in a preview mode for review and editing
+6. WHEN a user reviews generated tasks, THE ProjectFlow SHALL allow inline editing of title, description, priority, due date, and estimate
+7. WHEN a user approves generated tasks, THE ProjectFlow SHALL create corresponding issues in GitLab_CE via the GitLab API
+8. WHEN generated labels are validated, THE ProjectFlow SHALL create corresponding labels in GitLab_CE via the GitLab API
+9. WHEN generated milestones are validated, THE ProjectFlow SHALL create corresponding milestones in GitLab_CE via the GitLab API
+10. IF the AI_Provider request fails, THEN THE ProjectFlow SHALL log the error and notify the user with a descriptive message
+11. WHEN tasks are created in GitLab_CE, THE ProjectFlow SHALL return confirmation with links to the created issues
+12. THE ProjectFlow SHALL associate generated tasks with appropriate labels and milestones during creation
+13. IF a project lacks AI provider configuration, THEN THE ProjectFlow SHALL prevent AI task generation and prompt for configuration
+14. THE ProjectFlow SHALL maintain chat history showing user prompts and AI responses with timestamps
+15. WHEN a user resets the chat, THE ProjectFlow SHALL clear conversation history and generated tasks
 
 ### Requirement 6: GitLab CE Integration
 
@@ -217,21 +223,27 @@ ProjectFlow is an AI-powered project management web application that integrates 
 7. THE ProjectFlow SHALL provide breadcrumb navigation showing the current project and section
 8. WHEN a user has no projects, THE ProjectFlow SHALL display a prompt to create their first project
 
-### Requirement 14: Requirement Management
+### Requirement 14: Requirement Management with AI Extraction
 
-**User Story:** As a business analyst, I want to create and manage project requirements within ProjectFlow, so that I can track what needs to be built and link requirements to tasks.
+**User Story:** As a business analyst, I want to create and manage project requirements within ProjectFlow with AI-assisted extraction from meeting transcripts, so that I can quickly capture requirements and link them to tasks.
 
 #### Acceptance Criteria
 
-1. WHEN a user creates a requirement, THE ProjectFlow SHALL store it in Supabase with a unique identifier, title, description, and priority
-2. WHEN displaying requirements, THE ProjectFlow SHALL show requirement ID, title, status, priority, and assigned owner
-3. WHEN a user links a requirement to a GitLab issue, THE ProjectFlow SHALL store the association in Supabase
-4. WHEN viewing a requirement, THE ProjectFlow SHALL display all linked GitLab issues
-5. WHEN viewing a GitLab issue, THE ProjectFlow SHALL display all linked requirements
-6. THE ProjectFlow SHALL support requirement statuses including Draft, Approved, In_Progress, Completed, and Rejected
-7. WHEN a user updates a requirement status, THE ProjectFlow SHALL persist the change and log the status history
-8. THE ProjectFlow SHALL allow organizing requirements into categories or epics
-9. WHEN generating tasks with AI, THE ProjectFlow SHALL allow linking generated tasks to existing requirements
+1. WHEN a user provides a meeting transcript, THE ProjectFlow SHALL use AI to extract requirements with MoSCoW priority (Must, Should, Could, Won't)
+2. WHEN AI extracts requirements, THE ProjectFlow SHALL also extract acceptance criteria for each requirement
+3. WHEN a user creates a requirement, THE ProjectFlow SHALL store it in Supabase with a unique identifier, title, description, priority, category, and acceptance criteria
+4. WHEN displaying requirements, THE ProjectFlow SHALL show requirement ID, title, status, priority, category, epic assignment, and progress tracking
+5. WHEN a user edits a requirement, THE ProjectFlow SHALL support inline editing of title, description, epic, priority, and category
+6. WHEN a user links a requirement to a GitLab issue, THE ProjectFlow SHALL store the association in Supabase
+7. WHEN viewing a requirement, THE ProjectFlow SHALL display all linked GitLab issues and acceptance criteria
+8. WHEN viewing a GitLab issue, THE ProjectFlow SHALL display all linked requirements
+9. THE ProjectFlow SHALL support requirement statuses including Draft, Approved, In_Progress, Completed, and Rejected
+10. WHEN a user updates a requirement status, THE ProjectFlow SHALL persist the change and log the status history
+11. THE ProjectFlow SHALL allow organizing requirements into categories (Functional, Non-Functional, Technical, Business) and epics
+12. WHEN a user clicks "Generate Tasks" on a requirement, THE ProjectFlow SHALL navigate to the tasks page with the requirement context
+13. WHEN requirements have linked tasks, THE ProjectFlow SHALL display progress tracking showing completed vs total tasks
+14. THE ProjectFlow SHALL support syncing requirements from GitLab using a specific label (e.g., "requirement")
+15. THE ProjectFlow SHALL support MoSCoW prioritization (Must Have, Should Have, Could Have, Won't Have)
 
 ### Requirement 15: Time Tracking and Estimation
 
@@ -626,3 +638,118 @@ ProjectFlow is an AI-powered project management web application that integrates 
 28. WHEN a requirement is accepted, ProjectFlow SHALL lock the criteria (prevent changes without approval)
 29. ProjectFlow SHALL maintain acceptance history with approver and timestamp
 30. ProjectFlow SHALL allow reopening accepted requirements with justification and approval
+
+
+### Requirement 35: Split-Panel Collapsible Interface
+
+**User Story:** As a user, I want a split-panel interface with collapsible panels, so that I can focus on specific tasks while maximizing screen space.
+
+#### Acceptance Criteria
+
+1. WHEN viewing the tasks page, THE ProjectFlow SHALL display a split-panel layout with AI generator on the left and task list on the right
+2. WHEN viewing the requirements page, THE ProjectFlow SHALL display a split-panel layout with AI analyzer on the left and requirements list on the right
+3. WHEN a user clicks the collapse button on a panel, THE ProjectFlow SHALL collapse that panel to a narrow strip showing only the expand button
+4. WHEN a panel is collapsed, THE ProjectFlow SHALL expand the other panel to use the available space
+5. WHEN a user clicks the expand button on a collapsed panel, THE ProjectFlow SHALL restore the panel to its original width
+6. THE ProjectFlow SHALL persist panel collapse state in the user's session
+7. WHEN both panels are expanded, THE ProjectFlow SHALL allocate equal space to each panel
+8. THE ProjectFlow SHALL display collapse/expand buttons with chevron icons (ChevronLeft, ChevronRight)
+9. THE ProjectFlow SHALL animate panel transitions smoothly when collapsing or expanding
+
+### Requirement 36: Chat-Based AI Interaction
+
+**User Story:** As a user, I want to interact with AI through a conversational interface, so that I can iteratively refine my requests and build better outputs.
+
+#### Acceptance Criteria
+
+1. WHEN a user enters a prompt, THE ProjectFlow SHALL display it as a user message in the chat history
+2. WHEN AI responds, THE ProjectFlow SHALL display the response as an assistant message in the chat history
+3. WHEN displaying chat messages, THE ProjectFlow SHALL show timestamps for each message
+4. WHEN displaying user messages, THE ProjectFlow SHALL align them to the right with a distinct background color
+5. WHEN displaying assistant messages, THE ProjectFlow SHALL align them to the left with an AI icon
+6. THE ProjectFlow SHALL support keyboard shortcuts (Cmd/Ctrl + Enter) to submit prompts
+7. WHEN the chat is empty, THE ProjectFlow SHALL display a helpful placeholder message explaining how to use the feature
+8. WHEN a user clicks "Add More", THE ProjectFlow SHALL submit the current prompt and allow continued refinement
+9. WHEN a user clicks "Reset", THE ProjectFlow SHALL clear all chat history and generated content
+10. THE ProjectFlow SHALL scroll to the latest message automatically when new messages are added
+11. THE ProjectFlow SHALL limit chat history display height and provide scrolling for long conversations
+
+### Requirement 37: Review and Bulk Edit Dialog
+
+**User Story:** As a user, I want to review and edit AI-generated content in bulk before submitting to GitLab, so that I can ensure quality and make necessary adjustments.
+
+#### Acceptance Criteria
+
+1. WHEN AI generates tasks, THE ProjectFlow SHALL display a "Review & Submit" button showing the count of generated tasks
+2. WHEN a user clicks "Review & Submit", THE ProjectFlow SHALL open a dialog displaying all generated tasks
+3. WHEN displaying tasks in the review dialog, THE ProjectFlow SHALL show editable fields for title, description, priority, due date, and estimate
+4. WHEN a user edits a task field, THE ProjectFlow SHALL update the task data immediately
+5. WHEN a user clicks the delete button on a task, THE ProjectFlow SHALL remove it from the generated tasks list
+6. THE ProjectFlow SHALL display tasks in cards with clear visual separation
+7. WHEN a user clicks "Submit to GitLab", THE ProjectFlow SHALL create all tasks in GitLab and close the dialog
+8. WHEN a user clicks "Cancel", THE ProjectFlow SHALL close the dialog without submitting tasks
+9. THE ProjectFlow SHALL disable the submit button when there are no tasks to submit
+10. THE ProjectFlow SHALL show a confirmation toast after successful submission with the count of created tasks
+
+### Requirement 38: GitLab Sync with Label Filtering
+
+**User Story:** As a user, I want to sync data from GitLab using specific labels, so that I can selectively import relevant issues and requirements.
+
+#### Acceptance Criteria
+
+1. WHEN a user clicks "Sync GitLab" on the tasks page, THE ProjectFlow SHALL fetch issues from GitLab without label filtering
+2. WHEN a user clicks "Sync" on the requirements page, THE ProjectFlow SHALL fetch issues from GitLab with the "requirement" label
+3. WHEN a user clicks "Sync" on the risks page, THE ProjectFlow SHALL fetch issues from GitLab with the "risk" label
+4. WHEN syncing, THE ProjectFlow SHALL display a loading state on the sync button
+5. WHEN sync completes successfully, THE ProjectFlow SHALL display a toast notification showing the count of synced items
+6. WHEN sync fails, THE ProjectFlow SHALL display an error message with details
+7. THE ProjectFlow SHALL update the local cache with synced data immediately
+8. THE ProjectFlow SHALL prevent concurrent sync operations on the same project
+9. THE ProjectFlow SHALL use GitLab API label filtering to reduce unnecessary data transfer
+
+### Requirement 39: Inline Editing and Real-time Updates
+
+**User Story:** As a user, I want to edit requirements and tasks inline without opening separate dialogs, so that I can make quick updates efficiently.
+
+#### Acceptance Criteria
+
+1. WHEN viewing a requirement, THE ProjectFlow SHALL allow inline editing of the title field
+2. WHEN viewing a requirement, THE ProjectFlow SHALL allow inline editing of the description in a textarea
+3. WHEN a user changes the epic dropdown, THE ProjectFlow SHALL update the requirement immediately
+4. WHEN a user changes the priority dropdown, THE ProjectFlow SHALL update the requirement immediately
+5. WHEN a user changes the category dropdown, THE ProjectFlow SHALL update the requirement immediately
+6. THE ProjectFlow SHALL display all editable fields with appropriate input controls (text, textarea, select)
+7. WHEN a user makes changes, THE ProjectFlow SHALL update the local state immediately (optimistic updates)
+8. THE ProjectFlow SHALL provide visual feedback for editable fields (borders, hover states)
+9. WHEN a user clicks "Save", THE ProjectFlow SHALL persist all changes to the backend
+10. THE ProjectFlow SHALL display a success toast after saving changes
+
+### Requirement 40: Thai Baht Currency Support
+
+**User Story:** As a user in Thailand, I want to see costs and budgets in Thai Baht (฿), so that I can work with my local currency.
+
+#### Acceptance Criteria
+
+1. WHEN displaying costs, THE ProjectFlow SHALL use Thai Baht (฿) as the currency symbol
+2. WHEN displaying budget amounts, THE ProjectFlow SHALL format numbers with Thai Baht symbol
+3. WHEN displaying cost trends, THE ProjectFlow SHALL label axes with ฿ symbol
+4. THE ProjectFlow SHALL format currency amounts with appropriate thousand separators
+5. THE ProjectFlow SHALL support configuring currency per project (THB, USD, EUR, etc.)
+6. WHEN a user changes project currency, THE ProjectFlow SHALL update all cost displays accordingly
+7. THE ProjectFlow SHALL store currency preference in project configuration
+8. THE ProjectFlow SHALL default to Thai Baht for new projects created by Thai users
+
+### Requirement 41: Progress Tracking per Requirement
+
+**User Story:** As a project manager, I want to see task completion progress for each requirement, so that I can track implementation status.
+
+#### Acceptance Criteria
+
+1. WHEN a requirement has linked tasks, THE ProjectFlow SHALL display a progress bar
+2. WHEN displaying progress, THE ProjectFlow SHALL show "X/Y tasks" where X is completed and Y is total
+3. WHEN calculating progress, THE ProjectFlow SHALL count tasks with status "done" as completed
+4. THE ProjectFlow SHALL update progress automatically when task statuses change
+5. WHEN progress reaches 100%, THE ProjectFlow SHALL visually highlight the requirement as complete
+6. THE ProjectFlow SHALL display progress percentage in the progress bar
+7. WHEN a requirement has no linked tasks, THE ProjectFlow SHALL not display a progress bar
+8. THE ProjectFlow SHALL use color coding for progress (green for complete, blue for in-progress)

@@ -3,7 +3,7 @@
 import { 
   LayoutDashboard, LogOut, ChevronLeft, ChevronRight, Languages,
   GitBranch, ListTodo, FileText, DollarSign, Users2,
-  BarChart3, Users, Settings, Sparkles, Calendar, CheckSquare, AlertTriangle
+  BarChart3, Users, Settings, Sparkles, Calendar, CheckSquare, AlertTriangle, BookOpen
 } from 'lucide-react'
 import { Button } from './ui/button'
 import Link from 'next/link'
@@ -45,6 +45,7 @@ export function ProjectSidebar({ collapsed, onToggle, projectId }: ProjectSideba
 
   const menuItems = projectId ? [
     { href: `/${locale}/projects`, icon: GitBranch, label: '← All Projects', isBack: true },
+    { href: `/${locale}/guide`, icon: BookOpen, label: 'User Guide', isGuide: true },
     { section: 'Planning' },
     { href: `/${locale}/projects/${projectId}/requirements`, icon: FileText, label: 'Requirements' },
     { href: `/${locale}/projects/${projectId}/epics`, icon: GitBranch, label: 'Epics' },
@@ -65,6 +66,7 @@ export function ProjectSidebar({ collapsed, onToggle, projectId }: ProjectSideba
     { href: `/${locale}/projects/${projectId}/settings`, icon: Settings, label: 'Settings' },
   ] : [
     { href: `/${locale}/projects`, icon: GitBranch, label: 'Projects' },
+    { href: `/${locale}/guide`, icon: BookOpen, label: 'User Guide', isGuide: true },
   ]
 
   return (
@@ -109,6 +111,7 @@ export function ProjectSidebar({ collapsed, onToggle, projectId }: ProjectSideba
           const Icon = item.icon
           const isActive = pathname === item.href || pathname.startsWith(item.href + '/')
           const isBackButton = (item as any).isBack
+          const isGuideButton = (item as any).isGuide
           
           return (
             <div key={item.href}>
@@ -120,13 +123,15 @@ export function ProjectSidebar({ collapsed, onToggle, projectId }: ProjectSideba
                     ? 'bg-purple-100 text-purple-700'
                     : isBackButton
                     ? 'text-gray-600 hover:bg-gray-50 border border-gray-200'
+                    : isGuideButton
+                    ? 'text-blue-600 hover:bg-blue-50 border border-blue-200'
                     : 'text-gray-700 hover:bg-gray-100'
                 } ${collapsed ? 'justify-center' : ''}`}
               >
                 <Icon className="h-5 w-5 flex-shrink-0" />
                 {!collapsed && <span>{item.label}</span>}
               </Link>
-              {isBackButton && <div className="border-b my-2"></div>}
+              {(isBackButton || isGuideButton) && <div className="border-b my-2"></div>}
             </div>
           )
         })}

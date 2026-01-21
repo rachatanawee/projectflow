@@ -144,7 +144,21 @@ The implementation is organized into 8 phases:
   - _Requirements: 12.1-12.3, 13.6-13.8_
   - _Estimated: 1 day_
 
-- [ ] 1.4 Implement project service and CRUD operations
+- [ ] 1.4 Build reusable UI components for prototype patterns
+  - [ ] 1.4.1 Create SplitPanelLayout component
+  - [ ] 1.4.2 Implement panel collapse/expand logic
+  - [ ] 1.4.3 Add panel state persistence service
+  - [ ] 1.4.4 Create ChatInterface component
+  - [ ] 1.4.5 Build ChatMessage display component
+  - [ ] 1.4.6 Create ReviewDialog component
+  - [ ] 1.4.7 Build InlineEditable component
+  - [ ] 1.4.8 Create ProgressTracker component
+  - [ ] 1.4.9 Add toast notification system (sonner)
+  - [ ] 1.4.10 Implement loading states and skeletons
+  - _Requirements: 35.1-35.9, 36.1-36.11, 37.1-37.10, 39.1-39.10_
+  - _Estimated: 2 days_
+
+- [ ] 1.5 Implement project service and CRUD operations
   - [ ] 1.4.1 Create project service in lib/services/projects.ts
   - [ ] 1.4.2 Implement createProject with validation
   - [ ] 1.4.3 Implement getProject with access control
@@ -158,14 +172,14 @@ The implementation is organized into 8 phases:
   - _Requirements: 2.1-2.7, 13.1-13.4_
   - _Estimated: 2 days_
 
-- [ ] 1.5 Checkpoint - Verify authentication and project management
-  - [ ] 1.5.1 Test user login/logout flow
-  - [ ] 1.5.2 Test project CRUD operations
-  - [ ] 1.5.3 Verify RLS policies work correctly
-  - [ ] 1.5.4 Test access control for different roles
+- [ ] 1.6 Checkpoint - Verify authentication and project management
+  - [ ] 1.6.1 Test user login/logout flow
+  - [ ] 1.6.2 Test project CRUD operations
+  - [ ] 1.6.3 Verify RLS policies work correctly
+  - [ ] 1.6.4 Test access control for different roles
   - _Estimated: 0.5 days_
 
-**Phase 1 Total: ~7.5 days**
+**Phase 1 Total: ~9.5 days**
 
 ---
 
@@ -213,23 +227,25 @@ The implementation is organized into 8 phases:
   - _Requirements: 4.1-4.8, 7.1-7.4_
   - _Estimated: 2 days_
 
-- [ ] 2.4 Build task/issue list view with AI generation
+- [ ] 2.4 Build task/issue list view with split-panel AI generation
   - [ ] 2.4.1 Create task service with CRUD operations
   - [ ] 2.4.2 Implement task list query with filters
-  - [ ] 2.4.3 Replace mock tasks page with real data
-  - [ ] 2.4.4 Add "Generate Tasks with AI" button
-  - [ ] 2.4.5 Create requirements input dialog for AI generation
-  - [ ] 2.4.6 Implement AI task generation with sprint context
-  - [ ] 2.4.7 Show generated tasks in preview/review mode
-  - [ ] 2.4.8 Add manual task creation dialog
-  - [ ] 2.4.9 Add task edit/delete actions
-  - [ ] 2.4.10 Implement task status updates
-  - [ ] 2.4.11 Add task assignment functionality
-  - [ ] 2.4.12 Implement task search and filters
-  - [ ] 2.4.13 Add bulk task operations
-  - [ ] 2.4.14 Implement "Submit to GitLab" for reviewed tasks
-  - _Requirements: 6.1, 6.3, 7.2, 7.5, 7.6, 11.4_
-  - _Estimated: 3 days_
+  - [ ] 2.4.3 Build split-panel layout for tasks page
+  - [ ] 2.4.4 Create AI task generator panel (left side)
+  - [ ] 2.4.5 Implement chat interface for AI interaction
+  - [ ] 2.4.6 Add sprint configuration controls
+  - [ ] 2.4.7 Build task list panel (right side)
+  - [ ] 2.4.8 Implement task cards with status icons
+  - [ ] 2.4.9 Add search and filter controls
+  - [ ] 2.4.10 Implement "Sync GitLab" button
+  - [ ] 2.4.11 Create generated tasks preview section
+  - [ ] 2.4.12 Build review & submit dialog
+  - [ ] 2.4.13 Implement inline editing in review dialog
+  - [ ] 2.4.14 Add bulk task submission to GitLab
+  - [ ] 2.4.15 Implement panel collapse/expand functionality
+  - [ ] 2.4.16 Replace mock tasks page
+  - _Requirements: 5.1-5.15, 6.1, 6.3, 35.1-35.9, 36.1-36.11, 37.1-37.10, 38.1-38.9_
+  - _Estimated: 4 days_
 
 - [ ] 2.5 Implement GitLab webhook handler
   - [ ] 2.5.1 Create webhook API endpoint
@@ -260,7 +276,7 @@ The implementation is organized into 8 phases:
   - [ ] 2.7.4 Verify data consistency
   - _Estimated: 0.5 days_
 
-**Phase 2 Total: ~13.5 days**
+**Phase 2 Total: ~15.5 days**
 
 ---
 
@@ -302,24 +318,27 @@ The implementation is organized into 8 phases:
   - _Requirements: 22.1, 28.1-28.9_
   - _Estimated: 2 days_
 
-- [ ] 3.4 Build AI-powered task generation from requirements
-  - [ ] 3.4.1 Create task generation API endpoint
-  - [ ] 3.4.2 Implement prompt construction with requirements input
-  - [ ] 3.4.3 Add sprint context (duration, team capacity) to prompt
-  - [ ] 3.4.4 Implement AI response parsing (tasks with due dates)
-  - [ ] 3.4.5 Create task generation UI dialog with requirements input
-  - [ ] 3.4.6 Add sprint selection/configuration in dialog
-  - [ ] 3.4.7 Implement task preview table (editable before submit)
-  - [ ] 3.4.8 Add due date visualization in preview
-  - [ ] 3.4.9 Implement task dependency detection and visualization
-  - [ ] 3.4.10 Add estimation and assignment suggestions
-  - [ ] 3.4.11 Create review/edit interface for generated tasks
-  - [ ] 3.4.12 Implement submit to GitLab functionality
-  - [ ] 3.4.13 Add bulk task creation to local database
-  - [ ] 3.4.14 Update Gantt chart after task creation
-  - [ ] 3.4.15 Replace mock AI tools page
-  - _Requirements: 5.1-5.9, 11.2, 11.6_
-  - _Estimated: 3 days_
+- [ ] 3.4 Build AI-powered task generation with chat interface
+  - [ ] 3.4.1 Create conversation management service
+  - [ ] 3.4.2 Implement chat message storage and retrieval
+  - [ ] 3.4.3 Build chat UI component with message history
+  - [ ] 3.4.4 Implement user/assistant message styling
+  - [ ] 3.4.5 Add sprint configuration UI (start date, duration)
+  - [ ] 3.4.6 Create task generation API endpoint with sprint context
+  - [ ] 3.4.7 Implement "Generate" button functionality
+  - [ ] 3.4.8 Implement "Add More" button for iterative refinement
+  - [ ] 3.4.9 Implement "Reset" button to clear conversation
+  - [ ] 3.4.10 Add keyboard shortcut support (Cmd/Ctrl+Enter)
+  - [ ] 3.4.11 Implement auto-scroll to latest message
+  - [ ] 3.4.12 Create empty state with helpful placeholder
+  - [ ] 3.4.13 Build review dialog for generated tasks
+  - [ ] 3.4.14 Implement inline editing in review dialog
+  - [ ] 3.4.15 Add delete functionality for individual tasks
+  - [ ] 3.4.16 Implement "Submit to GitLab" batch creation
+  - [ ] 3.4.17 Add validation before submission
+  - [ ] 3.4.18 Update Gantt chart after task creation
+  - _Requirements: 5.1-5.15, 36.1-36.11, 37.1-37.10_
+  - _Estimated: 4 days_
 
 - [ ] 3.5 Implement AI diagram generation
   - [ ] 3.5.1 Create diagram generation API endpoint
@@ -362,7 +381,7 @@ The implementation is organized into 8 phases:
   - [ ] 3.8.5 Verify AI provider switching works
   - _Estimated: 0.5 days_
 
-**Phase 3 Total: ~14.5 days**
+**Phase 3 Total: ~15.5 days**
 
 ---
 
@@ -370,17 +389,25 @@ The implementation is organized into 8 phases:
 
 **Goal:** Implement requirements, epics, Gantt charts, dashboard, cost tracking, and risk management.
 
-- [ ] 4.1 Implement requirement management
+- [ ] 4.1 Implement requirement management with AI extraction
   - [ ] 4.1.1 Create requirements table and service
-  - [ ] 4.1.2 Implement requirement CRUD operations
-  - [ ] 4.1.3 Add acceptance criteria management
-  - [ ] 4.1.4 Replace mock requirements page
-  - [ ] 4.1.5 Create requirement creation dialog
-  - [ ] 4.1.6 Implement requirement status tracking
-  - [ ] 4.1.7 Add requirement-to-task linking
-  - [ ] 4.1.8 Implement requirement search and filters
-  - _Requirements: 14.1-14.9_
-  - _Estimated: 2 days_
+  - [ ] 4.1.2 Implement requirement CRUD operations with MoSCoW priority
+  - [ ] 4.1.3 Build split-panel layout component (reusable)
+  - [ ] 4.1.4 Create AI requirements analyzer panel (left side)
+  - [ ] 4.1.5 Implement meeting transcript input with AI extraction
+  - [ ] 4.1.6 Add acceptance criteria extraction from AI
+  - [ ] 4.1.7 Build requirements list panel (right side)
+  - [ ] 4.1.8 Implement inline editing for title and description
+  - [ ] 4.1.9 Add dropdown controls (epic, priority, category)
+  - [ ] 4.1.10 Implement "Generate Tasks" button per requirement
+  - [ ] 4.1.11 Add progress tracking display (completed/total tasks)
+  - [ ] 4.1.12 Implement acceptance criteria display with checkmarks
+  - [ ] 4.1.13 Add panel collapse/expand functionality
+  - [ ] 4.1.14 Implement search functionality for requirements
+  - [ ] 4.1.15 Add "Sync GitLab" button with label filtering
+  - [ ] 4.1.16 Replace mock requirements page
+  - _Requirements: 14.1-14.15, 35.1-35.9, 39.1-39.10, 41.1-41.8_
+  - _Estimated: 3 days_
 
 - [ ] 4.2 Build virtual epic management
   - [ ] 4.2.1 Create epics table and service
@@ -511,7 +538,7 @@ The implementation is organized into 8 phases:
   - [ ] 4.13.3 Test performance under load
   - _Estimated: 1 day_
 
-**Phase 4 Total: ~25 days**
+**Phase 4 Total: ~26 days**
 
 ---
 
@@ -747,15 +774,15 @@ The implementation is organized into 8 phases:
 
 ### Total Estimated Time by Phase:
 - **Phase 0 (Prototype)**: ~5 days remaining (mostly complete)
-- **Phase 1 (Foundation)**: ~7.5 days
-- **Phase 2 (Core Features)**: ~13.5 days
-- **Phase 3 (AI Features)**: ~14.5 days
-- **Phase 4 (Advanced Features)**: ~25 days
+- **Phase 1 (Foundation)**: ~9.5 days
+- **Phase 2 (Core Features)**: ~15.5 days
+- **Phase 3 (AI Features)**: ~15.5 days
+- **Phase 4 (Advanced Features)**: ~26 days
 - **Phase 5 (Polish & Deployment)**: ~18 days
 - **Phase 6 (Plan Management)**: ~19 days
 - **Phase 7 (Acceptance Criteria)**: ~13 days
 
-**Total Remaining: ~116 days (~5.5 months with 1 developer)**
+**Total Remaining: ~121.5 days (~5.75 months with 1 developer)**
 
 ## Notes
 

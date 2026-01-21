@@ -903,6 +903,50 @@ interface BudgetUtilization {
 └──────────┴──────────────────────────────────────────────┘
 ```
 
+### Split-Panel Layout Pattern
+
+The Tasks and Requirements pages use a split-panel layout with collapsible functionality:
+
+```
+┌─────────────────────────────────────────────────────────┐
+│  Header: Logo | Project Selector | User Menu            │
+├──────────┬──────────────────────────────────────────────┤
+│          │                                              │
+│ Sidebar  │  ┌──────────────┬──────────────┐            │
+│          │  │              │              │            │
+│          │  │  Left Panel  │ Right Panel  │            │
+│          │  │  (AI Tool)   │ (Content)    │            │
+│          │  │              │              │            │
+│          │  │  [<]         │         [>]  │            │
+│          │  │              │              │            │
+│          │  └──────────────┴──────────────┘            │
+│          │                                              │
+└──────────┴──────────────────────────────────────────────┘
+
+Collapsed Left Panel:
+┌─────────────────────────────────────────────────────────┐
+│  Header: Logo | Project Selector | User Menu            │
+├──────────┬──────────────────────────────────────────────┤
+│          │                                              │
+│ Sidebar  │  ┌─┬────────────────────────────┐           │
+│          │  │[│    Right Panel (Expanded)  │           │
+│          │  │>│                            │           │
+│          │  │]│                            │           │
+│          │  └─┴────────────────────────────┘           │
+│          │                                              │
+└──────────┴──────────────────────────────────────────────┘
+```
+
+**Implementation Details:**
+- Left panel contains AI tools (Task Generator, Requirements Analyzer)
+- Right panel contains content lists (Tasks, Requirements)
+- Collapse buttons with ChevronLeft/ChevronRight icons
+- Smooth CSS transitions (transition-all class)
+- Collapsed panel shows only expand button (w-16 width)
+- Expanded panels use flex-1 for equal distribution
+- State managed in component with useState hooks
+- Session persistence via localStorage or user preferences
+
 ### Key UI Components
 
 #### 1. Project Selector
@@ -917,31 +961,260 @@ interface BudgetUtilization {
 - Recent activity feed
 - At-risk items alerts
 
-#### 3. Task/Issue List
-- TanStack Table with sorting, filtering, pagination
-- Column customization (show/hide, reorder)
-- Bulk actions (assign, label, close)
-- Quick edit inline
-- Export to CSV/Excel
+#### 3. Split-Panel Collapsible Layout
+- **Left Panel**: AI generator/analyzer with collapsible functionality
+- **Right Panel**: Content list (tasks, requirements) with collapsible functionality
+- **Collapse Buttons**: ChevronLeft/ChevronRight icons for panel control
+- **Responsive Width**: Panels expand to fill available space when opposite panel collapses
+- **Smooth Transitions**: CSS transitions for collapse/expand animations
+- **Session Persistence**: Panel state saved in user session
+- **Usage**: Tasks page (AI generator + task list), Requirements page (AI analyzer + requirements list)
 
-#### 4. Gantt Chart
-- Interactive timeline with zoom/pan
+#### 4. Chat-Based AI Interface
+- **Message History**: Scrollable conversation display with user and assistant messages
+- **Message Alignment**: User messages right-aligned (purple background), assistant messages left-aligned (gray background)
+- **Timestamps**: Display time for each message
+- **AI Icon**: Sparkles icon for assistant messages
+- **Empty State**: Helpful placeholder when chat is empty
+- **Keyboard Shortcuts**: Cmd/Ctrl + Enter to submit
+- **Action Buttons**: 
+  - "Generate/Refine" - Submit current prompt
+  - "Add More" - Submit and continue refinement
+  - "Reset" - Clear chat history
+- **Auto-scroll**: Automatically scroll to latest message
+
+#### 5. Review & Submit Dialog
+- **Modal Dialog**: Full-screen overlay for reviewing generated content
+- **Editable Cards**: Each generated item displayed in an editable card
+- **Inline Editing**: Edit title, description, priority, due date, estimate directly
+- **Delete Action**: Remove individual items from the batch
+- **Bulk Actions**: Submit all items to GitLab at once
+- **Preview Mode**: Review before committing to GitLab
+- **Validation**: Disable submit if no items remain
+
+#### 6. Task/Issue List
+- Card-based layout with status icons
+- Search and filter controls (status, priority)
+- Badge display for status, priority, assignee, due date
+- Sync button for GitLab integration
+- Generated tasks preview section (purple background)
+- Inline task details with truncation
+
+#### 7. Gantt Chart
+- Interactive timeline with zoom/pan controls
 - Drag-and-drop task scheduling
-- Milestone markers
-- Dependency lines
-- Tooltip with task details
+- Milestone markers with diamond shapes
+- Tasks grouped by milestone with collapse/expand
+- Unscheduled tasks section
+- AI Task Generation Dialog integrated
+- Review Dialog with timeline preview
+- Sticky headers and columns
 
-#### 5. AI Generation Dialogs
-- Text input for descriptions/requirements
-- Preview generated content before creation
-- Edit generated items
-- Batch create with confirmation
+#### 8. Requirements Management
+- **Inline Editing**: Edit title, description directly in the list
+- **Dropdown Controls**: Epic assignment, priority (MoSCoW), category selection
+- **Progress Tracking**: Visual progress bar showing completed/total tasks
+- **Acceptance Criteria Display**: Checkmark list of criteria per requirement
+- **Generate Tasks Button**: Per-requirement action to create tasks
+- **AI Analyzer Panel**: Extract requirements from meeting transcripts
+- **MoSCoW Prioritization**: Must Have, Should Have, Could Have, Won't Have
 
-#### 6. Forms
+#### 9. Forms
 - React Hook Form with Zod validation
 - Inline error messages
 - Auto-save drafts
 - Loading states with skeleton screens
+
+### Navigation Patterns
+
+1. **Breadcrumb Navigation**: Project > Section > Item
+2. **Sidebar Navigation**: Persistent left sidebar with icons and labels
+3. **Context Menus**: Right-click actions on items
+4. **Keyboard Shortcuts**: Quick actions (Cmd+K for command palette, Cmd/Ctrl+Enter for AI submission)
+
+### Chat-Based AI Workflow
+
+The AI task generation and requirements extraction features use a conversational interface:
+
+**Workflow Steps:**
+1. **Initial Prompt**: User enters description of what they want to build
+2. **AI Generation**: System generates initial set of tasks/requirements
+3. **Review**: User reviews generated content in chat context
+4. **Refinement**: User clicks "Add More" to provide additional details
+5. **Iteration**: Steps 2-4 repeat until user is satisfied
+6. **Review Dialog**: User clicks "Review & Submit" to see all generated items
+7. **Bulk Edit**: User edits items inline (title, description, priority, dates)
+8. **Submission**: User submits batch to GitLab
+
+**Chat Interface Components:**
+```typescript
+// Chat message display
+<div className="space-y-3 max-h-[400px] overflow-y-auto">
+  {chatHistory.map((message, index) => (
+    <div className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+      <div className={`max-w-[85%] rounded-lg p-3 ${
+        message.role === 'user'
+          ? 'bg-purple-600 text-white'
+          : 'bg-gray-100 text-gray-900'
+      }`}>
+        {message.role === 'assistant' && <Sparkles className="h-3 w-3" />}
+        <p className="text-sm">{message.content}</p>
+        <p className="text-xs">{message.timestamp.toLocaleTimeString()}</p>
+      </div>
+    </div>
+  ))}
+</div>
+
+// Input area with action buttons
+<Textarea
+  placeholder="Describe what you want to build..."
+  value={currentPrompt}
+  onChange={(e) => setCurrentPrompt(e.target.value)}
+  onKeyDown={(e) => {
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+      handleGenerate()
+    }
+  }}
+/>
+<div className="flex gap-2">
+  <Button onClick={handleReset}>Reset</Button>
+  <Button onClick={handleAddMore}>Add More</Button>
+  <Button onClick={handleGenerate}>Generate</Button>
+</div>
+```
+
+**Sprint Configuration:**
+- Start date picker
+- Duration dropdown (1-4 weeks)
+- Displayed above chat interface
+- Used to calculate task due dates
+- Persisted in conversation context
+
+**Empty State:**
+```typescript
+<div className="flex flex-col items-center justify-center h-64">
+  <Sparkles className="h-12 w-12 text-gray-300 mb-3" />
+  <h3 className="text-base font-semibold">Start Generating Tasks</h3>
+  <p className="text-sm text-gray-500">
+    Describe what you want to build, and I'll generate tasks.
+    You can refine and add more details as we go.
+  </p>
+</div>
+```
+
+### Review and Bulk Edit Pattern
+
+After AI generation, users review and edit content before submitting to GitLab:
+
+**Review Dialog Structure:**
+```typescript
+<Dialog open={showReviewDialog}>
+  <DialogHeader>
+    <DialogTitle>Review Generated Tasks</DialogTitle>
+    <DialogDescription>
+      Review and edit the AI-generated tasks before submitting to GitLab
+    </DialogDescription>
+  </DialogHeader>
+  
+  <div className="space-y-3 py-4">
+    {generatedTasks.map((task, index) => (
+      <Card key={index}>
+        <CardContent className="p-4">
+          <Input
+            value={task.title}
+            onChange={(e) => handleEdit(index, 'title', e.target.value)}
+          />
+          <Textarea
+            value={task.description}
+            onChange={(e) => handleEdit(index, 'description', e.target.value)}
+          />
+          <div className="grid grid-cols-3 gap-3">
+            <Select value={task.priority} onValueChange={(v) => handleEdit(index, 'priority', v)}>
+              <SelectItem value="low">Low</SelectItem>
+              <SelectItem value="medium">Medium</SelectItem>
+              <SelectItem value="high">High</SelectItem>
+              <SelectItem value="critical">Critical</SelectItem>
+            </Select>
+            <Input
+              type="date"
+              value={task.dueDate}
+              onChange={(e) => handleEdit(index, 'dueDate', e.target.value)}
+            />
+            <Input
+              type="number"
+              value={task.estimate}
+              onChange={(e) => handleEdit(index, 'estimate', e.target.value)}
+            />
+          </div>
+          <Button onClick={() => handleDelete(index)}>
+            <Trash2 className="h-4 w-4" />
+          </Button>
+        </CardContent>
+      </Card>
+    ))}
+  </div>
+  
+  <DialogFooter>
+    <Button variant="outline" onClick={onCancel}>Cancel</Button>
+    <Button onClick={onSubmit}>Submit to GitLab ({count} tasks)</Button>
+  </DialogFooter>
+</Dialog>
+```
+
+**Features:**
+- Editable fields for all task properties
+- Delete button per task
+- Real-time validation
+- Submit count in button
+- Cancel without saving
+
+### Inline Editing Pattern
+
+Requirements and other entities support inline editing without dialogs:
+
+**Implementation:**
+```typescript
+// Editable title
+<input
+  type="text"
+  value={requirement.title}
+  onChange={(e) => updateRequirement(req.id, { title: e.target.value })}
+  className="font-semibold text-lg border-0 focus:outline-none"
+/>
+
+// Editable description
+<textarea
+  value={requirement.description}
+  onChange={(e) => updateRequirement(req.id, { description: e.target.value })}
+  className="w-full p-2 border rounded"
+  rows={3}
+/>
+
+// Dropdown selectors
+<select
+  value={requirement.epic}
+  onChange={(e) => updateRequirement(req.id, { epic: e.target.value })}
+>
+  <option value="">No Epic</option>
+  {epics.map(epic => <option key={epic} value={epic}>{epic}</option>)}
+</select>
+
+<select
+  value={requirement.priority}
+  onChange={(e) => updateRequirement(req.id, { priority: e.target.value })}
+>
+  <option value="must">Must Have</option>
+  <option value="should">Should Have</option>
+  <option value="could">Could Have</option>
+  <option value="wont">Won't Have</option>
+</select>
+```
+
+**Benefits:**
+- Immediate feedback
+- No modal dialogs
+- Faster editing workflow
+- Optimistic UI updates
 
 ### Navigation Patterns
 
@@ -1686,6 +1959,381 @@ The system is built to handle multiple projects with different GitLab instances 
 
 With comprehensive testing strategies, performance optimizations, and clear deployment procedures, ProjectFlow is production-ready and maintainable for long-term success.
 
+
+#### 21. Chat-Based AI Service
+
+**Responsibilities:**
+- Manage chat conversation history
+- Handle iterative AI interactions
+- Support "Add More" refinement workflow
+- Maintain context across multiple prompts
+
+**Interface:**
+```typescript
+interface ChatAIService {
+  // Chat Management
+  createConversation(projectId: string, feature: 'task_generation' | 'requirement_extraction'): Promise<Conversation>
+  getConversation(conversationId: string): Promise<Conversation>
+  addMessage(conversationId: string, message: ChatMessage): Promise<ChatMessage>
+  clearConversation(conversationId: string): Promise<void>
+  
+  // AI Interaction
+  generateWithContext(conversationId: string, prompt: string, config: GenerationConfig): Promise<GenerationResult>
+  refineGeneration(conversationId: string, additionalPrompt: string): Promise<GenerationResult>
+  
+  // Sprint Configuration
+  configureSprintContext(conversationId: string, config: SprintConfig): Promise<void>
+}
+
+interface Conversation {
+  id: string
+  projectId: string
+  feature: 'task_generation' | 'requirement_extraction'
+  messages: ChatMessage[]
+  sprintConfig?: SprintConfig
+  generatedContent: GeneratedContent[]
+  createdAt: Date
+  updatedAt: Date
+}
+
+interface ChatMessage {
+  id: string
+  conversationId: string
+  role: 'user' | 'assistant'
+  content: string
+  timestamp: Date
+}
+
+interface SprintConfig {
+  startDate: Date
+  durationWeeks: number
+  teamCapacity?: number
+}
+
+interface GenerationConfig {
+  sprintConfig?: SprintConfig
+  existingContent?: GeneratedContent[]
+  refinementMode: boolean
+}
+
+interface GenerationResult {
+  content: GeneratedContent[]
+  message: string
+  conversationId: string
+}
+
+interface GeneratedContent {
+  id: string
+  type: 'task' | 'requirement' | 'label' | 'milestone'
+  data: any
+  createdAt: Date
+}
+```
+
+#### 22. Review and Bulk Edit Service
+
+**Responsibilities:**
+- Manage review sessions for generated content
+- Handle bulk editing operations
+- Validate content before submission
+- Submit batches to GitLab
+
+**Interface:**
+```typescript
+interface ReviewService {
+  // Review Session Management
+  createReviewSession(projectId: string, content: GeneratedContent[]): Promise<ReviewSession>
+  getReviewSession(sessionId: string): Promise<ReviewSession>
+  updateReviewSession(sessionId: string, updates: Partial<ReviewSession>): Promise<ReviewSession>
+  closeReviewSession(sessionId: string): Promise<void>
+  
+  // Content Editing
+  updateContentItem(sessionId: string, itemId: string, updates: any): Promise<GeneratedContent>
+  deleteContentItem(sessionId: string, itemId: string): Promise<void>
+  
+  // Validation and Submission
+  validateContent(sessionId: string): Promise<ValidationResult>
+  submitToGitLab(sessionId: string): Promise<SubmissionResult>
+  
+  // Bulk Operations
+  bulkUpdatePriority(sessionId: string, itemIds: string[], priority: string): Promise<void>
+  bulkUpdateDueDate(sessionId: string, itemIds: string[], dueDate: Date): Promise<void>
+}
+
+interface ReviewSession {
+  id: string
+  projectId: string
+  conversationId?: string
+  content: GeneratedContent[]
+  status: 'draft' | 'validated' | 'submitted'
+  createdAt: Date
+  updatedAt: Date
+}
+
+interface ValidationResult {
+  isValid: boolean
+  errors: ValidationError[]
+  warnings: ValidationWarning[]
+}
+
+interface ValidationError {
+  itemId: string
+  field: string
+  message: string
+}
+
+interface ValidationWarning {
+  itemId: string
+  message: string
+}
+
+interface SubmissionResult {
+  success: boolean
+  createdIssues: string[]
+  createdLabels: string[]
+  createdMilestones: string[]
+  errors: SubmissionError[]
+}
+
+interface SubmissionError {
+  itemId: string
+  message: string
+  gitlabError?: any
+}
+```
+
+#### 23. Panel State Management Service
+
+**Responsibilities:**
+- Manage split-panel collapse/expand state
+- Persist panel preferences
+- Handle responsive layout adjustments
+
+**Interface:**
+```typescript
+interface PanelStateService {
+  // State Management
+  getPanelState(userId: string, page: string): Promise<PanelState>
+  updatePanelState(userId: string, page: string, state: PanelState): Promise<void>
+  resetPanelState(userId: string, page: string): Promise<void>
+  
+  // Panel Operations
+  collapsePanel(userId: string, page: string, panel: 'left' | 'right'): Promise<void>
+  expandPanel(userId: string, page: string, panel: 'left' | 'right'): Promise<void>
+  togglePanel(userId: string, page: string, panel: 'left' | 'right'): Promise<void>
+}
+
+interface PanelState {
+  leftCollapsed: boolean
+  rightCollapsed: boolean
+  leftWidth?: number
+  rightWidth?: number
+  lastUpdated: Date
+}
+```
+
+## Extended Database Schema for New Features
+
+### Conversations Table
+```sql
+CREATE TABLE conversations (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  project_id UUID REFERENCES projects(id) ON DELETE CASCADE,
+  feature TEXT CHECK (feature IN ('task_generation', 'requirement_extraction')),
+  sprint_config JSONB,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_conversations_project ON conversations(project_id);
+CREATE INDEX idx_conversations_feature ON conversations(feature);
+```
+
+### Chat Messages Table
+```sql
+CREATE TABLE chat_messages (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  conversation_id UUID REFERENCES conversations(id) ON DELETE CASCADE,
+  role TEXT CHECK (role IN ('user', 'assistant')),
+  content TEXT NOT NULL,
+  timestamp TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_chat_messages_conversation ON chat_messages(conversation_id);
+CREATE INDEX idx_chat_messages_timestamp ON chat_messages(timestamp DESC);
+```
+
+### Review Sessions Table
+```sql
+CREATE TABLE review_sessions (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  project_id UUID REFERENCES projects(id) ON DELETE CASCADE,
+  conversation_id UUID REFERENCES conversations(id),
+  content JSONB NOT NULL,
+  status TEXT CHECK (status IN ('draft', 'validated', 'submitted')),
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_review_sessions_project ON review_sessions(project_id);
+CREATE INDEX idx_review_sessions_status ON review_sessions(status);
+```
+
+### Panel States Table
+```sql
+CREATE TABLE panel_states (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+  page TEXT NOT NULL,
+  left_collapsed BOOLEAN DEFAULT FALSE,
+  right_collapsed BOOLEAN DEFAULT FALSE,
+  left_width INTEGER,
+  right_width INTEGER,
+  last_updated TIMESTAMPTZ DEFAULT NOW(),
+  UNIQUE(user_id, page)
+);
+
+CREATE INDEX idx_panel_states_user ON panel_states(user_id);
+```
+
+## Updated TypeScript Types
+
+```typescript
+// Chat Types
+interface Conversation {
+  id: string
+  projectId: string
+  feature: 'task_generation' | 'requirement_extraction'
+  messages: ChatMessage[]
+  sprintConfig?: SprintConfig
+  generatedContent: GeneratedContent[]
+  createdAt: Date
+  updatedAt: Date
+}
+
+interface ChatMessage {
+  id: string
+  conversationId: string
+  role: 'user' | 'assistant'
+  content: string
+  timestamp: Date
+}
+
+interface SprintConfig {
+  startDate: Date
+  durationWeeks: number
+  teamCapacity?: number
+}
+
+// Review Types
+interface ReviewSession {
+  id: string
+  projectId: string
+  conversationId?: string
+  content: GeneratedContent[]
+  status: 'draft' | 'validated' | 'submitted'
+  createdAt: Date
+  updatedAt: Date
+}
+
+interface GeneratedContent {
+  id: string
+  type: 'task' | 'requirement' | 'label' | 'milestone'
+  data: any
+  createdAt: Date
+}
+
+// Panel State Types
+interface PanelState {
+  leftCollapsed: boolean
+  rightCollapsed: boolean
+  leftWidth?: number
+  rightWidth?: number
+  lastUpdated: Date
+}
+
+// MoSCoW Priority Type
+type MoSCoWPriority = 'must' | 'should' | 'could' | 'wont'
+
+// Extended Requirement Type
+interface Requirement {
+  id: string
+  projectId: string
+  title: string
+  description?: string
+  priority: MoSCoWPriority
+  status: RequirementStatus
+  category?: 'functional' | 'non-functional' | 'technical' | 'business'
+  epicId?: string
+  ownerId?: string
+  acceptanceCriteria: string[]
+  linkedTasks: string[]
+  taskProgress?: {
+    completed: number
+    total: number
+  }
+  createdAt: Date
+  updatedAt: Date
+}
+```
+
+## UI Component Specifications
+
+### Split-Panel Layout Component
+```typescript
+interface SplitPanelLayoutProps {
+  leftPanel: React.ReactNode
+  rightPanel: React.ReactNode
+  page: string
+  defaultLeftCollapsed?: boolean
+  defaultRightCollapsed?: boolean
+  onPanelStateChange?: (state: PanelState) => void
+}
+
+// Usage
+<SplitPanelLayout
+  page="tasks"
+  leftPanel={<AITaskGenerator />}
+  rightPanel={<TaskList />}
+/>
+```
+
+### Chat Interface Component
+```typescript
+interface ChatInterfaceProps {
+  conversationId: string
+  onGenerate: (prompt: string) => Promise<void>
+  onRefine: (prompt: string) => Promise<void>
+  onReset: () => void
+  isGenerating: boolean
+  sprintConfig?: SprintConfig
+  onSprintConfigChange?: (config: SprintConfig) => void
+}
+```
+
+### Review Dialog Component
+```typescript
+interface ReviewDialogProps {
+  sessionId: string
+  content: GeneratedContent[]
+  onUpdate: (itemId: string, updates: any) => void
+  onDelete: (itemId: string) => void
+  onSubmit: () => Promise<void>
+  onCancel: () => void
+}
+```
+
+### Inline Editable Field Component
+```typescript
+interface InlineEditableProps {
+  value: string
+  onSave: (newValue: string) => Promise<void>
+  type: 'text' | 'textarea' | 'select'
+  options?: Array<{ label: string; value: string }>
+  placeholder?: string
+  className?: string
+}
+```
 
 ## Additional Components and Services
 

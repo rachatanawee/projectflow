@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter, useParams } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
@@ -13,6 +13,8 @@ import { ProjectLayout } from '@/components/project-layout'
 
 export default function ProjectsPage() {
   const router = useRouter()
+  const params = useParams()
+  const locale = params.locale as string
   const [projects, setProjects] = useState<MockProject[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [searchQuery, setSearchQuery] = useState('')
@@ -22,7 +24,7 @@ export default function ProjectsPage() {
       try {
         const data = await mockProjectsAPI.list()
         setProjects(data)
-      } catch (error) {
+      } catch {
         toast.error('Failed to load projects')
       } finally {
         setIsLoading(false)
@@ -74,7 +76,10 @@ export default function ProjectsPage() {
               <h1 className="text-3xl font-bold text-gray-900">Projects</h1>
               <p className="text-gray-600 mt-1">Manage your GitLab projects</p>
             </div>
-            <Button className="bg-purple-600 hover:bg-purple-700">
+            <Button 
+              className="bg-purple-600 hover:bg-purple-700"
+              onClick={() => router.push(`/${locale}/projects/new`)}
+            >
               <Plus className="h-4 w-4 mr-2" />
               New Project
             </Button>
@@ -180,7 +185,10 @@ export default function ProjectsPage() {
               {searchQuery ? 'Try adjusting your search' : 'Get started by creating your first project'}
             </p>
             {!searchQuery && (
-              <Button className="bg-purple-600 hover:bg-purple-700">
+              <Button 
+                className="bg-purple-600 hover:bg-purple-700"
+                onClick={() => router.push(`/${locale}/projects/new`)}
+              >
                 <Plus className="h-4 w-4 mr-2" />
                 Create Project
               </Button>

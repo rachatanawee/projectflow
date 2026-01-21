@@ -1,6 +1,6 @@
 'use client'
 
-import { LayoutDashboard, Users, Settings, LogOut, ChevronLeft, ChevronRight, Languages, User, FileText, TrendingUp, BarChart3, GitCompare } from 'lucide-react'
+import { LayoutDashboard, Users, Settings, LogOut, ChevronLeft, ChevronRight, Languages, User, FileText, TrendingUp, BarChart3, GitCompare, BookOpen } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { logout } from '@/lib/actions/auth'
 import { Button } from './ui/button'
@@ -106,6 +106,10 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
         <Link href={`/${locale}/dashboard`} className={`flex items-center gap-3 px-3 py-2 text-sm font-medium transition-all duration-200 ${pathname === `/${locale}/dashboard` ? 'bg-primary text-primary-foreground rounded-lg' : 'rounded-lg hover:bg-accent/50'} ${collapsed ? 'justify-center' : ''}`}>
           <LayoutDashboard className="h-5 w-5" />
           {!collapsed && t('overview')}
+        </Link>
+        <Link href={`/${locale}/guide`} className={`flex items-center gap-3 px-3 py-2 text-sm font-medium transition-all duration-200 ${pathname === `/${locale}/guide` ? 'bg-blue-600 text-white rounded-lg' : 'rounded-lg hover:bg-blue-50 text-blue-600 border border-blue-200'} ${collapsed ? 'justify-center' : ''}`}>
+          <BookOpen className="h-5 w-5" />
+          {!collapsed && 'User Guide'}
         </Link>
         {userIsAdmin && (
           <Link href={`/${locale}/users`} className={`flex items-center gap-3 px-3 py-2 text-sm font-medium transition-all duration-200 ${pathname === `/${locale}/users` ? 'bg-primary text-primary-foreground rounded-lg' : 'rounded-lg hover:bg-accent/50'} ${collapsed ? 'justify-center' : ''}`}>
