@@ -12,17 +12,17 @@ import {
 export default function GuidePage() {
   return (
     <ProjectLayout>
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
+      <div className="min-h-screen bg-gray-50">
         {/* Header */}
-        <div className="bg-white border-b shadow-sm">
-          <div className="max-w-7xl mx-auto px-6 py-12">
-            <div className="flex items-center gap-4 mb-3">
-              <div className="bg-gradient-to-br from-blue-600 to-indigo-600 p-3 rounded-xl shadow-lg">
+        <div className="bg-white border-b">
+          <div className="max-w-7xl mx-auto px-6 py-10">
+            <div className="flex items-center gap-4 mb-2">
+              <div className="bg-gray-900 p-3 rounded-lg">
                 <BookOpen className="h-7 w-7 text-white" />
               </div>
               <div>
-                <h1 className="text-4xl font-bold text-gray-900 tracking-tight">คู่มือการใช้งาน ProjectFlow</h1>
-                <p className="text-gray-600 text-lg mt-1">
+                <h1 className="text-3xl font-bold text-gray-900">คู่มือการใช้งาน ProjectFlow</h1>
+                <p className="text-gray-600 text-base mt-1">
                   ระบบบริหารจัดการโปรเจกต์ด้วย AI และ GitLab Integration
                 </p>
               </div>
@@ -32,96 +32,137 @@ export default function GuidePage() {
 
         <div className="max-w-7xl mx-auto px-6 py-8 space-y-8">
           {/* Executive Summary */}
-          <Card className="border border-slate-200 shadow-xl bg-white">
-            <CardHeader className="bg-gradient-to-r from-slate-50 to-blue-50 border-b">
-              <CardTitle className="flex items-center gap-2 text-2xl">
-                <Target className="h-6 w-6 text-blue-600" />
+          <Card className="border shadow-sm bg-white">
+            <CardHeader className="border-b bg-gray-50">
+              <CardTitle className="flex items-center gap-2 text-xl font-semibold">
+                <Target className="h-5 w-5 text-gray-700" />
                 สรุปสำหรับผู้บริหาร
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-6 space-y-6">
               <div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">ProjectFlow คืออะไร?</h3>
-                <p className="text-gray-700 text-lg leading-relaxed">
-                  <span className="font-semibold text-blue-600">ProjectFlow</span> เป็นระบบบริหารจัดการโปรเจกต์ที่ขับเคลื่อนด้วย AI 
-                  ออกแบบมาเพื่อช่วยทีมพัฒนาซอฟต์แวร์ในการวางแผน ดำเนินการ และติดตามโปรเจกต์อย่างมีประสิทธิภาพ 
-                  โดยใช้ <span className="font-bold text-blue-700">GitLab CE เป็นแกนหลัก (Core)</span> ในการจัดเก็บ Requirements, Tasks และ Assignments 
-                  พร้อมการเชื่อมต่อแบบ Real-time
+                <h3 className="text-lg font-semibold text-gray-900 mb-3">ProjectFlow คืออะไร?</h3>
+                <p className="text-gray-700 leading-relaxed mb-4">
+                  <span className="font-semibold text-gray-900">ProjectFlow</span> เป็นระบบบริหารจัดการโปรเจกต์ที่ใช้ <span className="font-semibold text-gray-900">AI เป็นผู้ช่วยหลัก</span> 
+                  ในการจัดการ Requirements, Tasks และ Issues ช่วยลดภาระงานด้านเอกสารและการวางแผนของทีม 
+                  โดยเชื่อมต่อกับ GitLab เพื่อให้ทีมพัฒนาทำงานได้อย่างราบรื่น พร้อมระบบรายงานและติดตามแบบ Real-time
                 </p>
+                
+                <div className="bg-purple-50 p-5 rounded-lg border border-purple-200 mb-4">
+                  <div className="flex items-start gap-3">
+                    <Sparkles className="h-7 w-7 text-purple-700 mt-1 flex-shrink-0" />
+                    <div>
+                      <h4 className="font-semibold text-gray-900 text-base mb-2">AI ช่วยจัดการงานเอกสารและวางแผน</h4>
+                      <p className="text-gray-700 text-sm mb-3">
+                        AI ทำหน้าที่เป็น <strong>ผู้ช่วยอัจฉริยะ</strong> ที่ช่วยแปลงความต้องการเป็นแผนงานที่ชัดเจน:
+                      </p>
+                      <ul className="space-y-2 text-sm text-gray-700">
+                        <li className="flex items-start gap-2">
+                          <span className="bg-purple-600 text-white px-2 py-0.5 rounded text-xs font-medium mt-0.5">Requirements</span>
+                          <span>AI อ่านบันทึกการประชุมและสรุปเป็น Requirements พร้อม Acceptance Criteria อัตโนมัติ</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <span className="bg-blue-600 text-white px-2 py-0.5 rounded text-xs font-medium mt-0.5">Tasks</span>
+                          <span>AI แบ่งงานเป็น Tasks ย่อยๆ พร้อมประมาณเวลาและลำดับการทำงาน ไม่ต้องนั่งวางแผนเอง</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <span className="bg-green-600 text-white px-2 py-0.5 rounded text-xs font-medium mt-0.5">Issues</span>
+                          <span>AI สร้าง GitLab Issues พร้อมมอบหมายงานให้ทีมอัตโนมัติ ลดงานเอกสาร</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <span className="bg-orange-600 text-white px-2 py-0.5 rounded text-xs font-medium mt-0.5">Smart</span>
+                          <span>AI เรียนรู้จากโปรเจกต์เก่าเพื่อประมาณการที่แม่นยำขึ้นเรื่อยๆ</span>
+                        </li>
+                      </ul>
+                      <div className="mt-3 pt-3 border-t border-purple-200">
+                        <p className="text-xs text-gray-600">
+                          <strong>ประโยชน์:</strong> ลดเวลาทำเอกสารและวางแผนจาก 2-3 วัน เหลือเพียง 30 นาที 
+                          ทีมสามารถเริ่มทำงานได้เร็วขึ้น และมีเวลามากขึ้นสำหรับการพัฒนาจริง
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              <div className="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-xl border border-blue-200 mb-4 shadow-sm">
+              <div className="bg-blue-50 p-5 rounded-lg border border-blue-200 mb-4">
                 <div className="flex items-start gap-3">
-                  <GitBranch className="h-8 w-8 text-blue-700 mt-1 flex-shrink-0" />
+                  <GitBranch className="h-7 w-7 text-blue-700 mt-1 flex-shrink-0" />
                   <div>
-                    <h4 className="font-bold text-blue-900 text-lg mb-2">🎯 GitLab เป็นแกนหลัก (Core System)</h4>
-                    <p className="text-blue-800 mb-3">
-                      ProjectFlow ใช้ <strong>GitLab CE</strong> เป็นระบบหลักในการจัดเก็บและจัดการข้อมูลทั้งหมด:
+                    <h4 className="font-semibold text-gray-900 text-base mb-2">Single Source of Truth</h4>
+                    <p className="text-gray-700 text-sm mb-3">
+                      ProjectFlow เชื่อมต่อกับ <strong>GitLab</strong> เพื่อให้ข้อมูลทั้งหมดอยู่ในที่เดียว ลดความซ้ำซ้อนและเพิ่มความแม่นยำ:
                     </p>
-                    <ul className="space-y-2 text-sm text-blue-900">
+                    <ul className="space-y-2 text-sm text-gray-700">
                       <li className="flex items-start gap-2">
-                        <span className="bg-blue-600 text-white px-2 py-0.5 rounded text-xs font-bold mt-0.5">REQ</span>
-                        <span><strong>Requirements</strong> → จัดเก็บเป็น GitLab Issues พร้อม label "requirement"</span>
+                        <span className="bg-blue-600 text-white px-2 py-0.5 rounded text-xs font-medium mt-0.5">Requirements</span>
+                        <span>ความต้องการของระบบถูกบันทึกและติดตามใน GitLab Issues</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <span className="bg-emerald-600 text-white px-2 py-0.5 rounded text-xs font-bold mt-0.5">TASK</span>
-                        <span><strong>Tasks</strong> → สร้างเป็น GitLab Issues พร้อม Milestone และ Assignee</span>
+                        <span className="bg-green-600 text-white px-2 py-0.5 rounded text-xs font-medium mt-0.5">Tasks</span>
+                        <span>งานทั้งหมดถูกสร้างและมอบหมายผ่าน GitLab พร้อม Timeline</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <span className="bg-indigo-600 text-white px-2 py-0.5 rounded text-xs font-bold mt-0.5">ASSIGN</span>
-                        <span><strong>Assignments</strong> → มอบหมายงานผ่าน GitLab Assignee และ Due Date</span>
+                        <span className="bg-purple-600 text-white px-2 py-0.5 rounded text-xs font-medium mt-0.5">Progress</span>
+                        <span>ความคืบหน้าอัพเดทอัตโนมัติจากการทำงานจริงของทีม</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <span className="bg-amber-600 text-white px-2 py-0.5 rounded text-xs font-bold mt-0.5">SYNC</span>
-                        <span><strong>Real-time Sync</strong> → อัพเดทสถานะอัตโนมัติจาก GitLab</span>
+                        <span className="bg-orange-600 text-white px-2 py-0.5 rounded text-xs font-medium mt-0.5">Traceability</span>
+                        <span>ติดตามได้ว่า Requirement ไหนเชื่อมโยงกับ Task และ Code ใด</span>
                       </li>
                     </ul>
+                    <div className="mt-3 pt-3 border-t border-blue-200">
+                      <p className="text-xs text-gray-600">
+                        <strong>เปรียบเทียบ:</strong> เหมือนการใช้ MS Project ร่วมกับ Excel แต่ข้อมูลทั้งหมดเชื่อมโยงกันอัตโนมัติ 
+                        ไม่ต้องอัพเดทหลายที่ และมีการ sync กับงานจริงของทีมพัฒนา
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-gradient-to-br from-emerald-50 to-teal-50 p-5 rounded-xl border border-emerald-200 shadow-sm">
+                <div className="bg-white p-5 rounded-lg border border-gray-200">
                   <div className="flex items-center gap-2 mb-3">
-                    <TrendingUp className="h-6 w-6 text-emerald-600" />
-                    <h4 className="font-bold text-gray-900">ประโยชน์ที่ได้รับ</h4>
+                    <TrendingUp className="h-5 w-5 text-gray-700" />
+                    <h4 className="font-semibold text-gray-900">ประโยชน์ที่ได้รับ</h4>
                   </div>
                   <ul className="space-y-2 text-sm text-gray-700">
                     <li className="flex items-start gap-2">
-                      <ArrowRight className="h-4 w-4 text-emerald-600 mt-0.5 flex-shrink-0" />
-                      <span><strong>ลดความซ้ำซ้อน</strong> ระหว่าง Requirements, Tasks และ Tests ด้วยการเชื่อมโยงผ่าน GitLab</span>
+                      <span className="text-gray-400 mt-0.5">•</span>
+                      <span><strong>ลดความซ้ำซ้อน</strong> AI ช่วยให้ Requirements, Tasks และ Tests เชื่อมโยงกันอัตโนมัติ</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <ArrowRight className="h-4 w-4 text-emerald-600 mt-0.5 flex-shrink-0" />
-                      <span><strong>เพิ่มความชัดเจน</strong> ด้วย Acceptance Criteria ที่เชื่อมโยงกับ Requirements และ Test Cases</span>
+                      <span className="text-gray-400 mt-0.5">•</span>
+                      <span><strong>เพิ่มความชัดเจน</strong> AI สร้าง Acceptance Criteria ที่ชัดเจนและวัดผลได้</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <ArrowRight className="h-4 w-4 text-emerald-600 mt-0.5 flex-shrink-0" />
-                      <span><strong>Traceability</strong> ติดตามได้ว่า Requirement ไหนถูกแปลงเป็น Task และ Test อะไรบ้าง</span>
+                      <span className="text-gray-400 mt-0.5">•</span>
+                      <span><strong>ลดเวลาวางแผน 60%</strong> AI แปลง Requirements เป็น Tasks ได้ใน 30 นาที</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <ArrowRight className="h-4 w-4 text-emerald-600 mt-0.5 flex-shrink-0" />
-                      <span><strong>ลดเวลาวางแผน 60%</strong> ด้วย AI Task Generation และ Single Source of Truth</span>
+                      <span className="text-gray-400 mt-0.5">•</span>
+                      <span><strong>ประมาณการแม่นยำ</strong> AI เรียนรู้จากโปรเจกต์เก่าเพื่อประมาณเวลาที่ดีขึ้น</span>
                     </li>
                   </ul>
                 </div>
 
-                <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-5 rounded-xl border border-blue-200 shadow-sm">
+                <div className="bg-white p-5 rounded-lg border border-gray-200">
                   <div className="flex items-center gap-2 mb-3">
-                    <Users className="h-6 w-6 text-blue-600" />
-                    <h4 className="font-bold text-gray-900">ผู้ใช้งานหลัก</h4>
+                    <Users className="h-5 w-5 text-gray-700" />
+                    <h4 className="font-semibold text-gray-900">ผู้ใช้งานหลัก</h4>
                   </div>
                   <ul className="space-y-2 text-sm text-gray-700">
                     <li className="flex items-start gap-2">
-                      <ArrowRight className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                      <span className="text-gray-400 mt-0.5">•</span>
                       <span><strong>Project Manager (PM)</strong> - วางแผนและติดตามโปรเจกต์</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <ArrowRight className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                      <span className="text-gray-400 mt-0.5">•</span>
                       <span><strong>System Analyst (SA)</strong> - กำหนด Requirements</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <ArrowRight className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                      <span className="text-gray-400 mt-0.5">•</span>
                       <span><strong>Development Team</strong> - ทำงานตาม Tasks</span>
                     </li>
                   </ul>
@@ -129,30 +170,30 @@ export default function GuidePage() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-gradient-to-br from-indigo-50 to-purple-50 p-5 rounded-xl border border-indigo-200 text-center shadow-sm hover:shadow-md transition-shadow">
-                  <Sparkles className="h-10 w-10 text-indigo-600 mx-auto mb-2" />
-                  <h3 className="font-semibold text-gray-900 mb-1">AI-Powered</h3>
-                  <p className="text-sm text-gray-600">สร้าง Tasks และประมาณการอัตโนมัติ</p>
+                <div className="bg-white p-5 rounded-lg border border-gray-200 text-center">
+                  <Sparkles className="h-8 w-8 text-gray-700 mx-auto mb-2" />
+                  <h3 className="font-semibold text-gray-900 mb-1 text-sm">AI-Powered</h3>
+                  <p className="text-xs text-gray-600">สร้าง Tasks และประมาณการอัตโนมัติ</p>
                 </div>
-                <div className="bg-gradient-to-br from-blue-50 to-cyan-50 p-5 rounded-xl border border-blue-200 text-center shadow-sm hover:shadow-md transition-shadow">
-                  <GitBranch className="h-10 w-10 text-blue-600 mx-auto mb-2" />
-                  <h3 className="font-semibold text-gray-900 mb-1">GitLab Integration</h3>
-                  <p className="text-sm text-gray-600">เชื่อมต่อกับ GitLab CE แบบ Seamless</p>
+                <div className="bg-white p-5 rounded-lg border border-gray-200 text-center">
+                  <GitBranch className="h-8 w-8 text-gray-700 mx-auto mb-2" />
+                  <h3 className="font-semibold text-gray-900 mb-1 text-sm">GitLab Integration</h3>
+                  <p className="text-xs text-gray-600">เชื่อมต่อกับ GitLab CE แบบ Seamless</p>
                 </div>
-                <div className="bg-gradient-to-br from-emerald-50 to-teal-50 p-5 rounded-xl border border-emerald-200 text-center shadow-sm hover:shadow-md transition-shadow">
-                  <BarChart3 className="h-10 w-10 text-emerald-600 mx-auto mb-2" />
-                  <h3 className="font-semibold text-gray-900 mb-1">Real-time Monitoring</h3>
-                  <p className="text-sm text-gray-600">ติดตามความคืบหน้าแบบ Real-time</p>
+                <div className="bg-white p-5 rounded-lg border border-gray-200 text-center">
+                  <BarChart3 className="h-8 w-8 text-gray-700 mx-auto mb-2" />
+                  <h3 className="font-semibold text-gray-900 mb-1 text-sm">Real-time Monitoring</h3>
+                  <p className="text-xs text-gray-600">ติดตามความคืบหน้าแบบ Real-time</p>
                 </div>
               </div>
             </CardContent>
           </Card>
 
           {/* Workflow */}
-          <Card className="border border-slate-200 shadow-xl bg-white">
-            <CardHeader className="bg-gradient-to-r from-slate-50 to-indigo-50 border-b">
-              <CardTitle className="flex items-center gap-2 text-2xl">
-                <Workflow className="h-6 w-6 text-indigo-600" />
+          <Card className="border shadow-sm bg-white">
+            <CardHeader className="border-b bg-gray-50">
+              <CardTitle className="flex items-center gap-2 text-xl font-semibold">
+                <Workflow className="h-5 w-5 text-gray-700" />
                 ขั้นตอนการทำงาน (Workflow)
               </CardTitle>
             </CardHeader>
@@ -263,10 +304,10 @@ export default function GuidePage() {
           </Card>
 
           {/* Key Features */}
-          <Card className="border border-slate-200 shadow-xl bg-white">
-            <CardHeader className="bg-gradient-to-r from-slate-50 to-emerald-50 border-b">
-              <CardTitle className="flex items-center gap-2 text-2xl">
-                <Sparkles className="h-6 w-6 text-emerald-600" />
+          <Card className="border shadow-sm bg-white">
+            <CardHeader className="border-b bg-gray-50">
+              <CardTitle className="flex items-center gap-2 text-xl font-semibold">
+                <Sparkles className="h-5 w-5 text-gray-700" />
                 ฟีเจอร์หลัก (Key Features)
               </CardTitle>
             </CardHeader>
@@ -415,31 +456,59 @@ export default function GuidePage() {
           </Card>
 
           {/* Support */}
-          <Card className="border border-slate-200 shadow-xl bg-white">
-            <CardHeader className="bg-gradient-to-r from-slate-50 to-slate-100 border-b">
-              <CardTitle className="flex items-center gap-2 text-2xl">
-                <BookOpen className="h-6 w-6 text-slate-600" />
-                ต้องการความช่วยเหลือ?
+          
+          {/* FAQ */}
+          <Card className="border shadow-sm bg-white">
+            <CardHeader className="border-b bg-gray-50">
+              <CardTitle className="flex items-center gap-2 text-xl font-semibold">
+                <CheckSquare className="h-5 w-5 text-gray-700" />
+                คำถามที่พบบ่อย (FAQ)
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-6">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="space-y-6">
                 {[
-                  { icon: BookOpen, color: 'purple', title: 'Documentation', desc: 'อ่านเอกสารเพิ่มเติมได้ที่ Wiki' },
-                  { icon: Users, color: 'blue', title: 'Community', desc: 'ถามคำถามในชุมชนผู้ใช้งาน' },
-                  { icon: Sparkles, color: 'green', title: 'Support', desc: 'ติดต่อทีม Support สำหรับความช่วยเหลือ' }
-                ].map((item, idx) => {
-                  const Icon = item.icon
-                  return (
-                    <div key={idx} className="text-center p-5 bg-gray-50 rounded-lg border border-gray-200">
-                      <div className={`bg-${item.color}-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3`}>
-                        <Icon className={`h-6 w-6 text-${item.color}-600`} />
-                      </div>
-                      <h3 className="font-semibold text-gray-900 mb-2">{item.title}</h3>
-                      <p className="text-sm text-gray-600">{item.desc}</p>
-                    </div>
-                  )
-                })}
+                  {
+                    q: 'AI สามารถสร้าง Requirements จากบันทึกการประชุมได้จริงหรือ?',
+                    a: 'ได้ครับ เพียงแค่ Copy บันทึกการประชุม (ภาษาไทยหรืออังกฤษ) มา Paste ในช่อง AI Requirements Analyzer แล้วคลิก "Analyze with AI" ระบบจะวิเคราะห์และสร้าง Requirements พร้อม Acceptance Criteria ให้อัตโนมัติ คุณสามารถแก้ไขและปรับแต่งได้ตามต้องการ'
+                  },
+                  {
+                    q: 'AI สร้าง Tasks ได้แม่นยำแค่ไหน? ต้องแก้เยอะไหม?',
+                    a: 'AI จะสร้าง Tasks พร้อมประมาณการเวลาจาก Requirements ที่คุณให้มา โดยทั่วไปแม่นยำประมาณ 70-80% คุณสามารถปรับแต่งได้แบบ Iterative (กด Generate ซ้ำได้) และ AI จะเรียนรู้จากโปรเจกต์เก่าเพื่อประมาณการที่ดีขึ้นเรื่อยๆ'
+                  },
+                  {
+                    q: 'ต้องใช้ GitLab หรือไม่? ใช้ GitHub ได้ไหม?',
+                    a: 'ปัจจุบันระบบรองรับเฉพาะ GitLab CE เท่านั้น เนื่องจากเป็น Core System ที่ใช้จัดเก็บ Requirements, Tasks และ Issues ทั้งหมด การใช้ GitLab ช่วยให้ข้อมูลทั้งหมดอยู่ในที่เดียวและ Sync กันอัตโนมัติ'
+                  },
+                  {
+                    q: 'ถ้าทีมไม่คุ้นเคยกับ GitLab จะใช้งานยากไหม?',
+                    a: 'ไม่ยากครับ PM และ SA ใช้งานผ่าน ProjectFlow ส่วนใหญ่ ส่วนทีมพัฒนาจะทำงานผ่าน GitLab ตามปกติ (สร้าง Branch, Commit, Merge Request) ระบบจะ Sync สถานะอัตโนมัติ ไม่ต้องเรียนรู้เครื่องมือใหม่'
+                  },
+                  {
+                    q: 'Gantt Chart แสดงข้อมูลจากไหน?',
+                    a: 'Gantt Chart ดึงข้อมูลจาก GitLab Milestones และ Issues โดยตรง แสดง Timeline, Dependencies และความคืบหน้าแบบ Real-time ไม่ต้องอัพเดทด้วยตนเอง'
+                  },
+                  {
+                    q: 'ข้อมูลโปรเจกต์เก่าจะหายไหมถ้าเปลี่ยนมาใช้ระบบนี้?',
+                    a: 'ไม่หายครับ เนื่องจากข้อมูลทั้งหมดจัดเก็บใน GitLab ของคุณเอง ProjectFlow เป็นเพียง Interface ที่ช่วยจัดการและแสดงผล ถ้าไม่ใช้ระบบแล้ว ข้อมูลทั้งหมดยังอยู่ใน GitLab'
+                  },
+                  {
+                    q: 'ราคาเท่าไหร่? คิดตาม User หรือ Project?',
+                    a: 'ระบบนี้เป็น Prototype สำหรับ Demo ยังไม่มีการเก็บค่าใช้จ่าย สำหรับการใช้งานจริง กรุณาติดต่อทีมขายเพื่อขอใบเสนอราคาตามความต้องการของบริษัทคุณ'
+                  },
+                  {
+                    q: 'สามารถ Export รายงานเป็น PDF หรือ Excel ได้ไหม?',
+                    a: 'ได้ครับ ระบบรองรับการ Export Dashboard, Gantt Chart, Cost Report และ Risk Report เป็น PDF และ Excel สำหรับนำเสนอผู้บริหารหรือ Stakeholders'
+                  }
+                ].map((faq, idx) => (
+                  <div key={idx} className="border-b border-gray-200 pb-5 last:border-0 last:pb-0">
+                    <h4 className="font-semibold text-gray-900 mb-2 flex items-start gap-2">
+                      <span className="text-blue-600 flex-shrink-0">Q:</span>
+                      <span>{faq.q}</span>
+                    </h4>
+                    <p className="text-sm text-gray-700 ml-6">{faq.a}</p>
+                  </div>
+                ))}
               </div>
             </CardContent>
           </Card>
