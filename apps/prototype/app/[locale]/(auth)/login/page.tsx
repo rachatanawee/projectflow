@@ -124,7 +124,8 @@ export default function LoginPage() {
                     id="email" 
                     type="email" 
                     name="email" 
-                    placeholder="Enter any email" 
+                    placeholder="demo@projectflow.com" 
+                    defaultValue="demo@projectflow.com"
                     required 
                     disabled={isLoading}
                     className="h-11 border-gray-300 focus:border-purple-500 focus:ring-purple-500"
@@ -138,7 +139,8 @@ export default function LoginPage() {
                     id="password" 
                     type="password" 
                     name="password" 
-                    placeholder="Enter any password"
+                    placeholder="demo123"
+                    defaultValue="demo123"
                     required 
                     disabled={isLoading}
                     className="h-11 border-gray-300 focus:border-purple-500 focus:ring-purple-500"

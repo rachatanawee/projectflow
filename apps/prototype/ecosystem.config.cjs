@@ -2,6 +2,7 @@ module.exports = {
   apps: [{
     name: 'pf-prototype',
     script: 'server.js',
+    interpreter: '/home/administrator/.bun/bin/bun',
     cwd: '/share/projectflow/apps/prototype',
     instances: 1,
     exec_mode: 'fork',
