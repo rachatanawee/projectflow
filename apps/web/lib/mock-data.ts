@@ -5,6 +5,9 @@
  * for the prototype. NO REAL DATA OR API CALLS.
  */
 
+import { wmsRequirements, wmsEpics } from './wms-data'
+import { wmsTasks } from './wms-tasks'
+
 // ============================================================================
 // TYPES
 // ============================================================================
@@ -150,11 +153,11 @@ const randomItem = <T>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length
 // ============================================================================
 
 export const mockUsers: MockUser[] = [
-  { id: '1', email: 'john@example.com', name: 'John Doe', avatar: '👨‍💻' },
-  { id: '2', email: 'jane@example.com', name: 'Jane Smith', avatar: '👩‍💼' },
-  { id: '3', email: 'bob@example.com', name: 'Bob Wilson', avatar: '👨‍🔧' },
-  { id: '4', email: 'alice@example.com', name: 'Alice Johnson', avatar: '👩‍🎨' },
-  { id: '5', email: 'charlie@example.com', name: 'Charlie Brown', avatar: '👨‍🚀' },
+  { id: '1', email: 'john@example.com', name: 'Bruce Wayne', avatar: '👨‍💻' },
+  { id: '2', email: 'jane@example.com', name: 'Diana Prince', avatar: '👩‍💼' },
+  { id: '3', email: 'bob@example.com', name: 'Clark Kent', avatar: '👨‍🔧' },
+  { id: '4', email: 'alice@example.com', name: 'Barry Allen', avatar: '👩‍🎨' },
+  { id: '5', email: 'charlie@example.com', name: 'Hal Jordan', avatar: '👨‍🚀' },
 ]
 
 export const mockProjects: MockProject[] = [
@@ -162,7 +165,7 @@ export const mockProjects: MockProject[] = [
     id: '1',
     name: 'E-Commerce Platform',
     description: 'Modern e-commerce platform with AI recommendations',
-    owner: 'John Doe',
+    owner: 'Bruce Wayne',
     members: 8,
     budget: 2500000,
     spent: 1200000,
@@ -173,22 +176,22 @@ export const mockProjects: MockProject[] = [
   },
   {
     id: '2',
-    name: 'Mobile App Redesign',
-    description: 'Complete redesign of mobile application',
-    owner: 'Jane Smith',
+    name: 'Warehouse Management System',
+    description: 'Comprehensive WMS with inventory tracking, order fulfillment, and real-time analytics',
+    owner: 'Diana Prince',
     members: 5,
-    budget: 1500000,
+    budget: 3200000,
     spent: 800000,
-    createdAt: '2024-02-01',
+    createdAt: '2024-01-10',
     lastActivity: '2024-02-12',
-    gitlabUrl: 'https://gitlab.example.com/mobile-app',
-    aiProvider: 'Anthropic Claude'
+    gitlabUrl: 'https://gitlab.example.com/wms',
+    aiProvider: 'OpenAI GPT-4'
   },
   {
     id: '3',
     name: 'API Gateway',
     description: 'Microservices API gateway implementation',
-    owner: 'Bob Wilson',
+    owner: 'Clark Kent',
     members: 6,
     budget: 1800000,
     spent: 600000,
@@ -209,7 +212,7 @@ export const mockTasks: MockTask[] = [
     status: 'done',
     priority: 'high',
     assignee: '1',
-    assigneeName: 'John Doe',
+    assigneeName: 'Bruce Wayne',
     labels: ['backend', 'security'],
     milestone: 'Phase 1',
     dueDate: '2026-01-10',
@@ -227,7 +230,7 @@ export const mockTasks: MockTask[] = [
     status: 'done',
     priority: 'high',
     assignee: '2',
-    assigneeName: 'Jane Smith',
+    assigneeName: 'Diana Prince',
     labels: ['frontend', 'ui'],
     milestone: 'Phase 1',
     dueDate: '2026-01-12',
@@ -244,7 +247,7 @@ export const mockTasks: MockTask[] = [
     status: 'done',
     priority: 'critical',
     assignee: '1',
-    assigneeName: 'John Doe',
+    assigneeName: 'Bruce Wayne',
     labels: ['backend', 'database'],
     milestone: 'Phase 1',
     dueDate: '2026-01-08',
@@ -261,7 +264,7 @@ export const mockTasks: MockTask[] = [
     status: 'in_progress',
     priority: 'medium',
     assignee: '4',
-    assigneeName: 'Alice Johnson',
+    assigneeName: 'Barry Allen',
     labels: ['devops', 'ci-cd'],
     milestone: 'Phase 1',
     dueDate: '2026-01-15',
@@ -277,7 +280,7 @@ export const mockTasks: MockTask[] = [
     status: 'done',
     priority: 'high',
     assignee: '4',
-    assigneeName: 'Alice Johnson',
+    assigneeName: 'Barry Allen',
     labels: ['devops', 'config'],
     milestone: 'Phase 1',
     dueDate: '2026-01-14',
@@ -294,7 +297,7 @@ export const mockTasks: MockTask[] = [
     status: 'in_progress',
     priority: 'medium',
     assignee: '3',
-    assigneeName: 'Bob Wilson',
+    assigneeName: 'Clark Kent',
     labels: ['backend', 'monitoring'],
     milestone: 'Phase 1',
     dueDate: '2026-01-17',
@@ -312,7 +315,7 @@ export const mockTasks: MockTask[] = [
     status: 'in_progress',
     priority: 'high',
     assignee: '1',
-    assigneeName: 'John Doe',
+    assigneeName: 'Bruce Wayne',
     labels: ['backend', 'users'],
     milestone: 'Phase 2',
     dueDate: '2026-01-25',
@@ -328,7 +331,7 @@ export const mockTasks: MockTask[] = [
     status: 'in_progress',
     priority: 'high',
     assignee: '2',
-    assigneeName: 'Jane Smith',
+    assigneeName: 'Diana Prince',
     labels: ['frontend', 'ui'],
     milestone: 'Phase 2',
     dueDate: '2026-01-27',
@@ -344,7 +347,7 @@ export const mockTasks: MockTask[] = [
     status: 'todo',
     priority: 'high',
     assignee: '3',
-    assigneeName: 'Bob Wilson',
+    assigneeName: 'Clark Kent',
     labels: ['backend', 'tasks'],
     milestone: 'Phase 2',
     dueDate: '2026-01-30',
@@ -359,7 +362,7 @@ export const mockTasks: MockTask[] = [
     status: 'todo',
     priority: 'medium',
     assignee: '2',
-    assigneeName: 'Jane Smith',
+    assigneeName: 'Diana Prince',
     labels: ['frontend', 'ui'],
     milestone: 'Phase 2',
     dueDate: '2026-02-02',
@@ -374,7 +377,7 @@ export const mockTasks: MockTask[] = [
     status: 'todo',
     priority: 'high',
     assignee: '1',
-    assigneeName: 'John Doe',
+    assigneeName: 'Bruce Wayne',
     labels: ['backend', 'security'],
     milestone: 'Phase 2',
     dueDate: '2026-02-04',
@@ -389,7 +392,7 @@ export const mockTasks: MockTask[] = [
     status: 'todo',
     priority: 'medium',
     assignee: '2',
-    assigneeName: 'Jane Smith',
+    assigneeName: 'Diana Prince',
     labels: ['frontend', 'ui'],
     milestone: 'Phase 2',
     dueDate: '2026-02-06',
@@ -406,7 +409,7 @@ export const mockTasks: MockTask[] = [
     status: 'todo',
     priority: 'critical',
     assignee: '3',
-    assigneeName: 'Bob Wilson',
+    assigneeName: 'Clark Kent',
     labels: ['backend', 'payment'],
     milestone: 'Phase 3',
     dueDate: '2026-02-12',
@@ -421,7 +424,7 @@ export const mockTasks: MockTask[] = [
     status: 'todo',
     priority: 'medium',
     assignee: '2',
-    assigneeName: 'Jane Smith',
+    assigneeName: 'Diana Prince',
     labels: ['frontend', 'charts'],
     milestone: 'Phase 3',
     dueDate: '2026-02-15',
@@ -436,7 +439,7 @@ export const mockTasks: MockTask[] = [
     status: 'blocked',
     priority: 'medium',
     assignee: '1',
-    assigneeName: 'John Doe',
+    assigneeName: 'Bruce Wayne',
     labels: ['backend', 'websocket'],
     milestone: 'Phase 3',
     dueDate: '2026-02-18',
@@ -451,7 +454,7 @@ export const mockTasks: MockTask[] = [
     status: 'todo',
     priority: 'medium',
     assignee: '3',
-    assigneeName: 'Bob Wilson',
+    assigneeName: 'Clark Kent',
     labels: ['backend', 'storage'],
     milestone: 'Phase 3',
     dueDate: '2026-02-20',
@@ -466,7 +469,7 @@ export const mockTasks: MockTask[] = [
     status: 'todo',
     priority: 'medium',
     assignee: '2',
-    assigneeName: 'Jane Smith',
+    assigneeName: 'Diana Prince',
     labels: ['frontend', 'analytics'],
     milestone: 'Phase 3',
     dueDate: '2026-02-22',
@@ -481,7 +484,7 @@ export const mockTasks: MockTask[] = [
     status: 'todo',
     priority: 'low',
     assignee: '5',
-    assigneeName: 'Charlie Brown',
+    assigneeName: 'Hal Jordan',
     labels: ['backend', 'email'],
     milestone: 'Phase 3',
     dueDate: '2026-02-21',
@@ -498,7 +501,7 @@ export const mockTasks: MockTask[] = [
     status: 'todo',
     priority: 'low',
     assignee: '5',
-    assigneeName: 'Charlie Brown',
+    assigneeName: 'Hal Jordan',
     labels: ['documentation'],
     milestone: 'Phase 4',
     dueDate: '2026-02-28',
@@ -513,7 +516,7 @@ export const mockTasks: MockTask[] = [
     status: 'todo',
     priority: 'high',
     assignee: '4',
-    assigneeName: 'Alice Johnson',
+    assigneeName: 'Barry Allen',
     labels: ['testing', 'quality'],
     milestone: 'Phase 4',
     dueDate: '2026-03-05',
@@ -528,7 +531,7 @@ export const mockTasks: MockTask[] = [
     status: 'todo',
     priority: 'medium',
     assignee: '1',
-    assigneeName: 'John Doe',
+    assigneeName: 'Bruce Wayne',
     labels: ['performance', 'optimization'],
     milestone: 'Phase 4',
     dueDate: '2026-03-08',
@@ -543,7 +546,7 @@ export const mockTasks: MockTask[] = [
     status: 'todo',
     priority: 'critical',
     assignee: '4',
-    assigneeName: 'Alice Johnson',
+    assigneeName: 'Barry Allen',
     labels: ['security', 'testing'],
     milestone: 'Phase 4',
     dueDate: '2026-03-12',
@@ -558,7 +561,7 @@ export const mockTasks: MockTask[] = [
     status: 'todo',
     priority: 'high',
     assignee: '5',
-    assigneeName: 'Charlie Brown',
+    assigneeName: 'Hal Jordan',
     labels: ['testing', 'uat'],
     milestone: 'Phase 4',
     dueDate: '2026-03-15',
@@ -573,7 +576,7 @@ export const mockTasks: MockTask[] = [
     status: 'todo',
     priority: 'critical',
     assignee: '4',
-    assigneeName: 'Alice Johnson',
+    assigneeName: 'Barry Allen',
     labels: ['deployment', 'production'],
     milestone: 'Phase 4',
     dueDate: '2026-03-20',
@@ -588,7 +591,7 @@ export const mockTasks: MockTask[] = [
     status: 'todo',
     priority: 'high',
     assignee: '4',
-    assigneeName: 'Alice Johnson',
+    assigneeName: 'Barry Allen',
     labels: ['testing', 'integration'],
     milestone: 'Phase 4',
     dueDate: '2026-03-10',
@@ -603,7 +606,7 @@ export const mockTasks: MockTask[] = [
     status: 'todo',
     priority: 'medium',
     assignee: '5',
-    assigneeName: 'Charlie Brown',
+    assigneeName: 'Hal Jordan',
     labels: ['documentation'],
     milestone: 'Phase 4',
     dueDate: '2026-03-14',
@@ -618,13 +621,14 @@ export const mockTasks: MockTask[] = [
     status: 'todo',
     priority: 'high',
     assignee: '3',
-    assigneeName: 'Bob Wilson',
+    assigneeName: 'Clark Kent',
     labels: ['devops', 'monitoring'],
     milestone: 'Phase 4',
     dueDate: '2026-03-17',
     startDate: '2026-03-14',
     timeEstimate: 16
   },
+  ...wmsTasks
 ]
 
 export const mockRequirements: MockRequirement[] = [
@@ -635,7 +639,7 @@ export const mockRequirements: MockRequirement[] = [
     description: 'Users must be able to register, login, and logout securely using email/password or social authentication (Google, Facebook, GitHub)',
     priority: 'critical',
     status: 'in_progress',
-    owner: 'John Doe',
+    owner: 'Bruce Wayne',
     category: 'Security',
     linkedIssues: ['1'],
     acceptanceCriteria: [
@@ -676,7 +680,7 @@ export const mockRequirements: MockRequirement[] = [
     description: 'Users should be able to reset their password via email verification link with token expiration',
     priority: 'high',
     status: 'approved',
-    owner: 'Jane Smith',
+    owner: 'Diana Prince',
     category: 'Features',
     linkedIssues: ['2'],
     acceptanceCriteria: [
@@ -710,7 +714,7 @@ export const mockRequirements: MockRequirement[] = [
     description: 'Display key metrics and charts showing user activity, sales data, and performance indicators with real-time updates',
     priority: 'high',
     status: 'draft',
-    owner: 'Bob Wilson',
+    owner: 'Clark Kent',
     category: 'Features',
     linkedIssues: [],
     acceptanceCriteria: [
@@ -744,6 +748,7 @@ export const mockRequirements: MockRequirement[] = [
       }
     ]
   },
+  ...wmsRequirements
 ]
 
 export const mockEpics: MockEpic[] = [
@@ -777,6 +782,7 @@ export const mockEpics: MockEpic[] = [
     issueCount: 15,
     completedIssues: 6
   },
+  ...wmsEpics
 ]
 
 export const mockRisks: MockRisk[] = [
@@ -790,7 +796,7 @@ export const mockRisks: MockRisk[] = [
     score: 12,
     status: 'identified',
     mitigation: 'Implement caching and request queuing',
-    owner: 'John Doe'
+    owner: 'Bruce Wayne'
   },
   {
     id: '2',
@@ -802,7 +808,7 @@ export const mockRisks: MockRisk[] = [
     score: 10,
     status: 'mitigating',
     mitigation: 'Cross-training team members and documentation',
-    owner: 'Jane Smith'
+    owner: 'Diana Prince'
   },
   {
     id: '3',
@@ -814,7 +820,103 @@ export const mockRisks: MockRisk[] = [
     score: 10,
     status: 'resolved',
     mitigation: 'Security audit completed and fixes implemented',
-    owner: 'Bob Wilson'
+    owner: 'Clark Kent'
+  },
+  {
+    id: 'wms-1',
+    projectId: '2',
+    title: 'Barcode Scanner Hardware Compatibility',
+    description: 'Different warehouse locations use various barcode scanner models that may not be compatible with the system',
+    impact: 4,
+    probability: 4,
+    score: 16,
+    status: 'identified',
+    mitigation: 'Conduct hardware audit and create compatibility matrix. Implement universal scanner driver support',
+    owner: 'Clark Kent'
+  },
+  {
+    id: 'wms-2',
+    projectId: '2',
+    title: 'Network Connectivity in Warehouse',
+    description: 'Poor WiFi coverage in warehouse areas may cause mobile app disconnections',
+    impact: 5,
+    probability: 3,
+    score: 15,
+    status: 'mitigating',
+    mitigation: 'Install additional WiFi access points. Implement offline mode with data sync',
+    owner: 'Barry Allen'
+  },
+  {
+    id: 'wms-3',
+    projectId: '2',
+    title: 'Data Migration from Legacy System',
+    description: 'Existing inventory data in old system may have inconsistencies and require extensive cleanup',
+    impact: 4,
+    probability: 4,
+    score: 16,
+    status: 'identified',
+    mitigation: 'Create data validation scripts. Plan phased migration with parallel run period',
+    owner: 'Diana Prince'
+  },
+  {
+    id: 'wms-4',
+    projectId: '2',
+    title: 'Peak Season Performance',
+    description: 'System may not handle peak season order volumes (3x normal load)',
+    impact: 5,
+    probability: 3,
+    score: 15,
+    status: 'mitigating',
+    mitigation: 'Conduct load testing. Implement auto-scaling infrastructure. Optimize database queries',
+    owner: 'Oliver Queen'
+  },
+  {
+    id: 'wms-5',
+    projectId: '2',
+    title: 'User Adoption Resistance',
+    description: 'Warehouse staff may resist switching from familiar manual processes to new digital system',
+    impact: 4,
+    probability: 3,
+    score: 12,
+    status: 'mitigating',
+    mitigation: 'Conduct training sessions. Create user-friendly mobile interface. Assign change champions',
+    owner: 'Diana Prince'
+  },
+  {
+    id: 'wms-6',
+    projectId: '2',
+    title: 'Third-party Shipping API Downtime',
+    description: 'Shipping carrier APIs may experience downtime affecting order fulfillment',
+    impact: 4,
+    probability: 2,
+    score: 8,
+    status: 'identified',
+    mitigation: 'Implement retry logic and fallback mechanisms. Cache shipping rates. Monitor API health',
+    owner: 'Hal Jordan'
+  },
+  {
+    id: 'wms-7',
+    projectId: '2',
+    title: 'Inventory Count Discrepancies',
+    description: 'Physical inventory may not match system records during initial rollout',
+    impact: 3,
+    probability: 4,
+    score: 12,
+    status: 'identified',
+    mitigation: 'Conduct full physical inventory before go-live. Implement cycle counting procedures',
+    owner: 'Clark Kent'
+  },
+  {
+    id: 'wms-8',
+    projectId: '2',
+    title: 'Mobile Device Battery Life',
+    description: 'Warehouse mobile devices may not last full shift with continuous scanning',
+    impact: 3,
+    probability: 3,
+    score: 9,
+    status: 'resolved',
+    mitigation: 'Procured extended battery packs. Optimized app power consumption',
+    owner: 'Barry Allen'
   },
 ]
 
@@ -1070,11 +1172,11 @@ export const mockAIAPI = {
  */
 export const mockChartData = {
   workloadDistribution: () => [
-    { name: 'John Doe', tasks: 12, hours: 96 },
-    { name: 'Jane Smith', tasks: 8, hours: 64 },
-    { name: 'Bob Wilson', tasks: 10, hours: 80 },
-    { name: 'Alice Johnson', tasks: 6, hours: 48 },
-    { name: 'Charlie Brown', tasks: 4, hours: 32 },
+    { name: 'Bruce Wayne', tasks: 12, hours: 96 },
+    { name: 'Diana Prince', tasks: 8, hours: 64 },
+    { name: 'Clark Kent', tasks: 10, hours: 80 },
+    { name: 'Barry Allen', tasks: 6, hours: 48 },
+    { name: 'Hal Jordan', tasks: 4, hours: 32 },
   ],
   
   burndownChart: () => {

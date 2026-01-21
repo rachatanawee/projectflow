@@ -26,7 +26,7 @@ import {
 } from '@/components/ui/select'
 import { 
   Search, CheckCircle2, Clock, Circle, XCircle,
-  Calendar, User, Sparkles, Trash2, GitBranch
+  Calendar, User, Sparkles, Trash2, GitBranch, ChevronLeft, ChevronRight, PlusCircle
 } from 'lucide-react'
 import { mockTasksAPI, type MockTask } from '@/lib/mock-data'
 import { toast } from 'sonner'
@@ -65,6 +65,8 @@ export default function TasksPage() {
   // Review Dialog
   const [showReviewDialog, setShowReviewDialog] = useState(false)
   const [isSyncing, setIsSyncing] = useState(false)
+  const [leftCollapsed, setLeftCollapsed] = useState(false)
+  const [rightCollapsed, setRightCollapsed] = useState(false)
 
   const filteredTasks = tasks.filter(task => {
     const matchesSearch = task.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -199,306 +201,356 @@ export default function TasksPage() {
 
   return (
     <ProjectLayout projectId={projectId}>
-      <div className="flex h-[calc(100vh-4rem)] overflow-hidden">
-        {/* Left Panel - AI Task Generator */}
-        <div className="w-1/2 border-r flex flex-col bg-white">
-          <div className="p-6 border-b">
-            <h2 className="text-xl font-bold flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-purple-600" />
-              AI Task Generator
-            </h2>
-            <p className="text-sm text-gray-600 mt-1">
-              Describe requirements and refine iteratively
-            </p>
-          </div>
-
-          <div className="p-4 bg-gray-50 border-b">
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <Label className="text-xs">Sprint Start</Label>
-                <Input
-                  type="date"
-                  value={sprintStartDate}
-                  onChange={(e) => setSprintStartDate(e.target.value)}
-                  className="mt-1 h-9"
-                />
-              </div>
-              <div>
-                <Label className="text-xs">Duration</Label>
-                <Select value={sprintDuration} onValueChange={setSprintDuration}>
-                  <SelectTrigger className="mt-1 h-9">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="1">1 week</SelectItem>
-                    <SelectItem value="2">2 weeks</SelectItem>
-                    <SelectItem value="3">3 weeks</SelectItem>
-                    <SelectItem value="4">4 weeks</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex-1 overflow-y-auto p-4 space-y-3">
-            {chatHistory.length === 0 ? (
-              <div className="flex flex-col items-center justify-center h-full text-center px-4">
-                <Sparkles className="h-12 w-12 text-gray-300 mb-3" />
-                <h3 className="text-base font-semibold text-gray-700 mb-2">
-                  Start Generating Tasks
-                </h3>
-                <p className="text-sm text-gray-500 max-w-sm">
-                  Describe what you want to build, and I'll generate tasks. 
-                  You can refine and add more details as we go.
-                </p>
-              </div>
+      <div className="p-6">
+        <div className="flex gap-6">
+          <div className={`bg-white border rounded-lg transition-all ${leftCollapsed ? 'w-16 p-2' : 'flex-1 p-6'}`}>
+            {leftCollapsed ? (
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setLeftCollapsed(false)}
+                className="w-full"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </Button>
             ) : (
               <>
-                {chatHistory.map((message, index) => (
-                  <div
-                    key={index}
-                    className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="text-xl font-bold flex items-center gap-2">
+                    <Sparkles className="h-5 w-5 text-purple-600" />
+                    AI Task Generator
+                  </h2>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => setLeftCollapsed(true)}
                   >
-                    <div
-                      className={`max-w-[85%] rounded-lg p-3 ${
-                        message.role === 'user'
-                          ? 'bg-purple-600 text-white'
-                          : 'bg-gray-100 text-gray-900'
-                      }`}
-                    >
-                      <div className="flex items-start gap-2">
-                        {message.role === 'assistant' && (
-                          <Sparkles className="h-3 w-3 mt-0.5 flex-shrink-0" />
-                        )}
-                        <div className="flex-1">
-                          <p className="text-sm whitespace-pre-wrap">{message.content}</p>
-                          <p className={`text-xs mt-1 ${
-                            message.role === 'user' ? 'text-purple-200' : 'text-gray-500'
-                          }`}>
-                            {message.timestamp.toLocaleTimeString()}
-                          </p>
-                        </div>
-                      </div>
+                    <ChevronLeft className="h-5 w-5" />
+                  </Button>
+                </div>
+
+                <div className="p-4 bg-gray-50 border rounded-lg mb-4">
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <Label className="text-xs">Sprint Start</Label>
+                      <Input
+                        type="date"
+                        value={sprintStartDate}
+                        onChange={(e) => setSprintStartDate(e.target.value)}
+                        className="mt-1 h-9"
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-xs">Duration</Label>
+                      <Select value={sprintDuration} onValueChange={setSprintDuration}>
+                        <SelectTrigger className="mt-1 h-9">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="1">1 week</SelectItem>
+                          <SelectItem value="2">2 weeks</SelectItem>
+                          <SelectItem value="3">3 weeks</SelectItem>
+                          <SelectItem value="4">4 weeks</SelectItem>
+                        </SelectContent>
+                      </Select>
                     </div>
                   </div>
-                ))}
+                </div>
+
+                <div className="space-y-3 max-h-[400px] overflow-y-auto">
+                  {chatHistory.length === 0 ? (
+                    <div className="flex flex-col items-center justify-center h-64 text-center px-4">
+                      <Sparkles className="h-12 w-12 text-gray-300 mb-3" />
+                      <h3 className="text-base font-semibold text-gray-700 mb-2">
+                        Start Generating Tasks
+                      </h3>
+                      <p className="text-sm text-gray-500 max-w-sm">
+                        Describe what you want to build, and I'll generate tasks. 
+                        You can refine and add more details as we go.
+                      </p>
+                    </div>
+                  ) : (
+                    <>
+                      {chatHistory.map((message, index) => (
+                        <div
+                          key={index}
+                          className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                        >
+                          <div
+                            className={`max-w-[85%] rounded-lg p-3 ${
+                              message.role === 'user'
+                                ? 'bg-purple-600 text-white'
+                                : 'bg-gray-100 text-gray-900'
+                            }`}
+                          >
+                            <div className="flex items-start gap-2">
+                              {message.role === 'assistant' && (
+                                <Sparkles className="h-3 w-3 mt-0.5 flex-shrink-0" />
+                              )}
+                              <div className="flex-1">
+                                <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                                <p className={`text-xs mt-1 ${
+                                  message.role === 'user' ? 'text-purple-200' : 'text-gray-500'
+                                }`}>
+                                  {message.timestamp.toLocaleTimeString()}
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </>
+                  )}
+                </div>
+
+                <div className="mt-4">
+                  <Textarea
+                    placeholder={chatHistory.length === 0 
+                      ? "e.g., Build a user authentication system with email/password login..."
+                      : "Add more details or refinements..."
+                    }
+                    value={currentPrompt}
+                    onChange={(e) => setCurrentPrompt(e.target.value)}
+                    rows={3}
+                    className="resize-none mb-2"
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+                        handleGenerateTasks()
+                      }
+                    }}
+                  />
+                  <div className="flex items-center justify-between">
+                    <div className="flex gap-2">
+                      {chatHistory.length > 0 && (
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={handleResetChat}
+                          disabled={isGenerating}
+                        >
+                          <XCircle className="h-3 w-3 mr-1" />
+                          Reset
+                        </Button>
+                      )}
+                      <span className="text-xs text-gray-500 flex items-center">
+                        Cmd/Ctrl + Enter
+                      </span>
+                    </div>
+                    <div className="flex gap-2">
+                      <Button
+                        onClick={() => {
+                          if (!currentPrompt.trim()) {
+                            toast.error('Please enter a prompt')
+                            return
+                          }
+                          handleGenerateTasks()
+                          setTimeout(() => {
+                            setCurrentPrompt('')
+                          }, 2100)
+                        }}
+                        disabled={isGenerating || !currentPrompt.trim()}
+                        size="sm"
+                        variant="outline"
+                        className="border-purple-200 text-purple-700"
+                      >
+                        <PlusCircle className="h-3 w-3 mr-1" />
+                        Add More
+                      </Button>
+                      <Button
+                        onClick={handleGenerateTasks}
+                        disabled={isGenerating || !currentPrompt.trim()}
+                        size="sm"
+                        className="bg-purple-600 hover:bg-purple-700"
+                      >
+                        {isGenerating ? (
+                          <>
+                            <Clock className="h-3 w-3 mr-1 animate-spin" />
+                            Generating...
+                          </>
+                        ) : (
+                          <>
+                            <Sparkles className="h-3 w-3 mr-1" />
+                            {chatHistory.length === 0 ? 'Generate' : 'Refine'}
+                          </>
+                        )}
+                      </Button>
+                    </div>
+                  </div>
+                </div>
               </>
             )}
           </div>
 
-          <div className="p-4 border-t bg-white">
-            <Textarea
-              placeholder={chatHistory.length === 0 
-                ? "e.g., Build a user authentication system with email/password login..."
-                : "Add more details or refinements..."
-              }
-              value={currentPrompt}
-              onChange={(e) => setCurrentPrompt(e.target.value)}
-              rows={3}
-              className="resize-none mb-2"
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
-                  handleGenerateTasks()
-                }
-              }}
-            />
-            <div className="flex items-center justify-between">
-              <div className="flex gap-2">
-                {chatHistory.length > 0 && (
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={handleResetChat}
-                    disabled={isGenerating}
-                  >
-                    <XCircle className="h-3 w-3 mr-1" />
-                    Reset
-                  </Button>
-                )}
-                <span className="text-xs text-gray-500 flex items-center">
-                  Cmd/Ctrl + Enter
-                </span>
-              </div>
+          <div className={`bg-white border rounded-lg transition-all ${rightCollapsed ? 'w-16 p-2' : 'flex-1 p-6'}`}>
+            {rightCollapsed ? (
               <Button
-                onClick={handleGenerateTasks}
-                disabled={isGenerating || !currentPrompt.trim()}
-                size="sm"
-                className="bg-purple-600 hover:bg-purple-700"
+                variant="ghost"
+                size="icon"
+                onClick={() => setRightCollapsed(false)}
+                className="w-full"
               >
-                {isGenerating ? (
-                  <>
-                    <Clock className="h-3 w-3 mr-1 animate-spin" />
-                    Generating...
-                  </>
-                ) : (
-                  <>
-                    <Sparkles className="h-3 w-3 mr-1" />
-                    {chatHistory.length === 0 ? 'Generate' : 'Refine'}
-                  </>
-                )}
+                <ChevronLeft className="h-5 w-5" />
               </Button>
-            </div>
-          </div>
-        </div>
+            ) : (
+              <>
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="text-xl font-bold">Tasks</h2>
+                  <div className="flex gap-2">
+                    <Button
+                      onClick={handleSyncGitLab}
+                      disabled={isSyncing}
+                      size="sm"
+                      variant="outline"
+                    >
+                      <GitBranch className="h-3 w-3 mr-1" />
+                      {isSyncing ? 'Syncing...' : 'Sync GitLab'}
+                    </Button>
+                    {generatedTasks.length > 0 && (
+                      <Button
+                        onClick={() => setShowReviewDialog(true)}
+                        size="sm"
+                        className="bg-purple-600 hover:bg-purple-700"
+                      >
+                        Review & Submit ({generatedTasks.length})
+                      </Button>
+                    )}
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => setRightCollapsed(true)}
+                    >
+                      <ChevronRight className="h-5 w-5" />
+                    </Button>
+                  </div>
+                </div>
 
-        {/* Right Panel - Tasks List */}
-        <div className="w-1/2 flex flex-col bg-gray-50">
-          <div className="p-6 bg-white border-b">
-            <div className="flex items-center justify-between mb-4">
-              <div>
-                <h2 className="text-xl font-bold">Tasks</h2>
-                <p className="text-sm text-gray-600">
-                  {generatedTasks.length > 0 && `${generatedTasks.length} generated, `}
-                  {filteredTasks.length} total
-                </p>
-              </div>
-              <div className="flex gap-2">
-                <Button
-                  onClick={handleSyncGitLab}
-                  disabled={isSyncing}
-                  size="sm"
-                  variant="outline"
-                >
-                  <GitBranch className="h-3 w-3 mr-1" />
-                  {isSyncing ? 'Syncing...' : 'Sync GitLab'}
-                </Button>
+                <div className="flex gap-2 mb-4">
+                  <div className="flex-1 relative">
+                    <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 h-3 w-3 text-gray-400" />
+                    <Input
+                      type="text"
+                      placeholder="Search..."
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      className="pl-7 h-8 text-sm"
+                    />
+                  </div>
+                  <Select value={statusFilter} onValueChange={setStatusFilter}>
+                    <SelectTrigger className="w-32 h-8 text-sm">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Status</SelectItem>
+                      <SelectItem value="todo">To Do</SelectItem>
+                      <SelectItem value="in_progress">In Progress</SelectItem>
+                      <SelectItem value="done">Done</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <Select value={priorityFilter} onValueChange={setPriorityFilter}>
+                    <SelectTrigger className="w-32 h-8 text-sm">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Priority</SelectItem>
+                      <SelectItem value="critical">Critical</SelectItem>
+                      <SelectItem value="high">High</SelectItem>
+                      <SelectItem value="medium">Medium</SelectItem>
+                      <SelectItem value="low">Low</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
                 {generatedTasks.length > 0 && (
-                  <Button
-                    onClick={() => setShowReviewDialog(true)}
-                    size="sm"
-                    className="bg-purple-600 hover:bg-purple-700"
-                  >
-                    Review & Submit ({generatedTasks.length})
-                  </Button>
-                )}
-              </div>
-            </div>
-
-            <div className="flex gap-2">
-              <div className="flex-1 relative">
-                <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 h-3 w-3 text-gray-400" />
-                <Input
-                  type="text"
-                  placeholder="Search..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-7 h-8 text-sm"
-                />
-              </div>
-              <Select value={statusFilter} onValueChange={setStatusFilter}>
-                <SelectTrigger className="w-32 h-8 text-sm">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Status</SelectItem>
-                  <SelectItem value="todo">To Do</SelectItem>
-                  <SelectItem value="in_progress">In Progress</SelectItem>
-                  <SelectItem value="done">Done</SelectItem>
-                </SelectContent>
-              </Select>
-              <Select value={priorityFilter} onValueChange={setPriorityFilter}>
-                <SelectTrigger className="w-32 h-8 text-sm">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Priority</SelectItem>
-                  <SelectItem value="critical">Critical</SelectItem>
-                  <SelectItem value="high">High</SelectItem>
-                  <SelectItem value="medium">Medium</SelectItem>
-                  <SelectItem value="low">Low</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-
-          {generatedTasks.length > 0 && (
-            <div className="p-4 bg-purple-50 border-b">
-              <h3 className="text-sm font-semibold mb-2 flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-purple-600" />
-                AI Generated Tasks ({generatedTasks.length})
-              </h3>
-              <div className="space-y-2 max-h-48 overflow-y-auto">
-                {generatedTasks.map((task, index) => (
-                  <Card key={index} className="bg-white">
-                    <CardContent className="p-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex-1 min-w-0">
-                          <h4 className="font-medium text-xs truncate">{task.title}</h4>
-                          <div className="flex items-center gap-2 mt-1">
-                            <Badge className={`text-xs py-0 ${
-                              task.priority === 'critical' ? 'bg-red-100 text-red-700' :
-                              task.priority === 'high' ? 'bg-orange-100 text-orange-700' :
-                              task.priority === 'medium' ? 'bg-yellow-100 text-yellow-700' :
-                              'bg-gray-100 text-gray-700'
-                            }`}>
-                              {task.priority}
-                            </Badge>
-                            <span className="text-xs text-gray-500">
-                              {new Date(task.dueDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <div className="flex-1 overflow-y-auto p-4 space-y-2">
-            {filteredTasks.map((task) => (
-              <Card key={task.id} className="hover:shadow-md transition-shadow cursor-pointer bg-white">
-                <CardContent className="p-3">
-                  <div className="flex items-start gap-3">
-                    <div className="mt-0.5">
-                      {getStatusIcon(task.status)}
-                    </div>
-                    
-                    <div className="flex-1 min-w-0">
-                      <h3 className="font-semibold text-sm text-gray-900 mb-1 truncate">{task.title}</h3>
-                      <p className="text-xs text-gray-600 line-clamp-1">{task.description}</p>
-
-                      <div className="flex flex-wrap items-center gap-2 mt-2">
-                        <Badge className={`text-xs py-0 ${getStatusBadge(task.status)}`}>
-                          {task.status.replace('_', ' ')}
-                        </Badge>
-                        <Badge className={`text-xs py-0 ${getPriorityBadge(task.priority)}`}>
-                          {task.priority}
-                        </Badge>
-                        
-                        {task.assigneeName && (
-                          <div className="flex items-center gap-1 text-gray-600">
-                            <User className="h-3 w-3" />
-                            <span className="text-xs">{task.assigneeName}</span>
-                          </div>
-                        )}
-                        
-                        {task.dueDate && (
-                          <div className="flex items-center gap-1 text-gray-600">
-                            <Calendar className="h-3 w-3" />
-                            <span className="text-xs">
-                              {new Date(task.dueDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
-                            </span>
-                          </div>
-                        )}
-                      </div>
+                  <div className="p-4 bg-purple-50 border rounded-lg mb-4">
+                    <h3 className="text-sm font-semibold mb-2 flex items-center gap-2">
+                      <Sparkles className="h-4 w-4 text-purple-600" />
+                      AI Generated Tasks ({generatedTasks.length})
+                    </h3>
+                    <div className="space-y-2 max-h-48 overflow-y-auto">
+                      {generatedTasks.map((task, index) => (
+                        <Card key={index} className="bg-white">
+                          <CardContent className="p-2">
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="flex-1 min-w-0">
+                                <h4 className="font-medium text-xs truncate">{task.title}</h4>
+                                <div className="flex items-center gap-2 mt-1">
+                                  <Badge className={`text-xs py-0 ${
+                                    task.priority === 'critical' ? 'bg-red-100 text-red-700' :
+                                    task.priority === 'high' ? 'bg-orange-100 text-orange-700' :
+                                    task.priority === 'medium' ? 'bg-yellow-100 text-yellow-700' :
+                                    'bg-gray-100 text-gray-700'
+                                  }`}>
+                                    {task.priority}
+                                  </Badge>
+                                  <span className="text-xs text-gray-500">
+                                    {new Date(task.dueDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      ))}
                     </div>
                   </div>
-                </CardContent>
-              </Card>
-            ))}
+                )}
 
-            {filteredTasks.length === 0 && (
-              <div className="flex flex-col items-center justify-center h-full text-center">
-                <Circle className="h-12 w-12 text-gray-300 mb-3" />
-                <h3 className="text-base font-medium text-gray-700 mb-2">No tasks found</h3>
-                <p className="text-sm text-gray-500">
-                  {searchQuery || statusFilter !== 'all' || priorityFilter !== 'all'
-                    ? 'Try adjusting your filters'
-                    : 'Generate tasks using AI on the left'}
-                </p>
-              </div>
+                <div className="space-y-2 max-h-[600px] overflow-y-auto">
+                  {filteredTasks.map((task) => (
+                    <Card key={task.id} className="hover:shadow-md transition-shadow cursor-pointer bg-white">
+                      <CardContent className="p-3">
+                        <div className="flex items-start gap-3">
+                          <div className="mt-0.5">
+                            {getStatusIcon(task.status)}
+                          </div>
+                          
+                          <div className="flex-1 min-w-0">
+                            <h3 className="font-semibold text-sm text-gray-900 mb-1 truncate">{task.title}</h3>
+                            <p className="text-xs text-gray-600 line-clamp-1">{task.description}</p>
+
+                            <div className="flex flex-wrap items-center gap-2 mt-2">
+                              <Badge className={`text-xs py-0 ${getStatusBadge(task.status)}`}>
+                                {task.status.replace('_', ' ')}
+                              </Badge>
+                              <Badge className={`text-xs py-0 ${getPriorityBadge(task.priority)}`}>
+                                {task.priority}
+                              </Badge>
+                              
+                              {task.assigneeName && (
+                                <div className="flex items-center gap-1 text-gray-600">
+                                  <User className="h-3 w-3" />
+                                  <span className="text-xs">{task.assigneeName}</span>
+                                </div>
+                              )}
+                              
+                              {task.dueDate && (
+                                <div className="flex items-center gap-1 text-gray-600">
+                                  <Calendar className="h-3 w-3" />
+                                  <span className="text-xs">
+                                    {new Date(task.dueDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                                  </span>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+
+                  {filteredTasks.length === 0 && (
+                    <div className="flex flex-col items-center justify-center h-64 text-center">
+                      <Circle className="h-12 w-12 text-gray-300 mb-3" />
+                      <h3 className="text-base font-medium text-gray-700 mb-2">No tasks found</h3>
+                      <p className="text-sm text-gray-500">
+                        {searchQuery || statusFilter !== 'all' || priorityFilter !== 'all'
+                          ? 'Try adjusting your filters'
+                          : 'Generate tasks using AI on the left'}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </>
             )}
           </div>
         </div>

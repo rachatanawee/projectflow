@@ -5,9 +5,10 @@ import { useParams } from 'next/navigation'
 import { ProjectLayout } from '@/components/project-layout'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { Sparkles, FileText, Trash2, Plus, Save, ListTodo, ArrowRight, CheckSquare, ChevronLeft, ChevronRight, PlusCircle } from 'lucide-react'
+import { Sparkles, FileText, Trash2, Plus, Save, ListTodo, ArrowRight, CheckSquare, ChevronLeft, ChevronRight, PlusCircle, Search, GitBranch } from 'lucide-react'
 import { toast } from 'sonner'
 import { useRouter } from 'next/navigation'
+import { Input } from '@/components/ui/input'
 
 interface Requirement {
   id: string
@@ -31,9 +32,11 @@ export default function RequirementsPage() {
   const [isAnalyzing, setIsAnalyzing] = useState(false)
   const [leftCollapsed, setLeftCollapsed] = useState(false)
   const [rightCollapsed, setRightCollapsed] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
+  const [isSyncing, setIsSyncing] = useState(false)
   const [requirements, setRequirements] = useState<Requirement[]>([
     {
-      id: '1',
+      id: 'req-ui-1',
       title: 'User Authentication System',
       description: 'Users must be able to register, login, and logout securely using email/password or social authentication (Google, Facebook, GitHub)',
       priority: 'must',
@@ -46,7 +49,7 @@ export default function RequirementsPage() {
       ]
     },
     {
-      id: '2',
+      id: 'req-ui-2',
       title: 'Password Reset Functionality',
       description: 'Users should be able to reset their password via email verification link with token expiration',
       priority: 'should',
@@ -58,7 +61,7 @@ export default function RequirementsPage() {
       ]
     },
     {
-      id: '3',
+      id: 'req-ui-3',
       title: 'Dashboard with Analytics',
       description: 'Display key metrics and charts showing user activity, sales data, and performance indicators with real-time updates',
       priority: 'must',
@@ -71,119 +74,119 @@ export default function RequirementsPage() {
       ]
     },
     {
-      id: '4',
+      id: 'req-ui-4',
       title: 'Mobile Responsive Design',
       description: 'Application must work seamlessly on mobile devices (iOS and Android) with touch-optimized interface',
       priority: 'must',
       category: 'non-functional'
     },
     {
-      id: '5',
+      id: 'req-ui-5',
       title: 'API Rate Limiting',
       description: 'Implement rate limiting to prevent abuse (100 requests per minute per user) with proper error messages',
       priority: 'should',
       category: 'technical'
     },
     {
-      id: '6',
+      id: 'req-ui-6',
       title: 'Data Export Feature',
       description: 'Users could export their data in CSV, Excel, or PDF format with customizable columns',
       priority: 'could',
       category: 'functional'
     },
     {
-      id: '7',
+      id: 'req-ui-7',
       title: 'Multi-language Support',
       description: 'Support English and Thai languages with easy switching mechanism',
       priority: 'should',
       category: 'functional'
     },
     {
-      id: '8',
+      id: 'req-ui-8',
       title: 'Role-Based Access Control',
       description: 'Implement RBAC with roles: Admin, Manager, User with granular permissions',
       priority: 'must',
       category: 'functional'
     },
     {
-      id: '9',
+      id: 'req-ui-9',
       title: 'Email Notifications',
       description: 'Send email notifications for important events (new user, password reset, system alerts)',
       priority: 'should',
       category: 'functional'
     },
     {
-      id: '10',
+      id: 'req-ui-10',
       title: 'Search Functionality',
       description: 'Global search with filters, sorting, and pagination across all data entities',
       priority: 'must',
       category: 'functional'
     },
     {
-      id: '11',
+      id: 'req-ui-11',
       title: 'Audit Logging',
       description: 'Log all user actions for security and compliance purposes with retention policy',
       priority: 'should',
       category: 'technical'
     },
     {
-      id: '12',
+      id: 'req-ui-12',
       title: 'Performance Optimization',
       description: 'Page load time must be under 2 seconds with lazy loading and caching strategies',
       priority: 'must',
       category: 'non-functional'
     },
     {
-      id: '13',
+      id: 'req-ui-13',
       title: 'Data Backup System',
       description: 'Automated daily backups with 30-day retention and easy restore functionality',
       priority: 'must',
       category: 'technical'
     },
     {
-      id: '14',
+      id: 'req-ui-14',
       title: 'Dark Mode Support',
       description: 'Users could switch between light and dark themes with preference persistence',
       priority: 'could',
       category: 'functional'
     },
     {
-      id: '15',
+      id: 'req-ui-15',
       title: 'API Documentation',
       description: 'Comprehensive API documentation with examples using Swagger/OpenAPI',
       priority: 'should',
       category: 'technical'
     },
     {
-      id: '16',
+      id: 'req-ui-16',
       title: 'File Upload System',
       description: 'Support file uploads (images, documents) with size limits and virus scanning',
       priority: 'must',
       category: 'functional'
     },
     {
-      id: '17',
+      id: 'req-ui-17',
       title: 'Real-time Notifications',
       description: 'In-app notifications using WebSocket for instant updates',
       priority: 'should',
       category: 'functional'
     },
     {
-      id: '18',
+      id: 'req-ui-18',
       title: 'Security Compliance',
       description: 'Meet OWASP Top 10 security standards and GDPR compliance requirements',
       priority: 'must',
       category: 'non-functional'
     },
     {
-      id: '19',
+      id: 'req-ui-19',
       title: 'Integration with Third-party Services',
       description: 'Integrate with payment gateways, CRM systems, and analytics tools',
       priority: 'should',
       category: 'technical'
     },
     {
-      id: '20',
+      id: 'req-ui-20',
       title: 'Automated Testing',
       description: 'Unit tests, integration tests, and E2E tests with 80% code coverage',
       priority: 'should',
@@ -204,140 +207,140 @@ export default function RequirementsPage() {
     setTimeout(() => {
       const mockRequirements: Requirement[] = [
         {
-          id: '1',
+          id: `gen-${Date.now()}-1`,
           title: 'User Authentication System',
           description: 'Users must be able to register, login, and logout securely using email/password or social authentication (Google, Facebook, GitHub)',
           priority: 'must',
           category: 'functional'
         },
         {
-          id: '2',
+          id: 'req-ui-2',
           title: 'Password Reset Functionality',
           description: 'Users should be able to reset their password via email verification link with token expiration',
           priority: 'should',
           category: 'functional'
         },
         {
-          id: '3',
+          id: 'req-ui-3',
           title: 'Dashboard with Analytics',
           description: 'Display key metrics and charts showing user activity, sales data, and performance indicators with real-time updates',
           priority: 'must',
           category: 'functional'
         },
         {
-          id: '4',
+          id: 'req-ui-4',
           title: 'Mobile Responsive Design',
           description: 'Application must work seamlessly on mobile devices (iOS and Android) with touch-optimized interface',
           priority: 'must',
           category: 'non-functional'
         },
         {
-          id: '5',
+          id: 'req-ui-5',
           title: 'API Rate Limiting',
           description: 'Implement rate limiting to prevent abuse (100 requests per minute per user) with proper error messages',
           priority: 'should',
           category: 'technical'
         },
         {
-          id: '6',
+          id: 'req-ui-6',
           title: 'Data Export Feature',
           description: 'Users could export their data in CSV, Excel, or PDF format with customizable columns',
           priority: 'could',
           category: 'functional'
         },
         {
-          id: '7',
+          id: 'req-ui-7',
           title: 'Multi-language Support',
           description: 'Support English and Thai languages with easy switching mechanism',
           priority: 'should',
           category: 'functional'
         },
         {
-          id: '8',
+          id: 'req-ui-8',
           title: 'Role-Based Access Control',
           description: 'Implement RBAC with roles: Admin, Manager, User with granular permissions',
           priority: 'must',
           category: 'functional'
         },
         {
-          id: '9',
+          id: 'req-ui-9',
           title: 'Email Notifications',
           description: 'Send email notifications for important events (new user, password reset, system alerts)',
           priority: 'should',
           category: 'functional'
         },
         {
-          id: '10',
+          id: 'req-ui-10',
           title: 'Search Functionality',
           description: 'Global search with filters, sorting, and pagination across all data entities',
           priority: 'must',
           category: 'functional'
         },
         {
-          id: '11',
+          id: 'req-ui-11',
           title: 'Audit Logging',
           description: 'Log all user actions for security and compliance purposes with retention policy',
           priority: 'should',
           category: 'technical'
         },
         {
-          id: '12',
+          id: 'req-ui-12',
           title: 'Performance Optimization',
           description: 'Page load time must be under 2 seconds with lazy loading and caching strategies',
           priority: 'must',
           category: 'non-functional'
         },
         {
-          id: '13',
+          id: 'req-ui-13',
           title: 'Data Backup System',
           description: 'Automated daily backups with 30-day retention and easy restore functionality',
           priority: 'must',
           category: 'technical'
         },
         {
-          id: '14',
+          id: 'req-ui-14',
           title: 'Dark Mode Support',
           description: 'Users could switch between light and dark themes with preference persistence',
           priority: 'could',
           category: 'functional'
         },
         {
-          id: '15',
+          id: 'req-ui-15',
           title: 'API Documentation',
           description: 'Comprehensive API documentation with examples using Swagger/OpenAPI',
           priority: 'should',
           category: 'technical'
         },
         {
-          id: '16',
+          id: 'req-ui-16',
           title: 'File Upload System',
           description: 'Support file uploads (images, documents) with size limits and virus scanning',
           priority: 'must',
           category: 'functional'
         },
         {
-          id: '17',
+          id: 'req-ui-17',
           title: 'Real-time Notifications',
           description: 'In-app notifications using WebSocket for instant updates',
           priority: 'should',
           category: 'functional'
         },
         {
-          id: '18',
+          id: 'req-ui-18',
           title: 'Security Compliance',
           description: 'Meet OWASP Top 10 security standards and GDPR compliance requirements',
           priority: 'must',
           category: 'non-functional'
         },
         {
-          id: '19',
+          id: 'req-ui-19',
           title: 'Integration with Third-party Services',
           description: 'Integrate with payment gateways, CRM systems, and analytics tools',
           priority: 'should',
           category: 'technical'
         },
         {
-          id: '20',
+          id: 'req-ui-20',
           title: 'Automated Testing',
           description: 'Unit tests, integration tests, and E2E tests with 80% code coverage',
           priority: 'should',
@@ -375,6 +378,19 @@ export default function RequirementsPage() {
       business: 'bg-pink-100 text-pink-700'
     }
     return colors[category as keyof typeof colors]
+  }
+
+  const filteredRequirements = requirements.filter(req =>
+    req.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    req.description.toLowerCase().includes(searchQuery.toLowerCase())
+  )
+
+  const handleSyncGitLab = async () => {
+    setIsSyncing(true)
+    setTimeout(() => {
+      toast.success('Synced 8 requirements from GitLab (label: requirement)')
+      setIsSyncing(false)
+    }, 1500)
   }
 
   return (
@@ -474,9 +490,18 @@ export default function RequirementsPage() {
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
                     <FileText className="h-5 w-5" />
-                    <h2 className="text-xl font-bold">Requirements ({requirements.length})</h2>
+                    <h2 className="text-xl font-bold">Requirements ({filteredRequirements.length})</h2>
                   </div>
                   <div className="flex gap-2">
+                    <Button
+                      onClick={handleSyncGitLab}
+                      disabled={isSyncing}
+                      size="sm"
+                      variant="outline"
+                    >
+                      <GitBranch className="h-3 w-3 mr-1" />
+                      {isSyncing ? 'Syncing...' : 'Sync'}
+                    </Button>
                     {requirements.length > 0 && (
                       <Button onClick={() => toast.success('Saved')} className="bg-green-600">
                         <Save className="h-4 w-4 mr-2" />
@@ -493,8 +518,19 @@ export default function RequirementsPage() {
                   </div>
                 </div>
 
+                <div className="mb-4 relative">
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                  <Input
+                    type="text"
+                    placeholder="Search requirements..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="pl-9"
+                  />
+                </div>
+
             <div className="space-y-4 max-h-[600px] overflow-y-auto">
-              {requirements.map((req) => (
+              {filteredRequirements.map((req) => (
                   <div key={req.id} className="border-2 rounded-lg p-4">
                     <div className="flex justify-between items-start mb-2">
                       <input

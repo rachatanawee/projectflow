@@ -44,9 +44,34 @@ export default function ProjectDashboardPage() {
 
   const budgetPercentage = Math.round((project.spent / project.budget) * 100)
   
-  const workloadData = mockChartData.workloadDistribution()
-  const burndownData = mockChartData.burndownChart()
-  const costData = mockChartData.costTrends()
+  const workloadData = projectId === '2' ? [
+    { name: 'Diana Prince', tasks: 8, hours: 64 },
+    { name: 'Clark Kent', tasks: 6, hours: 48 },
+    { name: 'Barry Allen', tasks: 8, hours: 64 },
+    { name: 'Hal Jordan', tasks: 5, hours: 40 },
+    { name: 'Oliver Queen', tasks: 4, hours: 32 },
+  ] : mockChartData.workloadDistribution()
+  
+  const burndownData = projectId === '2' ? (() => {
+    const data = []
+    for (let i = 0; i <= 40; i++) {
+      data.push({
+        day: i,
+        ideal: 35 - (i * 0.875),
+        actual: 35 - (i * 0.8) + (Math.random() * 2 - 1)
+      })
+    }
+    return data
+  })() : mockChartData.burndownChart()
+  
+  const costData = projectId === '2' ? [
+    { month: 'Jan', estimated: 400000, actual: 380000 },
+    { month: 'Feb', estimated: 800000, actual: 800000 },
+    { month: 'Mar', estimated: 1200000, actual: 1150000 },
+    { month: 'Apr', estimated: 1600000, actual: 1580000 },
+    { month: 'May', estimated: 2000000, actual: 1950000 },
+    { month: 'Jun', estimated: 2400000, actual: 2300000 },
+  ] : mockChartData.costTrends()
   
   const taskStatusData = [
     { name: 'Done', value: taskStats.done, color: '#10b981' },
@@ -252,7 +277,7 @@ export default function ProjectDashboardPage() {
                 </div>
                 <div className="flex-1">
                   <p className="text-sm font-medium">Member added</p>
-                  <p className="text-xs text-gray-600">Alice Johnson joined the team</p>
+                  <p className="text-xs text-gray-600">Barry Allen joined the team</p>
                   <p className="text-xs text-gray-400 mt-1">1 day ago</p>
                 </div>
               </div>
@@ -267,19 +292,19 @@ export default function ProjectDashboardPage() {
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <Button variant="outline" className="h-20 flex-col gap-2">
+              <Button variant="outline" className="h-20 flex-col gap-2" onClick={() => router.push(`/${params.locale}/projects/${projectId}/tasks`)}>
                 <GitBranch className="h-5 w-5" />
                 <span className="text-sm">View Tasks</span>
               </Button>
-              <Button variant="outline" className="h-20 flex-col gap-2">
+              <Button variant="outline" className="h-20 flex-col gap-2" onClick={() => router.push(`/${params.locale}/projects/${projectId}/team`)}>
                 <Users className="h-5 w-5" />
                 <span className="text-sm">Team</span>
               </Button>
-              <Button variant="outline" className="h-20 flex-col gap-2">
+              <Button variant="outline" className="h-20 flex-col gap-2" onClick={() => router.push(`/${params.locale}/projects/${projectId}/costs`)}>
                 <DollarSign className="h-5 w-5" />
                 <span className="text-sm">Costs</span>
               </Button>
-              <Button variant="outline" className="h-20 flex-col gap-2">
+              <Button variant="outline" className="h-20 flex-col gap-2" onClick={() => router.push(`/${params.locale}/projects/${projectId}/risks`)}>
                 <AlertTriangle className="h-5 w-5" />
                 <span className="text-sm">Risks</span>
               </Button>

@@ -2,8 +2,8 @@
 
 import { 
   LayoutDashboard, LogOut, ChevronLeft, ChevronRight, Languages,
-  GitBranch, ListTodo, FileText, DollarSign, AlertTriangle,
-  BarChart3, Users, Settings, Sparkles, Calendar, CheckSquare
+  GitBranch, ListTodo, FileText, DollarSign, Users2,
+  BarChart3, Users, Settings, Sparkles, Calendar, CheckSquare, AlertTriangle
 } from 'lucide-react'
 import { Button } from './ui/button'
 import Link from 'next/link'
@@ -51,9 +51,11 @@ export function ProjectSidebar({ collapsed, onToggle, projectId }: ProjectSideba
     { section: 'Execution' },
     { href: `/${locale}/projects/${projectId}/tasks`, icon: ListTodo, label: 'Tasks' },
     { href: `/${locale}/projects/${projectId}/gantt`, icon: Calendar, label: 'Gantt Chart' },
+    { href: `/${locale}/projects/${projectId}/traceability`, icon: GitBranch, label: 'Traceability' },
     { href: `/${locale}/projects/${projectId}/acceptance`, icon: CheckSquare, label: 'Acceptance' },
     { section: 'Monitoring' },
     { href: `/${locale}/projects/${projectId}/dashboard`, icon: LayoutDashboard, label: 'Dashboard' },
+    { href: `/${locale}/projects/${projectId}/workload`, icon: Users2, label: 'Workload' },
     { href: `/${locale}/projects/${projectId}/costs`, icon: DollarSign, label: 'Costs' },
     { href: `/${locale}/projects/${projectId}/risks`, icon: AlertTriangle, label: 'Risks' },
     { section: 'Team & Tools' },

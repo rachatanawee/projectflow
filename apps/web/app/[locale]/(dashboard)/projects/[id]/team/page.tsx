@@ -16,7 +16,27 @@ export default function TeamPage() {
   
   const project = mockProjectsAPI.getSync(projectId)
 
-  const roles = ['Developer', 'Business Analyst', 'Project Manager', 'Designer', 'QA Engineer']
+  const getTeamMembers = () => {
+    if (projectId === '2') {
+      // WMS Project: 1 PM + 2 SA + 3 PG
+      return [
+        { ...mockUsers[1], role: 'Project Manager' },
+        { ...mockUsers[0], role: 'System Analyst' },
+        { ...mockUsers[2], role: 'System Analyst' },
+        { ...mockUsers[3], role: 'Programmer' },
+        { ...mockUsers[4], role: 'Programmer' },
+        { id: '6', name: 'Oliver Queen', email: 'david@example.com', avatar: '👨💻', role: 'Programmer' }
+      ]
+    }
+    // Default team for other projects
+    const roles = ['Developer', 'Business Analyst', 'Project Manager', 'Designer', 'QA Engineer']
+    return mockUsers.map((user, idx) => ({
+      ...user,
+      role: roles[idx % roles.length]
+    }))
+  }
+
+  const teamMembers = getTeamMembers()
 
   return (
     <ProjectLayout projectId={projectId}>
@@ -25,7 +45,7 @@ export default function TeamPage() {
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-2xl font-bold text-gray-900">Team Members</h1>
-              <p className="text-sm text-gray-600">{project?.members || mockUsers.length} members</p>
+              <p className="text-sm text-gray-600">{teamMembers.length} members</p>
             </div>
             <Button className="bg-purple-600 hover:bg-purple-700">
               <Plus className="h-4 w-4 mr-2" />
@@ -35,17 +55,17 @@ export default function TeamPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {mockUsers.map((user, idx) => (
-            <Card key={user.id} className="hover:shadow-md transition-shadow">
+          {teamMembers.map((member, idx) => (
+            <Card key={member.id} className="hover:shadow-md transition-shadow">
               <CardHeader>
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center text-2xl">
-                    {user.avatar}
+                    {member.avatar}
                   </div>
                   <div className="flex-1">
-                    <CardTitle className="text-lg">{user.name}</CardTitle>
+                    <CardTitle className="text-lg">{member.name}</CardTitle>
                     <Badge variant="outline" className="mt-1">
-                      {roles[idx % roles.length]}
+                      {member.role}
                     </Badge>
                   </div>
                 </div>
@@ -54,7 +74,7 @@ export default function TeamPage() {
                 <div className="space-y-2 text-sm">
                   <div className="flex items-center gap-2 text-gray-600">
                     <Mail className="h-4 w-4" />
-                    <span>{user.email}</span>
+                    <span>{member.email}</span>
                   </div>
                   <div className="flex items-center gap-2 text-gray-600">
                     <Calendar className="h-4 w-4" />
