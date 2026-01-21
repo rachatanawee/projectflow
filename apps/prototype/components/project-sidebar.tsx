@@ -3,7 +3,7 @@
 import { 
   LayoutDashboard, LogOut, ChevronLeft, ChevronRight, Languages,
   GitBranch, ListTodo, FileText, DollarSign, Users2,
-  BarChart3, Users, Settings, Sparkles, Calendar, CheckSquare, AlertTriangle, BookOpen
+  BarChart3, Users, Settings, Sparkles, Calendar, CheckSquare, AlertTriangle, BookOpen, Network
 } from 'lucide-react'
 import { Button } from './ui/button'
 import { QuickSearch } from './quick-search'
@@ -50,6 +50,7 @@ export function ProjectSidebar({ collapsed, onToggle, projectId }: ProjectSideba
     { section: 'Planning' },
     { href: `/${locale}/projects/${projectId}/requirements`, icon: FileText, label: 'Requirements' },
     { href: `/${locale}/projects/${projectId}/epics`, icon: GitBranch, label: 'Epics' },
+    { href: `/${locale}/projects/${projectId}/diagrams`, icon: Network, label: 'Diagrams' },
     { section: 'Execution' },
     { href: `/${locale}/projects/${projectId}/tasks`, icon: ListTodo, label: 'Tasks' },
     { href: `/${locale}/projects/${projectId}/gantt`, icon: Calendar, label: 'Gantt Chart' },
