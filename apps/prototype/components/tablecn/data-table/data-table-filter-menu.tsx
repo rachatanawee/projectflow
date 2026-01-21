@@ -136,7 +136,7 @@ export function DataTableFilterMenu<TData>({
         filterId: generateId({ length: 8 }),
       };
 
-      debouncedSetFilters([...filters, newFilter]);
+      debouncedSetFilters([...(Array.isArray(filters) ? filters : []), newFilter]);
       setOpen(false);
 
       setTimeout(() => {
@@ -149,9 +149,9 @@ export function DataTableFilterMenu<TData>({
 
   const onFilterRemove = React.useCallback(
     (filterId: string) => {
-      const updatedFilters = filters.filter(
-        (filter) => filter.filterId !== filterId,
-      );
+      const updatedFilters = Array.isArray(filters)
+        ? filters.filter((filter) => filter.filterId !== filterId)
+        : [];
       debouncedSetFilters(updatedFilters);
       requestAnimationFrame(() => {
         triggerRef.current?.focus();
@@ -166,7 +166,7 @@ export function DataTableFilterMenu<TData>({
       updates: Partial<Omit<ExtendedColumnFilter<TData>, "filterId">>,
     ) => {
       debouncedSetFilters((prevFilters) => {
-        const updatedFilters = prevFilters.map((filter) => {
+        const updatedFilters = (Array.isArray(prevFilters) ? prevFilters : []).map((filter) => {
           if (filter.filterId === filterId) {
             return { ...filter, ...updates } as ExtendedColumnFilter<TData>;
           }
@@ -211,6 +211,7 @@ export function DataTableFilterMenu<TData>({
     (event: React.KeyboardEvent<HTMLButtonElement>) => {
       if (
         REMOVE_FILTER_SHORTCUTS.includes(event.key.toLowerCase()) &&
+        Array.isArray(filters) &&
         filters.length > 0
       ) {
         event.preventDefault();
@@ -222,7 +223,7 @@ export function DataTableFilterMenu<TData>({
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      {filters.map((filter) => (
+      {Array.isArray(filters) && filters.map((filter) => (
         <DataTableFilterItem
           key={filter.filterId}
           filter={filter}
@@ -232,7 +233,7 @@ export function DataTableFilterMenu<TData>({
           onFilterRemove={onFilterRemove}
         />
       ))}
-      {filters.length > 0 && (
+      {Array.isArray(filters) && filters.length > 0 && (
         <Button
           aria-label="Reset all filters"
           variant="outline"
@@ -248,13 +249,13 @@ export function DataTableFilterMenu<TData>({
           <Button
             aria-label="Open filter command menu"
             variant="outline"
-            size={filters.length > 0 ? "icon" : "sm"}
-            className={cn(filters.length > 0 && "size-8", "h-8 font-normal")}
+            size={Array.isArray(filters) && filters.length > 0 ? "icon" : "sm"}
+            className={cn(Array.isArray(filters) && filters.length > 0 && "size-8", "h-8 font-normal")}
             ref={triggerRef}
             onKeyDown={onTriggerKeyDown}
           >
             <ListFilter className="text-muted-foreground" />
-            {filters.length > 0 ? null : "Filter"}
+            {Array.isArray(filters) && filters.length > 0 ? null : "Filter"}
           </Button>
         </PopoverTrigger>
         <PopoverContent

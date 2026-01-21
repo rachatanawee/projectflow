@@ -7,9 +7,10 @@ module.exports = {
     exec_mode: 'fork',
     env: {
       NODE_ENV: 'production',
-      PORT: 26790,
+      PORT: 26791,
       API_URL: 'http://192.168.11.80:26791',
       HOSTNAME: '0.0.0.0',
+      NEXT_PUBLIC_BASE_PATH: '/projectflow',
     },
     error_file: './logs/err.log',
     out_file: './logs/out.log',

@@ -166,7 +166,7 @@ export function useDataTable<TData>(props: UseDataTableProps<TData>) {
   const onSortingChange = React.useCallback(
     (updaterOrValue: Updater<SortingState>) => {
       if (typeof updaterOrValue === "function") {
-        const newSorting = updaterOrValue(sorting);
+        const newSorting = updaterOrValue(Array.isArray(sorting) ? sorting : []);
         setSorting(newSorting as ExtendedColumnSort<TData>[]);
       } else {
         setSorting(updaterOrValue as ExtendedColumnSort<TData>[]);
@@ -274,7 +274,7 @@ export function useDataTable<TData>(props: UseDataTableProps<TData>) {
     pageCount,
     state: {
       pagination,
-      sorting,
+      sorting: Array.isArray(sorting) ? sorting : [],
       columnVisibility,
       rowSelection,
       columnFilters,

@@ -126,7 +126,7 @@ export function DataTableFilterList<TData>({
     if (!column) return;
 
     debouncedSetFilters([
-      ...filters,
+      ...(Array.isArray(filters) ? filters : []),
       {
         id: column.id as Extract<keyof TData, string>,
         value: "",
@@ -145,7 +145,7 @@ export function DataTableFilterList<TData>({
       updates: Partial<Omit<ExtendedColumnFilter<TData>, "filterId">>,
     ) => {
       debouncedSetFilters((prevFilters) => {
-        const updatedFilters = prevFilters.map((filter) => {
+        const updatedFilters = (Array.isArray(prevFilters) ? prevFilters : []).map((filter) => {
           if (filter.filterId === filterId) {
             return { ...filter, ...updates } as ExtendedColumnFilter<TData>;
           }
@@ -159,9 +159,9 @@ export function DataTableFilterList<TData>({
 
   const onFilterRemove = React.useCallback(
     (filterId: string) => {
-      const updatedFilters = filters.filter(
-        (filter) => filter.filterId !== filterId,
-      );
+      const updatedFilters = Array.isArray(filters)
+        ? filters.filter((filter) => filter.filterId !== filterId)
+        : [];
       void setFilters(updatedFilters);
       requestAnimationFrame(() => {
         addButtonRef.current?.focus();
@@ -204,6 +204,7 @@ export function DataTableFilterList<TData>({
     (event: React.KeyboardEvent<HTMLButtonElement>) => {
       if (
         REMOVE_FILTER_SHORTCUTS.includes(event.key.toLowerCase()) &&
+        Array.isArray(filters) &&
         filters.length > 0
       ) {
         event.preventDefault();
@@ -215,7 +216,7 @@ export function DataTableFilterList<TData>({
 
   return (
     <Sortable
-      value={filters}
+      value={Array.isArray(filters) ? filters : []}
       onValueChange={setFilters}
       getItemValue={(item) => item.filterId}
     >
@@ -229,7 +230,7 @@ export function DataTableFilterList<TData>({
           >
             <ListFilter className="text-muted-foreground" />
             Filter
-            {filters.length > 0 && (
+            {Array.isArray(filters) && filters.length > 0 && (
               <Badge
                 variant="secondary"
                 className="h-[18.24px] rounded-[3.2px] px-[5.12px] font-mono font-normal text-[10.4px]"
@@ -247,21 +248,21 @@ export function DataTableFilterList<TData>({
         >
           <div className="flex flex-col gap-1">
             <h4 id={labelId} className="font-medium leading-none">
-              {filters.length > 0 ? "Filters" : "No filters applied"}
+              {Array.isArray(filters) && filters.length > 0 ? "Filters" : "No filters applied"}
             </h4>
             <p
               id={descriptionId}
               className={cn(
                 "text-muted-foreground text-sm",
-                filters.length > 0 && "sr-only",
+                Array.isArray(filters) && filters.length > 0 && "sr-only",
               )}
             >
-              {filters.length > 0
+              {Array.isArray(filters) && filters.length > 0
                 ? "Modify filters to refine your rows."
                 : "Add filters to refine your rows."}
             </p>
           </div>
-          {filters.length > 0 ? (
+          {Array.isArray(filters) && filters.length > 0 ? (
             <SortableContent asChild>
               <ul className="flex max-h-[300px] flex-col gap-2 overflow-y-auto p-1">
                 {filters.map((filter, index) => (
@@ -289,7 +290,7 @@ export function DataTableFilterList<TData>({
             >
               Add filter
             </Button>
-            {filters.length > 0 ? (
+            {Array.isArray(filters) && filters.length > 0 ? (
               <Button
                 variant="outline"
                 size="sm"

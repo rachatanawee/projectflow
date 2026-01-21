@@ -27,6 +27,9 @@ fi
 
 echo "Build successful! Starting deployment..."
 
+echo "Creating destination folder if not exists..."
+ssh administrator@192.168.11.80 "mkdir -p /share/projectflow/apps/prototype"
+
 echo "Stopping existing application..."
 ssh administrator@192.168.11.80 "pm2 stop pf-prototype || true"
 
@@ -42,15 +45,17 @@ rsync -avz --delete .next/static/ administrator@192.168.11.80:/share/projectflow
 # 3. เอาไฟล์ Public (รูปภาพ, favicon) ไปวาง
 rsync -avz --delete public/ administrator@192.168.11.80:/share/projectflow/apps/prototype/public/
 
-# 4. เอา .env.production ไปวาง (สำหรับ build บน server)
-#rsync -avz .env.production administrator@192.168.11.80:/share/projectflow/apps/prototype/.env.production
+# 4. เอา .env.production ไปวาง (สำหรับ runtime บน server)
+if [ -f .env.production ]; then
+  rsync -avz .env.production administrator@192.168.11.80:/share/projectflow/apps/prototype/.env.production
+fi
 
 # 5. เอา ecosystem.config.cjs ไปวาง
 rsync -avz ecosystem.config.cjs administrator@192.168.11.80:/share/projectflow/apps/prototype/ecosystem.config.cjs
 
 # 6. Start/Restart the application
 echo "Starting application..."
-ssh administrator@192.168.11.80 "cd /share/projectflow/apps/prototype && pm2 delete projectflow 2>/dev/null || true && pm2 start ecosystem.config.cjs"
+ssh administrator@192.168.11.80 "cd /share/projectflow/apps/prototype && pm2 delete pf-prototype 2>/dev/null || true && pm2 start ecosystem.config.cjs"
 
 echo "Deployment completed!"
 echo "Check status: ssh administrator@192.168.11.80 'pm2 status'"
