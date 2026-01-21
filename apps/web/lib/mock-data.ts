@@ -200,7 +200,7 @@ export const mockProjects: MockProject[] = [
 ]
 
 export const mockTasks: MockTask[] = [
-  // Phase 1 - Foundation (Week 1-2)
+  // Phase 1 - Foundation (Week 1-2) - มกราคม 2026
   {
     id: '1',
     projectId: '1',
@@ -212,8 +212,8 @@ export const mockTasks: MockTask[] = [
     assigneeName: 'John Doe',
     labels: ['backend', 'security'],
     milestone: 'Phase 1',
-    dueDate: '2025-01-15',
-    startDate: '2025-01-08',
+    dueDate: '2026-01-10',
+    startDate: '2026-01-05',
     timeEstimate: 16,
     timeSpent: 14,
     epicId: '1',
@@ -230,8 +230,8 @@ export const mockTasks: MockTask[] = [
     assigneeName: 'Jane Smith',
     labels: ['frontend', 'ui'],
     milestone: 'Phase 1',
-    dueDate: '2025-01-20',
-    startDate: '2025-01-10',
+    dueDate: '2026-01-12',
+    startDate: '2026-01-06',
     timeEstimate: 24,
     timeSpent: 22,
     epicId: '1'
@@ -247,8 +247,8 @@ export const mockTasks: MockTask[] = [
     assigneeName: 'John Doe',
     labels: ['backend', 'database'],
     milestone: 'Phase 1',
-    dueDate: '2025-01-12',
-    startDate: '2025-01-08',
+    dueDate: '2026-01-08',
+    startDate: '2026-01-03',
     timeEstimate: 12,
     timeSpent: 10,
     epicId: '1'
@@ -264,10 +264,43 @@ export const mockTasks: MockTask[] = [
     assigneeName: 'Alice Johnson',
     labels: ['devops', 'ci-cd'],
     milestone: 'Phase 1',
-    dueDate: '2025-01-25',
-    startDate: '2025-01-18',
+    dueDate: '2026-01-15',
+    startDate: '2026-01-10',
     timeEstimate: 16,
     timeSpent: 8
+  },
+  {
+    id: '19',
+    projectId: '1',
+    title: 'Configure Environment Variables',
+    description: 'Setup development and production environment configurations',
+    status: 'done',
+    priority: 'high',
+    assignee: '4',
+    assigneeName: 'Alice Johnson',
+    labels: ['devops', 'config'],
+    milestone: 'Phase 1',
+    dueDate: '2026-01-14',
+    startDate: '2026-01-12',
+    timeEstimate: 8,
+    timeSpent: 6,
+    epicId: '1'
+  },
+  {
+    id: '20',
+    projectId: '1',
+    title: 'Setup Logging System',
+    description: 'Implement centralized logging with error tracking',
+    status: 'in_progress',
+    priority: 'medium',
+    assignee: '3',
+    assigneeName: 'Bob Wilson',
+    labels: ['backend', 'monitoring'],
+    milestone: 'Phase 1',
+    dueDate: '2026-01-17',
+    startDate: '2026-01-13',
+    timeEstimate: 12,
+    timeSpent: 5
   },
   
   // Phase 2 - Core Features (Week 3-4)
@@ -282,8 +315,8 @@ export const mockTasks: MockTask[] = [
     assigneeName: 'John Doe',
     labels: ['backend', 'users'],
     milestone: 'Phase 2',
-    dueDate: '2025-01-30',
-    startDate: '2025-01-22',
+    dueDate: '2026-01-25',
+    startDate: '2026-01-20',
     timeEstimate: 20,
     timeSpent: 12
   },
@@ -298,8 +331,8 @@ export const mockTasks: MockTask[] = [
     assigneeName: 'Jane Smith',
     labels: ['frontend', 'ui'],
     milestone: 'Phase 2',
-    dueDate: '2025-02-02',
-    startDate: '2025-01-25',
+    dueDate: '2026-01-27',
+    startDate: '2026-01-22',
     timeEstimate: 16,
     timeSpent: 6
   },
@@ -314,8 +347,8 @@ export const mockTasks: MockTask[] = [
     assigneeName: 'Bob Wilson',
     labels: ['backend', 'tasks'],
     milestone: 'Phase 2',
-    dueDate: '2025-02-05',
-    startDate: '2025-01-29',
+    dueDate: '2026-01-30',
+    startDate: '2026-01-25',
     timeEstimate: 24
   },
   {
@@ -329,9 +362,39 @@ export const mockTasks: MockTask[] = [
     assigneeName: 'Jane Smith',
     labels: ['frontend', 'ui'],
     milestone: 'Phase 2',
-    dueDate: '2025-02-08',
-    startDate: '2025-02-03',
+    dueDate: '2026-02-02',
+    startDate: '2026-01-28',
     timeEstimate: 20
+  },
+  {
+    id: '21',
+    projectId: '1',
+    title: 'Create Role-Based Access Control',
+    description: 'Implement RBAC for different user roles',
+    status: 'todo',
+    priority: 'high',
+    assignee: '1',
+    assigneeName: 'John Doe',
+    labels: ['backend', 'security'],
+    milestone: 'Phase 2',
+    dueDate: '2026-02-04',
+    startDate: '2026-01-30',
+    timeEstimate: 16
+  },
+  {
+    id: '22',
+    projectId: '1',
+    title: 'Build Settings Page',
+    description: 'User and project settings management interface',
+    status: 'todo',
+    priority: 'medium',
+    assignee: '2',
+    assigneeName: 'Jane Smith',
+    labels: ['frontend', 'ui'],
+    milestone: 'Phase 2',
+    dueDate: '2026-02-06',
+    startDate: '2026-02-02',
+    timeEstimate: 14
   },
   
   // Phase 3 - Advanced Features (Week 5-6)
@@ -346,8 +409,8 @@ export const mockTasks: MockTask[] = [
     assigneeName: 'Bob Wilson',
     labels: ['backend', 'payment'],
     milestone: 'Phase 3',
-    dueDate: '2025-02-15',
-    startDate: '2025-02-08',
+    dueDate: '2026-02-12',
+    startDate: '2026-02-08',
     timeEstimate: 32
   },
   {
@@ -361,8 +424,8 @@ export const mockTasks: MockTask[] = [
     assigneeName: 'Jane Smith',
     labels: ['frontend', 'charts'],
     milestone: 'Phase 3',
-    dueDate: '2025-02-18',
-    startDate: '2025-02-10',
+    dueDate: '2026-02-15',
+    startDate: '2026-02-10',
     timeEstimate: 28
   },
   {
@@ -370,14 +433,14 @@ export const mockTasks: MockTask[] = [
     projectId: '1',
     title: 'Implement Real-time Notifications',
     description: 'WebSocket-based real-time notifications',
-    status: 'todo',
+    status: 'blocked',
     priority: 'medium',
     assignee: '1',
     assigneeName: 'John Doe',
     labels: ['backend', 'websocket'],
     milestone: 'Phase 3',
-    dueDate: '2025-02-20',
-    startDate: '2025-02-12',
+    dueDate: '2026-02-18',
+    startDate: '2026-02-13',
     timeEstimate: 24
   },
   {
@@ -391,9 +454,39 @@ export const mockTasks: MockTask[] = [
     assigneeName: 'Bob Wilson',
     labels: ['backend', 'storage'],
     milestone: 'Phase 3',
-    dueDate: '2025-02-22',
-    startDate: '2025-02-15',
+    dueDate: '2026-02-20',
+    startDate: '2026-02-15',
     timeEstimate: 20
+  },
+  {
+    id: '23',
+    projectId: '1',
+    title: 'Build Analytics Dashboard',
+    description: 'Create analytics and reporting dashboard',
+    status: 'todo',
+    priority: 'medium',
+    assignee: '2',
+    assigneeName: 'Jane Smith',
+    labels: ['frontend', 'analytics'],
+    milestone: 'Phase 3',
+    dueDate: '2026-02-22',
+    startDate: '2026-02-17',
+    timeEstimate: 20
+  },
+  {
+    id: '24',
+    projectId: '1',
+    title: 'Implement Email Service',
+    description: 'Setup email notifications and templates',
+    status: 'todo',
+    priority: 'low',
+    assignee: '5',
+    assigneeName: 'Charlie Brown',
+    labels: ['backend', 'email'],
+    milestone: 'Phase 3',
+    dueDate: '2026-02-21',
+    startDate: '2026-02-18',
+    timeEstimate: 12
   },
   
   // Phase 4 - Polish & Testing (Week 7-8)
@@ -408,8 +501,8 @@ export const mockTasks: MockTask[] = [
     assigneeName: 'Charlie Brown',
     labels: ['documentation'],
     milestone: 'Phase 4',
-    dueDate: '2025-02-28',
-    startDate: '2025-02-20',
+    dueDate: '2026-02-28',
+    startDate: '2026-02-24',
     timeEstimate: 16
   },
   {
@@ -423,8 +516,8 @@ export const mockTasks: MockTask[] = [
     assigneeName: 'Alice Johnson',
     labels: ['testing', 'quality'],
     milestone: 'Phase 4',
-    dueDate: '2025-03-05',
-    startDate: '2025-02-24',
+    dueDate: '2026-03-05',
+    startDate: '2026-03-01',
     timeEstimate: 32
   },
   {
@@ -438,8 +531,8 @@ export const mockTasks: MockTask[] = [
     assigneeName: 'John Doe',
     labels: ['performance', 'optimization'],
     milestone: 'Phase 4',
-    dueDate: '2025-03-08',
-    startDate: '2025-03-01',
+    dueDate: '2026-03-08',
+    startDate: '2026-03-05',
     timeEstimate: 24
   },
   {
@@ -453,8 +546,8 @@ export const mockTasks: MockTask[] = [
     assigneeName: 'Alice Johnson',
     labels: ['security', 'testing'],
     milestone: 'Phase 4',
-    dueDate: '2025-03-12',
-    startDate: '2025-03-05',
+    dueDate: '2026-03-12',
+    startDate: '2026-03-08',
     timeEstimate: 20
   },
   {
@@ -468,8 +561,8 @@ export const mockTasks: MockTask[] = [
     assigneeName: 'Charlie Brown',
     labels: ['testing', 'uat'],
     milestone: 'Phase 4',
-    dueDate: '2025-03-15',
-    startDate: '2025-03-10',
+    dueDate: '2026-03-15',
+    startDate: '2026-03-12',
     timeEstimate: 16
   },
   {
@@ -483,9 +576,54 @@ export const mockTasks: MockTask[] = [
     assigneeName: 'Alice Johnson',
     labels: ['deployment', 'production'],
     milestone: 'Phase 4',
-    dueDate: '2025-03-20',
-    startDate: '2025-03-18',
+    dueDate: '2026-03-20',
+    startDate: '2026-03-18',
     timeEstimate: 8
+  },
+  {
+    id: '25',
+    projectId: '1',
+    title: 'Integration Testing',
+    description: 'End-to-end integration testing across all modules',
+    status: 'todo',
+    priority: 'high',
+    assignee: '4',
+    assigneeName: 'Alice Johnson',
+    labels: ['testing', 'integration'],
+    milestone: 'Phase 4',
+    dueDate: '2026-03-10',
+    startDate: '2026-03-06',
+    timeEstimate: 24
+  },
+  {
+    id: '26',
+    projectId: '1',
+    title: 'Create User Guide',
+    description: 'Write comprehensive user documentation and guides',
+    status: 'todo',
+    priority: 'medium',
+    assignee: '5',
+    assigneeName: 'Charlie Brown',
+    labels: ['documentation'],
+    milestone: 'Phase 4',
+    dueDate: '2026-03-14',
+    startDate: '2026-03-10',
+    timeEstimate: 20
+  },
+  {
+    id: '27',
+    projectId: '1',
+    title: 'Setup Monitoring & Alerts',
+    description: 'Configure production monitoring and alerting system',
+    status: 'todo',
+    priority: 'high',
+    assignee: '3',
+    assigneeName: 'Bob Wilson',
+    labels: ['devops', 'monitoring'],
+    milestone: 'Phase 4',
+    dueDate: '2026-03-17',
+    startDate: '2026-03-14',
+    timeEstimate: 16
   },
 ]
 
@@ -631,8 +769,8 @@ export const mockMilestones: MockMilestone[] = [
     projectId: '1',
     title: 'Phase 1: Foundation',
     description: 'Core infrastructure and authentication',
-    dueDate: '2025-01-25',
-    startDate: '2025-01-08',
+    dueDate: '2026-01-25',
+    startDate: '2026-01-08',
     progress: 85,
     issueCount: 4,
     completedIssues: 3
@@ -642,8 +780,8 @@ export const mockMilestones: MockMilestone[] = [
     projectId: '1',
     title: 'Phase 2: Core Features',
     description: 'User management and task system',
-    dueDate: '2025-02-08',
-    startDate: '2025-01-22',
+    dueDate: '2026-02-08',
+    startDate: '2026-01-22',
     progress: 40,
     issueCount: 4,
     completedIssues: 1
@@ -653,8 +791,8 @@ export const mockMilestones: MockMilestone[] = [
     projectId: '1',
     title: 'Phase 3: Advanced Features',
     description: 'Payment, charts, and real-time features',
-    dueDate: '2025-02-22',
-    startDate: '2025-02-08',
+    dueDate: '2026-02-22',
+    startDate: '2026-02-08',
     progress: 0,
     issueCount: 4,
     completedIssues: 0
@@ -664,8 +802,8 @@ export const mockMilestones: MockMilestone[] = [
     projectId: '1',
     title: 'Phase 4: Launch',
     description: 'Testing, optimization, and deployment',
-    dueDate: '2025-03-20',
-    startDate: '2025-02-20',
+    dueDate: '2026-03-20',
+    startDate: '2026-02-20',
     progress: 0,
     issueCount: 6,
     completedIssues: 0
