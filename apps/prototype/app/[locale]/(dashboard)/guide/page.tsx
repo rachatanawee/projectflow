@@ -6,26 +6,40 @@ import { Badge } from '@/components/ui/badge'
 import { 
   BookOpen, Users, FileText, GitBranch, ListTodo, Calendar, 
   CheckSquare, DollarSign, AlertTriangle, Sparkles, ArrowRight,
-  Target, Workflow, BarChart3, Zap, Shield, TrendingUp, Download
+  Target, Workflow, BarChart3, Zap, Shield, TrendingUp, Download, PlayCircle
 } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { useParams, useRouter } from 'next/navigation'
 
 export default function GuidePage() {
+  const params = useParams()
+  const router = useRouter()
+
   return (
     <ProjectLayout>
       <div className="min-h-screen bg-gray-50">
         {/* Header */}
         <div className="bg-white border-b">
           <div className="max-w-7xl mx-auto px-6 py-10">
-            <div className="flex items-center gap-4 mb-2">
-              <div className="bg-gray-900 p-3 rounded-lg">
-                <BookOpen className="h-7 w-7 text-white" />
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <div className="bg-gray-900 p-3 rounded-lg">
+                  <BookOpen className="h-7 w-7 text-white" />
+                </div>
+                <div>
+                  <h1 className="text-3xl font-bold text-gray-900">คู่มือการใช้งาน ProjectFlow</h1>
+                  <p className="text-gray-600 text-base mt-1">
+                    ระบบบริหารจัดการโปรเจกต์ด้วย AI และ GitLab Integration
+                  </p>
+                </div>
               </div>
-              <div>
-                <h1 className="text-3xl font-bold text-gray-900">คู่มือการใช้งาน ProjectFlow</h1>
-                <p className="text-gray-600 text-base mt-1">
-                  ระบบบริหารจัดการโปรเจกต์ด้วย AI และ GitLab Integration
-                </p>
-              </div>
+              <Button 
+                onClick={() => router.push(`/${params.locale}/guide/demo`)}
+                className="bg-purple-600 hover:bg-purple-700"
+              >
+                <PlayCircle className="h-5 w-5 mr-2" />
+                Demo Walkthrough
+              </Button>
             </div>
           </div>
         </div>

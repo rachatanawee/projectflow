@@ -6,10 +6,9 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { 
   GitBranch, Users, DollarSign, AlertTriangle, 
-  CheckCircle2, Clock, XCircle, RefreshCw
+  CheckCircle2, Clock, RefreshCw, Printer
 } from 'lucide-react'
 import { mockProjectsAPI, mockTasksAPI, mockChartData, type MockProject, type MockTask } from '@/lib/mock-data'
-import { toast } from 'sonner'
 import { ProjectLayout } from '@/components/project-layout'
 import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts'
 
@@ -52,13 +51,14 @@ export default function ProjectDashboardPage() {
     { name: 'Oliver Queen', tasks: 4, hours: 32 },
   ] : mockChartData.workloadDistribution()
   
+  // Generate stable burndown data without random values
   const burndownData = projectId === '2' ? (() => {
     const data = []
     for (let i = 0; i <= 40; i++) {
       data.push({
         day: i,
         ideal: 35 - (i * 0.875),
-        actual: 35 - (i * 0.8) + (Math.random() * 2 - 1)
+        actual: 35 - (i * 0.8) + (i % 3 === 0 ? 1 : i % 5 === 0 ? -1 : 0)
       })
     }
     return data
@@ -95,10 +95,20 @@ export default function ProjectDashboardPage() {
                 <p className="text-sm text-gray-600">{project.description}</p>
               </div>
             </div>
-            <Button variant="outline" size="sm">
-              <RefreshCw className="h-4 w-4 mr-2" />
-              Refresh
-            </Button>
+            <div className="flex gap-2">
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={() => router.push(`/${params.locale}/projects/${projectId}/dashboard/report`)}
+              >
+                <Printer className="h-4 w-4 mr-2" />
+                Print Report
+              </Button>
+              <Button variant="outline" size="sm">
+                <RefreshCw className="h-4 w-4 mr-2" />
+                Refresh
+              </Button>
+            </div>
           </div>
         </div>
 

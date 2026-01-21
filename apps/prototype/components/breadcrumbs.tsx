@@ -43,11 +43,6 @@ export function Breadcrumbs() {
 
     // If we're in a project, add project name
     if (projectId && projectName) {
-      breadcrumbs.push({
-        label: projectName,
-        href: `/${locale}/projects/${projectId}/dashboard`
-      })
-
       // Add current page
       const pathParts = pathname.split('/').filter(Boolean)
       const lastPart = pathParts[pathParts.length - 1]
@@ -68,11 +63,25 @@ export function Breadcrumbs() {
         'workload': 'Workload'
       }
 
-      if (lastPart && pageNames[lastPart]) {
+      // If we're on dashboard, just show project name
+      if (lastPart === 'dashboard') {
         breadcrumbs.push({
-          label: pageNames[lastPart],
-          href: pathname
+          label: projectName,
+          href: `/${locale}/projects/${projectId}/dashboard`
         })
+      } else {
+        // Otherwise show project name as link and current page
+        breadcrumbs.push({
+          label: projectName,
+          href: `/${locale}/projects/${projectId}/dashboard`
+        })
+        
+        if (lastPart && pageNames[lastPart]) {
+          breadcrumbs.push({
+            label: pageNames[lastPart],
+            href: pathname
+          })
+        }
       }
     }
 
@@ -94,7 +103,7 @@ export function Breadcrumbs() {
         <Home className="h-4 w-4" />
       </Link>
       {breadcrumbs.map((item, index) => (
-        <div key={item.href} className="flex items-center space-x-2">
+        <div key={`${item.href}-${index}`} className="flex items-center space-x-2">
           <ChevronRight className="h-4 w-4 text-gray-400" />
           {index === breadcrumbs.length - 1 ? (
             <span className="font-medium text-gray-900">{item.label}</span>

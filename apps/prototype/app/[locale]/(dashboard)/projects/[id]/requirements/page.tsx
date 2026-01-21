@@ -28,7 +28,60 @@ export default function RequirementsPage() {
   const projectId = params.id as string
   const locale = params.locale as string
   
-  const [transcript, setTranscript] = useState('')
+  const [transcript, setTranscript] = useState(() => {
+    // Load demo transcript by default
+    return projectId === '2' 
+      ? `[Meeting: WMS System Requirements Discussion]
+Date: Jan 15, 2026
+Attendees: PM, SA, Warehouse Manager, IT Manager
+
+PM: เรามาคุยกันเรื่อง requirements สำหรับระบบ WMS ใหม่กันครับ
+
+Warehouse Manager: ผมอยากให้มีระบบรับสินค้าเข้าคลังที่ทันสมัย ต้องสแกน barcode ได้ และระบบต้องช่วยบอกว่าควรเก็บสินค้าไว้ตำแหน่งไหน เพราะตอนนี้พนักงานต้องเดาเอาว่าจะเก็บที่ไหนดี
+
+SA: เข้าใจครับ คือต้องมี Goods Receipt Management ที่มี barcode scanning และ automatic location assignment ใช่ไหมครับ
+
+Warehouse Manager: ใช่ครับ แล้วก็ต้องมีระบบ track inventory แบบ real-time ด้วย เพราะตอนนี้เราไม่รู้ว่ามีของอยู่เท่าไหร่จริงๆ บางทีของหมดแล้วแต่ระบบยังไม่รู้
+
+IT Manager: แล้วเรื่อง mobile app ล่ะครับ พนักงานในคลังต้องใช้มือถือในการทำงาน ต้องทำงานได้แม้ไม่มี internet ด้วย
+
+SA: โอเค ต้องมี Mobile App with offline capability สำหรับ warehouse staff
+
+PM: แล้วเรื่อง picking ล่ะครับ ตอนนี้มีปัญหาอะไรไหม
+
+Warehouse Manager: มีครับ พนักงานเดินไปมาเยอะมาก ไม่มีระบบบอกเส้นทางที่ดีที่สุด อยากให้มี pick path optimization ด้วย
+
+SA: เข้าใจครับ ต้องมี Order Picking with pick path optimization
+
+IT Manager: แล้วเรื่อง integration กับ ERP เราด้วยนะครับ ต้อง sync ข้อมูล order และ inventory กับระบบ SAP ของเรา
+
+PM: ดีครับ เรามี requirements หลักๆ แล้ว ผมจะให้ SA สรุปเป็น document ครับ`
+      : `[Meeting: E-commerce Platform Requirements]
+Date: Jan 15, 2026
+Attendees: PM, SA, Product Owner, Marketing Manager
+
+PM: วันนี้เรามาคุยกัน requirements สำหรับ platform ใหม่กันครับ
+
+Product Owner: ผมอยากให้มีระบบ authentication ที่ดี ต้อง support ทั้ง email/password และ social login ด้วย เช่น Google, Facebook
+
+SA: เข้าใจครับ คือต้องมี User Authentication System ที่ support multiple login methods
+
+Marketing Manager: แล้วเรื่อง dashboard ล่ะคะ ผมต้องการดู analytics แบบ real-time เพื่อดู user behavior และ sales data
+
+SA: โอเค ต้องมี Dashboard with Real-time Analytics
+
+Product Owner: อีกอย่างคือ mobile responsive ต้องทำให้ดีมากๆ เพราะ user ส่วนใหญ่เข้าผ่าน mobile
+
+PM: เข้าใจครับ Mobile Responsive Design เป็น must have
+
+Marketing Manager: แล้วเรื่อง export data ล่ะคะ ผมต้องการ export report เป็น Excel หรือ PDF ได้
+
+SA: ได้ครับ Data Export Feature
+
+Product Owner: อีกเรื่องคือ multi-language support ต้อง support ทั้งไทยและอังกฤษ
+
+PM: ดีครับ เรามี requirements พื้นฐานแล้ว ผมจะให้ SA สรุปเป็น document ครับ`
+  })
   const [isAnalyzing, setIsAnalyzing] = useState(false)
   const [leftCollapsed, setLeftCollapsed] = useState(false)
   const [rightCollapsed, setRightCollapsed] = useState(false)

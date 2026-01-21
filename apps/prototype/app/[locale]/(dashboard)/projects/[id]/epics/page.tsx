@@ -12,6 +12,7 @@ export default function EpicsPage() {
   const params = useParams()
   const router = useRouter()
   const projectId = params.id as string
+  const locale = params.locale as string
 
   const epics = mockEpics.filter(e => e.projectId === projectId)
 
@@ -32,9 +33,14 @@ export default function EpicsPage() {
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-2xl font-bold text-gray-900">Epics</h1>
-              <p className="text-sm text-gray-600">{epics.length} epics</p>
+              <p className="text-sm text-gray-600 mt-1">
+                {epics.length} epics • Epic คือกลุ่มของ Requirements หรือ Features ขนาดใหญ่ที่สามารถแบ่งย่อยเป็น Tasks ได้หลายๆ งาน
+              </p>
             </div>
-            <Button className="bg-purple-600 hover:bg-purple-700">
+            <Button 
+              onClick={() => router.push(`/${locale}/projects/${projectId}/epics/new`)}
+              className="bg-purple-600 hover:bg-purple-700"
+            >
               <Plus className="h-4 w-4 mr-2" />
               New Epic
             </Button>

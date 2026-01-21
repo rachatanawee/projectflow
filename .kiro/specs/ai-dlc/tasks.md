@@ -99,7 +99,7 @@ The implementation is organized into 8 phases:
   - [x] Breadcrumbs navigation
   - [x] Project switcher dropdown
   - [x] Quick search in sidebar (Cmd+K)
-- [ ] 0.17 Polish responsive design and accessibility
+- [ ]* 0.17 Polish responsive design and accessibility (OPTIONAL - SKIPPED)
   - [ ] Mobile responsive layouts
   - [ ] Tablet breakpoints
   - [ ] Keyboard navigation

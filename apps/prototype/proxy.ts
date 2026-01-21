@@ -16,7 +16,7 @@ export default async function proxy(request: NextRequest) {
   }
 
   if (pathname === basePath || pathname === `${basePath}/`) {
-    return NextResponse.redirect(new URL(`${basePath}/en/projects`, request.url))
+    return NextResponse.redirect(new URL(`${basePath}/en/login`, request.url))
   }
 
   // Prototype: No authentication required
