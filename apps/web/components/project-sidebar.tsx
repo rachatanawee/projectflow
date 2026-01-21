@@ -108,6 +108,8 @@ export function ProjectSidebar({ collapsed, onToggle, projectId }: ProjectSideba
             )
           }
 
+          if (!item.href || !item.icon) return null
+          
           const Icon = item.icon
           const isActive = pathname === item.href || pathname.startsWith(item.href + '/')
           const isBackButton = (item as any).isBack

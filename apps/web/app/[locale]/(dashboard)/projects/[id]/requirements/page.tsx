@@ -34,7 +34,318 @@ export default function RequirementsPage() {
   const [rightCollapsed, setRightCollapsed] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [isSyncing, setIsSyncing] = useState(false)
-  const [requirements, setRequirements] = useState<Requirement[]>([
+  const [requirements, setRequirements] = useState<Requirement[]>(() => {
+    // Load WMS requirements if this is WMS project (id: 2)
+    if (projectId === '2') {
+      return [
+        {
+          id: 'wms-req-1',
+          title: 'Goods Receipt Management',
+          description: 'System to receive incoming goods with barcode scanning, quality inspection, and automatic location assignment',
+          priority: 'must',
+          category: 'functional',
+          epic: 'Inbound Operations',
+          acceptanceCriteria: [
+            'Scan barcode to receive goods',
+            'Auto-assign storage location based on rules',
+            'Record quality inspection results'
+          ]
+        },
+        {
+          id: 'wms-req-2',
+          title: 'Put-away Process',
+          description: 'Optimize storage location assignment and guide warehouse staff to proper locations',
+          priority: 'must',
+          category: 'functional',
+          epic: 'Inbound Operations',
+          acceptanceCriteria: [
+            'Calculate optimal storage location',
+            'Display put-away instructions on mobile device'
+          ]
+        },
+        {
+          id: 'wms-req-3',
+          title: 'Inventory Tracking',
+          description: 'Real-time inventory tracking with lot/serial number management and expiry date monitoring',
+          priority: 'must',
+          category: 'functional',
+          epic: 'Inventory Management',
+          acceptanceCriteria: [
+            'Track inventory by lot number',
+            'Alert on expiring products',
+            'Real-time stock level updates'
+          ]
+        },
+        {
+          id: 'wms-req-4',
+          title: 'Cycle Counting',
+          description: 'Automated cycle counting schedule and variance reporting',
+          priority: 'should',
+          category: 'functional',
+          epic: 'Inventory Management',
+          acceptanceCriteria: [
+            'Generate cycle count tasks automatically',
+            'Report inventory variances'
+          ]
+        },
+        {
+          id: 'wms-req-5',
+          title: 'Order Picking',
+          description: 'Multi-strategy picking (wave, batch, zone) with pick path optimization',
+          priority: 'must',
+          category: 'functional',
+          epic: 'Outbound Operations',
+          acceptanceCriteria: [
+            'Support wave picking strategy',
+            'Optimize pick path to minimize travel',
+            'Batch multiple orders for efficiency'
+          ]
+        },
+        {
+          id: 'wms-req-6',
+          title: 'Packing Station',
+          description: 'Packing verification, label printing, and shipping documentation',
+          priority: 'should',
+          category: 'functional',
+          epic: 'Outbound Operations',
+          acceptanceCriteria: [
+            'Verify picked items before packing',
+            'Print shipping labels automatically'
+          ]
+        },
+        {
+          id: 'wms-req-7',
+          title: 'Shipping Management',
+          description: 'Carrier integration, shipment tracking, and proof of delivery',
+          priority: 'should',
+          category: 'functional',
+          epic: 'Outbound Operations',
+          acceptanceCriteria: [
+            'Integrate with carrier APIs',
+            'Track shipment status'
+          ]
+        },
+        {
+          id: 'wms-req-8',
+          title: 'Returns Processing',
+          description: 'Handle product returns with inspection, restocking, or disposal workflow',
+          priority: 'could',
+          category: 'functional',
+          epic: 'Outbound Operations',
+          acceptanceCriteria: [
+            'Inspect returned items',
+            'Restock or dispose based on condition'
+          ]
+        },
+        {
+          id: 'wms-req-9',
+          title: 'Warehouse Layout Management',
+          description: 'Define zones, aisles, racks, bins with capacity and characteristics',
+          priority: 'should',
+          category: 'functional',
+          epic: 'Inbound Operations',
+          acceptanceCriteria: [
+            'Create hierarchical location structure',
+            'Define location capacity and rules'
+          ]
+        },
+        {
+          id: 'wms-req-10',
+          title: 'Barcode & RFID Support',
+          description: 'Support multiple barcode formats and RFID tag reading',
+          priority: 'must',
+          category: 'technical',
+          epic: 'Mobile Application',
+          acceptanceCriteria: [
+            'Scan 1D and 2D barcodes',
+            'Read RFID tags'
+          ]
+        },
+        {
+          id: 'wms-req-11',
+          title: 'Mobile App for Warehouse Staff',
+          description: 'Android/iOS app for all warehouse operations with offline capability',
+          priority: 'must',
+          category: 'technical',
+          epic: 'Mobile Application',
+          acceptanceCriteria: [
+            'Work offline and sync when online',
+            'Support all warehouse operations'
+          ]
+        },
+        {
+          id: 'wms-req-12',
+          title: 'Dashboard & Analytics',
+          description: 'Real-time KPI dashboard with warehouse performance metrics',
+          priority: 'should',
+          category: 'functional',
+          epic: 'Reporting & Analytics',
+          acceptanceCriteria: [
+            'Display real-time KPIs',
+            'Show warehouse utilization'
+          ]
+        },
+        {
+          id: 'wms-req-13',
+          title: 'Inventory Reports',
+          description: 'Stock level, aging, movement, and valuation reports',
+          priority: 'could',
+          category: 'functional',
+          epic: 'Reporting & Analytics',
+          acceptanceCriteria: [
+            'Generate stock aging report',
+            'Export reports to Excel/PDF'
+          ]
+        },
+        {
+          id: 'wms-req-14',
+          title: 'User & Role Management',
+          description: 'Multi-level user access control with role-based permissions',
+          priority: 'should',
+          category: 'functional',
+          epic: 'Mobile Application',
+          acceptanceCriteria: [
+            'Define custom roles and permissions',
+            'Audit user activities'
+          ]
+        },
+        {
+          id: 'wms-req-15',
+          title: 'ERP Integration',
+          description: 'Bi-directional integration with ERP systems (SAP, Oracle, etc.)',
+          priority: 'must',
+          category: 'technical',
+          epic: 'Integration & API',
+          acceptanceCriteria: [
+            'Sync orders from ERP',
+            'Send inventory updates to ERP'
+          ]
+        },
+        {
+          id: 'wms-req-16',
+          title: 'E-commerce Integration',
+          description: 'Connect with Shopify, WooCommerce, Magento for order fulfillment',
+          priority: 'should',
+          category: 'technical',
+          epic: 'Integration & API',
+          acceptanceCriteria: [
+            'Import orders from e-commerce platforms',
+            'Update order status back to platform'
+          ]
+        },
+        {
+          id: 'wms-req-17',
+          title: 'Slotting Optimization',
+          description: 'AI-based product placement optimization for picking efficiency',
+          priority: 'could',
+          category: 'functional',
+          epic: 'Inventory Management',
+          acceptanceCriteria: [
+            'Analyze pick frequency and suggest optimal locations',
+            'Generate slotting recommendations'
+          ]
+        },
+        {
+          id: 'wms-req-18',
+          title: 'Labor Management',
+          description: 'Track worker productivity, task assignment, and performance metrics',
+          priority: 'could',
+          category: 'functional',
+          epic: 'Reporting & Analytics',
+          acceptanceCriteria: [
+            'Assign tasks to workers',
+            'Track productivity metrics'
+          ]
+        },
+        {
+          id: 'wms-req-19',
+          title: 'Cross-docking',
+          description: 'Direct transfer from receiving to shipping without storage',
+          priority: 'could',
+          category: 'functional',
+          epic: 'Inbound Operations',
+          acceptanceCriteria: [
+            'Identify cross-dock eligible items',
+            'Route items directly to shipping'
+          ]
+        },
+        {
+          id: 'wms-req-20',
+          title: 'Kitting & Assembly',
+          description: 'Create product kits and perform light assembly operations',
+          priority: 'wont',
+          category: 'functional',
+          epic: 'Outbound Operations',
+          acceptanceCriteria: [
+            'Define kit components',
+            'Track kit assembly process'
+          ]
+        },
+        {
+          id: 'wms-req-21',
+          title: 'Yard Management',
+          description: 'Track trailers, dock scheduling, and yard inventory',
+          priority: 'wont',
+          category: 'functional',
+          epic: 'Inbound Operations',
+          acceptanceCriteria: [
+            'Schedule dock appointments',
+            'Track trailer locations in yard'
+          ]
+        },
+        {
+          id: 'wms-req-22',
+          title: 'Multi-warehouse Support',
+          description: 'Manage multiple warehouse locations with inventory transfer',
+          priority: 'should',
+          category: 'functional',
+          epic: 'Inventory Management',
+          acceptanceCriteria: [
+            'Configure multiple warehouses',
+            'Transfer inventory between warehouses'
+          ]
+        },
+        {
+          id: 'wms-req-23',
+          title: 'Alerts & Notifications',
+          description: 'Real-time alerts for low stock, expiring products, and exceptions',
+          priority: 'could',
+          category: 'functional',
+          epic: 'Inventory Management',
+          acceptanceCriteria: [
+            'Send low stock alerts',
+            'Notify on expiring products'
+          ]
+        },
+        {
+          id: 'wms-req-24',
+          title: 'API for Third-party Integration',
+          description: 'RESTful API for external system integration',
+          priority: 'should',
+          category: 'technical',
+          epic: 'Integration & API',
+          acceptanceCriteria: [
+            'Provide comprehensive REST API',
+            'API documentation with examples'
+          ]
+        },
+        {
+          id: 'wms-req-25',
+          title: 'Audit Trail & Compliance',
+          description: 'Complete audit trail for regulatory compliance (FDA, GMP)',
+          priority: 'should',
+          category: 'non-functional',
+          epic: 'Integration & API',
+          acceptanceCriteria: [
+            'Log all inventory transactions',
+            'Generate compliance reports'
+          ]
+        }
+      ]
+    }
+    
+    // Default requirements for other projects
+    return [
     {
       id: 'req-ui-1',
       title: 'User Authentication System',
@@ -192,9 +503,12 @@ export default function RequirementsPage() {
       priority: 'should',
       category: 'technical'
     }
-  ])
+  ]
+  })
   
-  const epics = ['User Management', 'Analytics & Reporting', 'System Infrastructure', 'Integration', 'Security & Compliance']
+  const epics = projectId === '2' 
+    ? ['Inbound Operations', 'Inventory Management', 'Outbound Operations', 'Mobile Application', 'Integration & API', 'Reporting & Analytics']
+    : ['User Management', 'Analytics & Reporting', 'System Infrastructure', 'Integration', 'Security & Compliance']
 
   const handleAnalyze = () => {
     if (!transcript.trim()) {
@@ -425,12 +739,77 @@ export default function RequirementsPage() {
             
             <div className="space-y-4">
               <div>
-                <label className="text-sm font-medium mb-2 block">Meeting Transcript</label>
+                <div className="flex items-center justify-between mb-2">
+                  <label className="text-sm font-medium">Meeting Transcript</label>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => {
+                      const demoTranscript = projectId === '2' 
+                        ? `[Meeting: WMS System Requirements Discussion]
+Date: Jan 15, 2026
+Attendees: PM, SA, Warehouse Manager, IT Manager
+
+PM: เรามาคุยกันเรื่อง requirements สำหรับระบบ WMS ใหม่กันครับ
+
+Warehouse Manager: ผมอยากให้มีระบบรับสินค้าเข้าคลังที่ทันสมัย ต้องสแกน barcode ได้ และระบบต้องช่วยบอกว่าควรเก็บสินค้าไว้ตำแหน่งไหน เพราะตอนนี้พนักงานต้องเดาเอาว่าจะเก็บที่ไหนดี
+
+SA: เข้าใจครับ คือต้องมี Goods Receipt Management ที่มี barcode scanning และ automatic location assignment ใช่ไหมครับ
+
+Warehouse Manager: ใช่ครับ แล้วก็ต้องมีระบบ track inventory แบบ real-time ด้วย เพราะตอนนี้เราไม่รู้ว่ามีของอยู่เท่าไหร่จริงๆ บางทีของหมดแล้วแต่ระบบยังไม่รู้
+
+IT Manager: แล้วเรื่อง mobile app ล่ะครับ พนักงานในคลังต้องใช้มือถือในการทำงาน ต้องทำงานได้แม้ไม่มี internet ด้วย
+
+SA: โอเค ต้องมี Mobile App with offline capability สำหรับ warehouse staff
+
+PM: แล้วเรื่อง picking ล่ะครับ ตอนนี้มีปัญหาอะไรไหม
+
+Warehouse Manager: มีครับ พนักงานเดินไปมาเยอะมาก ไม่มีระบบบอกเส้นทางที่ดีที่สุด อยากให้มี pick path optimization ด้วย
+
+SA: เข้าใจครับ ต้องมี Order Picking with pick path optimization
+
+IT Manager: แล้วเรื่อง integration กับ ERP เราด้วยนะครับ ต้อง sync ข้อมูล order และ inventory กับระบบ SAP ของเรา
+
+PM: ดีครับ เรามี requirements หลักๆ แล้ว ผมจะให้ SA สรุปเป็น document ครับ`
+                        : `[Meeting: E-commerce Platform Requirements]
+Date: Jan 15, 2026
+Attendees: PM, SA, Product Owner, Marketing Manager
+
+PM: วันนี้เรามาคุยกัน requirements สำหรับ platform ใหม่กันครับ
+
+Product Owner: ผมอยากให้มีระบบ authentication ที่ดี ต้อง support ทั้ง email/password และ social login ด้วย เช่น Google, Facebook
+
+SA: เข้าใจครับ คือต้องมี User Authentication System ที่ support multiple login methods
+
+Marketing Manager: แล้วเรื่อง dashboard ล่ะคะ ผมต้องการดู analytics แบบ real-time เพื่อดู user behavior และ sales data
+
+SA: โอเค ต้องมี Dashboard with Real-time Analytics
+
+Product Owner: อีกอย่างคือ mobile responsive ต้องทำให้ดีมากๆ เพราะ user ส่วนใหญ่เข้าผ่าน mobile
+
+PM: เข้าใจครับ Mobile Responsive Design เป็น must have
+
+Marketing Manager: แล้วเรื่อง export data ล่ะคะ ผมต้องการ export report เป็น Excel หรือ PDF ได้
+
+SA: ได้ครับ Data Export Feature
+
+Product Owner: อีกเรื่องคือ multi-language support ต้อง support ทั้งไทยและอังกฤษ
+
+PM: ดีครับ เรามี requirements พื้นฐานแล้ว ผมจะให้ SA สรุปเป็น document ครับ`
+                      setTranscript(demoTranscript)
+                      toast.success('Loaded demo transcript')
+                    }}
+                    className="text-xs text-purple-600 hover:text-purple-700"
+                  >
+                    <FileText className="h-3 w-3 mr-1" />
+                    Load Demo
+                  </Button>
+                </div>
                 <textarea
                   value={transcript}
                   onChange={(e) => setTranscript(e.target.value)}
-                  placeholder="Paste your meeting transcript here..."
-                  className="w-full h-64 p-3 border rounded-md font-mono text-sm"
+                  placeholder="Paste your meeting transcript here... (Click 'Load Demo' to see an example)"
+                  className="w-full h-[500px] p-3 border rounded-md font-mono text-sm"
                 />
               </div>
 

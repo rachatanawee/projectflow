@@ -18,13 +18,12 @@ export default function SettingsPage() {
   
   const project = mockProjectsAPI.getSync(projectId)
 
-  if (isLoading) {
+  if (!project) {
     return (
       <ProjectLayout projectId={projectId}>
         <div className="flex items-center justify-center min-h-screen">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto mb-4"></div>
-            <p className="text-gray-600">Loading settings...</p>
+            <p className="text-gray-600">Project not found</p>
           </div>
         </div>
       </ProjectLayout>

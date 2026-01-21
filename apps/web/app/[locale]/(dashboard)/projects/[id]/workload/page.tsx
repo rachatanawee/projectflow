@@ -97,7 +97,7 @@ export default function WorkloadPage() {
     if (!matchesSearch) return false
     if (filter === 'overloaded') return utilizationPercent > 90
     if (filter === 'available') return utilizationPercent < 50
-    if (filter === 'issues') return member.overdue > 0 || member.blocked > 0
+    if (filter === 'issues') return (member.overdue || 0) > 0 || (member.blocked || 0) > 0
     return true
   })
 
@@ -256,12 +256,12 @@ export default function WorkloadPage() {
                             <p className="text-sm text-gray-600">{member.role}</p>
                           </div>
                           <div className="flex gap-2">
-                            {member.overdue > 0 && (
+                            {(member.overdue || 0) > 0 && (
                               <Badge className="bg-red-100 text-red-700">
                                 {member.overdue} overdue
                               </Badge>
                             )}
-                            {member.blocked > 0 && (
+                            {(member.blocked || 0) > 0 && (
                               <Badge className="bg-orange-100 text-orange-700">
                                 {member.blocked} blocked
                               </Badge>

@@ -12,28 +12,30 @@ import {
 export default function GuidePage() {
   return (
     <ProjectLayout>
-      <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50">
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
         {/* Header */}
         <div className="bg-white border-b shadow-sm">
-          <div className="max-w-7xl mx-auto px-6 py-8">
-            <div className="flex items-center gap-3 mb-2">
-              <div className="bg-purple-500 p-2 rounded-lg">
-                <BookOpen className="h-6 w-6 text-white" />
+          <div className="max-w-7xl mx-auto px-6 py-12">
+            <div className="flex items-center gap-4 mb-3">
+              <div className="bg-gradient-to-br from-blue-600 to-indigo-600 p-3 rounded-xl shadow-lg">
+                <BookOpen className="h-7 w-7 text-white" />
               </div>
-              <h1 className="text-3xl font-bold text-gray-900">คู่มือการใช้งาน ProjectFlow</h1>
+              <div>
+                <h1 className="text-4xl font-bold text-gray-900 tracking-tight">คู่มือการใช้งาน ProjectFlow</h1>
+                <p className="text-gray-600 text-lg mt-1">
+                  ระบบบริหารจัดการโปรเจกต์ด้วย AI และ GitLab Integration
+                </p>
+              </div>
             </div>
-            <p className="text-gray-600 text-lg">
-              เรียนรู้วิธีใช้งาน ProjectFlow สำหรับการบริหารจัดการโปรเจกต์ด้วย AI
-            </p>
           </div>
         </div>
 
         <div className="max-w-7xl mx-auto px-6 py-8 space-y-8">
           {/* Executive Summary */}
-          <Card className="border-2 border-purple-200 shadow-lg">
-            <CardHeader className="bg-gradient-to-r from-purple-50 to-blue-50">
+          <Card className="border border-slate-200 shadow-xl bg-white">
+            <CardHeader className="bg-gradient-to-r from-slate-50 to-blue-50 border-b">
               <CardTitle className="flex items-center gap-2 text-2xl">
-                <Target className="h-6 w-6 text-purple-600" />
+                <Target className="h-6 w-6 text-blue-600" />
                 สรุปสำหรับผู้บริหาร
               </CardTitle>
             </CardHeader>
@@ -41,35 +43,70 @@ export default function GuidePage() {
               <div>
                 <h3 className="text-xl font-bold text-gray-900 mb-3">ProjectFlow คืออะไร?</h3>
                 <p className="text-gray-700 text-lg leading-relaxed">
-                  <span className="font-semibold text-purple-600">ProjectFlow</span> เป็นระบบบริหารจัดการโปรเจกต์ที่ขับเคลื่อนด้วย AI 
+                  <span className="font-semibold text-blue-600">ProjectFlow</span> เป็นระบบบริหารจัดการโปรเจกต์ที่ขับเคลื่อนด้วย AI 
                   ออกแบบมาเพื่อช่วยทีมพัฒนาซอฟต์แวร์ในการวางแผน ดำเนินการ และติดตามโปรเจกต์อย่างมีประสิทธิภาพ 
-                  พร้อมการเชื่อมต่อกับ GitLab CE
+                  โดยใช้ <span className="font-bold text-blue-700">GitLab CE เป็นแกนหลัก (Core)</span> ในการจัดเก็บ Requirements, Tasks และ Assignments 
+                  พร้อมการเชื่อมต่อแบบ Real-time
                 </p>
               </div>
 
+              <div className="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-xl border border-blue-200 mb-4 shadow-sm">
+                <div className="flex items-start gap-3">
+                  <GitBranch className="h-8 w-8 text-blue-700 mt-1 flex-shrink-0" />
+                  <div>
+                    <h4 className="font-bold text-blue-900 text-lg mb-2">🎯 GitLab เป็นแกนหลัก (Core System)</h4>
+                    <p className="text-blue-800 mb-3">
+                      ProjectFlow ใช้ <strong>GitLab CE</strong> เป็นระบบหลักในการจัดเก็บและจัดการข้อมูลทั้งหมด:
+                    </p>
+                    <ul className="space-y-2 text-sm text-blue-900">
+                      <li className="flex items-start gap-2">
+                        <span className="bg-blue-600 text-white px-2 py-0.5 rounded text-xs font-bold mt-0.5">REQ</span>
+                        <span><strong>Requirements</strong> → จัดเก็บเป็น GitLab Issues พร้อม label "requirement"</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="bg-emerald-600 text-white px-2 py-0.5 rounded text-xs font-bold mt-0.5">TASK</span>
+                        <span><strong>Tasks</strong> → สร้างเป็น GitLab Issues พร้อม Milestone และ Assignee</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="bg-indigo-600 text-white px-2 py-0.5 rounded text-xs font-bold mt-0.5">ASSIGN</span>
+                        <span><strong>Assignments</strong> → มอบหมายงานผ่าน GitLab Assignee และ Due Date</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="bg-amber-600 text-white px-2 py-0.5 rounded text-xs font-bold mt-0.5">SYNC</span>
+                        <span><strong>Real-time Sync</strong> → อัพเดทสถานะอัตโนมัติจาก GitLab</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-green-50 p-5 rounded-lg border-2 border-green-200">
+                <div className="bg-gradient-to-br from-emerald-50 to-teal-50 p-5 rounded-xl border border-emerald-200 shadow-sm">
                   <div className="flex items-center gap-2 mb-3">
-                    <TrendingUp className="h-6 w-6 text-green-600" />
+                    <TrendingUp className="h-6 w-6 text-emerald-600" />
                     <h4 className="font-bold text-gray-900">ประโยชน์ที่ได้รับ</h4>
                   </div>
                   <ul className="space-y-2 text-sm text-gray-700">
                     <li className="flex items-start gap-2">
-                      <ArrowRight className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                      <span><strong>ลดเวลาวางแผน 60%</strong> ด้วย AI Task Generation</span>
+                      <ArrowRight className="h-4 w-4 text-emerald-600 mt-0.5 flex-shrink-0" />
+                      <span><strong>ลดความซ้ำซ้อน</strong> ระหว่าง Requirements, Tasks และ Tests ด้วยการเชื่อมโยงผ่าน GitLab</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <ArrowRight className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                      <span><strong>เพิ่มความแม่นยำ</strong>ในการประมาณการและจัดสรรทรัพยากร</span>
+                      <ArrowRight className="h-4 w-4 text-emerald-600 mt-0.5 flex-shrink-0" />
+                      <span><strong>เพิ่มความชัดเจน</strong> ด้วย Acceptance Criteria ที่เชื่อมโยงกับ Requirements และ Test Cases</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <ArrowRight className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                      <span><strong>ติดตามแบบ Real-time</strong> ลดความเสี่ยงในโปรเจกต์</span>
+                      <ArrowRight className="h-4 w-4 text-emerald-600 mt-0.5 flex-shrink-0" />
+                      <span><strong>Traceability</strong> ติดตามได้ว่า Requirement ไหนถูกแปลงเป็น Task และ Test อะไรบ้าง</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <ArrowRight className="h-4 w-4 text-emerald-600 mt-0.5 flex-shrink-0" />
+                      <span><strong>ลดเวลาวางแผน 60%</strong> ด้วย AI Task Generation และ Single Source of Truth</span>
                     </li>
                   </ul>
                 </div>
 
-                <div className="bg-blue-50 p-5 rounded-lg border-2 border-blue-200">
+                <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-5 rounded-xl border border-blue-200 shadow-sm">
                   <div className="flex items-center gap-2 mb-3">
                     <Users className="h-6 w-6 text-blue-600" />
                     <h4 className="font-bold text-gray-900">ผู้ใช้งานหลัก</h4>
@@ -92,18 +129,18 @@ export default function GuidePage() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-purple-50 p-4 rounded-lg border border-purple-200 text-center">
-                  <Sparkles className="h-10 w-10 text-purple-600 mx-auto mb-2" />
+                <div className="bg-gradient-to-br from-indigo-50 to-purple-50 p-5 rounded-xl border border-indigo-200 text-center shadow-sm hover:shadow-md transition-shadow">
+                  <Sparkles className="h-10 w-10 text-indigo-600 mx-auto mb-2" />
                   <h3 className="font-semibold text-gray-900 mb-1">AI-Powered</h3>
                   <p className="text-sm text-gray-600">สร้าง Tasks และประมาณการอัตโนมัติ</p>
                 </div>
-                <div className="bg-blue-50 p-4 rounded-lg border border-blue-200 text-center">
+                <div className="bg-gradient-to-br from-blue-50 to-cyan-50 p-5 rounded-xl border border-blue-200 text-center shadow-sm hover:shadow-md transition-shadow">
                   <GitBranch className="h-10 w-10 text-blue-600 mx-auto mb-2" />
                   <h3 className="font-semibold text-gray-900 mb-1">GitLab Integration</h3>
                   <p className="text-sm text-gray-600">เชื่อมต่อกับ GitLab CE แบบ Seamless</p>
                 </div>
-                <div className="bg-green-50 p-4 rounded-lg border border-green-200 text-center">
-                  <BarChart3 className="h-10 w-10 text-green-600 mx-auto mb-2" />
+                <div className="bg-gradient-to-br from-emerald-50 to-teal-50 p-5 rounded-xl border border-emerald-200 text-center shadow-sm hover:shadow-md transition-shadow">
+                  <BarChart3 className="h-10 w-10 text-emerald-600 mx-auto mb-2" />
                   <h3 className="font-semibold text-gray-900 mb-1">Real-time Monitoring</h3>
                   <p className="text-sm text-gray-600">ติดตามความคืบหน้าแบบ Real-time</p>
                 </div>
@@ -112,10 +149,10 @@ export default function GuidePage() {
           </Card>
 
           {/* Workflow */}
-          <Card className="border-2 border-blue-200 shadow-lg">
-            <CardHeader className="bg-gradient-to-r from-blue-50 to-purple-50">
+          <Card className="border border-slate-200 shadow-xl bg-white">
+            <CardHeader className="bg-gradient-to-r from-slate-50 to-indigo-50 border-b">
               <CardTitle className="flex items-center gap-2 text-2xl">
-                <Workflow className="h-6 w-6 text-blue-600" />
+                <Workflow className="h-6 w-6 text-indigo-600" />
                 ขั้นตอนการทำงาน (Workflow)
               </CardTitle>
             </CardHeader>
@@ -136,29 +173,29 @@ export default function GuidePage() {
                 {
                   num: 2,
                   color: 'blue',
-                  title: 'สร้าง Tasks ด้วย AI',
+                  title: 'สร้าง Tasks ด้วย AI → GitLab',
                   role: 'PM',
-                  desc: 'ใช้ AI สร้าง Tasks อัตโนมัติ',
-                  details: 'PM ใช้ AI Task Generator เพื่อสร้าง Tasks จาก Requirements โดยอัตโนมัติ พร้อมประมาณการเวลา',
+                  desc: 'ใช้ AI สร้าง Tasks อัตโนมัติและ Submit ไปยัง GitLab',
+                  details: 'PM ใช้ AI Task Generator เพื่อสร้าง Tasks จาก Requirements โดยอัตโนมัติ พร้อมประมาณการเวลา จากนั้น Submit ไปยัง GitLab เพื่อสร้าง Issues และ Milestones',
                   steps: [
                     'ใส่ Requirements ที่ต้องการพัฒนา',
                     'กำหนด Sprint Start Date และ Duration',
                     'AI สร้าง Tasks พร้อมประมาณการ',
                     'ปรับแต่งแบบ Iterative',
-                    'Review และ Submit ไปยัง GitLab'
+                    '✅ Submit to GitLab → สร้าง Issues + Milestones + Assignees'
                   ]
                 },
                 {
                   num: 3,
                   color: 'green',
-                  title: 'ขั้นตอนดำเนินการ (Execution)',
+                  title: 'ขั้นตอนดำเนินการ (Execution) บน GitLab',
                   role: 'Development Team',
-                  desc: 'ทำงานและติดตามความคืบหน้า',
-                  details: 'ทีมพัฒนาทำงานตาม Tasks ที่ได้รับมอบหมาย และอัพเดทสถานะผ่านระบบ',
+                  desc: 'ทำงานตาม GitLab Issues และอัพเดทสถานะ',
+                  details: 'ทีมพัฒนาทำงานตาม GitLab Issues ที่ได้รับมอบหมาย อัพเดทสถานะผ่าน GitLab และระบบจะ Sync อัตโนมัติ',
                   items: [
-                    { icon: ListTodo, title: 'Tasks', desc: 'จัดการและอัพเดทสถานะงาน' },
-                    { icon: Calendar, title: 'Gantt Chart', desc: 'แสดง Timeline และ Dependencies' },
-                    { icon: CheckSquare, title: 'Acceptance', desc: 'ติดตาม Acceptance Criteria' }
+                    { icon: ListTodo, title: 'Tasks (GitLab Issues)', desc: 'ทำงานและอัพเดทสถานะใน GitLab' },
+                    { icon: Calendar, title: 'Gantt Chart', desc: 'แสดง Timeline จาก GitLab Milestones' },
+                    { icon: CheckSquare, title: 'Acceptance', desc: 'ติดตาม Acceptance Criteria จาก Issues' }
                   ]
                 },
                 {
@@ -226,10 +263,10 @@ export default function GuidePage() {
           </Card>
 
           {/* Key Features */}
-          <Card className="border-2 border-green-200 shadow-lg">
-            <CardHeader className="bg-gradient-to-r from-green-50 to-blue-50">
+          <Card className="border border-slate-200 shadow-xl bg-white">
+            <CardHeader className="bg-gradient-to-r from-slate-50 to-emerald-50 border-b">
               <CardTitle className="flex items-center gap-2 text-2xl">
-                <Sparkles className="h-6 w-6 text-green-600" />
+                <Sparkles className="h-6 w-6 text-emerald-600" />
                 ฟีเจอร์หลัก (Key Features)
               </CardTitle>
             </CardHeader>
@@ -253,9 +290,9 @@ export default function GuidePage() {
                   {
                     icon: GitBranch,
                     color: 'blue',
-                    title: 'GitLab Integration',
-                    desc: 'เชื่อมต่อกับ GitLab CE แบบ Seamless สำหรับ Issue Tracking และ Version Control',
-                    benefits: ['Sync Tasks กับ GitLab Issues', 'Auto-update Status จาก GitLab', 'Link กับ Merge Requests']
+                    title: 'GitLab Integration (Core)',
+                    desc: 'GitLab CE เป็นแกนหลักในการจัดเก็บ Requirements, Tasks และ Assignments แบบ Real-time',
+                    benefits: ['Requirements → GitLab Issues (label: requirement)', 'Tasks → GitLab Issues + Milestones', 'Auto-sync Status จาก GitLab', 'Link กับ Merge Requests และ Commits']
                   },
                   {
                     icon: Calendar,
@@ -313,10 +350,10 @@ export default function GuidePage() {
           </Card>
 
           {/* Getting Started */}
-          <Card className="border-2 border-indigo-200 shadow-lg">
-            <CardHeader className="bg-gradient-to-r from-indigo-50 to-purple-50">
+          <Card className="border border-slate-200 shadow-xl bg-white">
+            <CardHeader className="bg-gradient-to-r from-slate-50 to-blue-50 border-b">
               <CardTitle className="flex items-center gap-2 text-2xl">
-                <Zap className="h-6 w-6 text-indigo-600" />
+                <Zap className="h-6 w-6 text-blue-600" />
                 เริ่มต้นใช้งาน (Getting Started)
               </CardTitle>
             </CardHeader>
@@ -345,9 +382,9 @@ export default function GuidePage() {
                 {
                   num: 3,
                   color: 'blue',
-                  title: 'สร้าง Tasks ด้วย AI',
-                  desc: 'ใช้ AI Task Generator ในหน้า Tasks เพื่อสร้าง Tasks จาก Requirements อัตโนมัติ',
-                  details: ['คลิก Generate with AI', 'Copy Requirements จากหน้า Requirements', 'กำหนด Sprint Start Date และ Duration', 'Review และ Submit to GitLab']
+                  title: 'สร้าง Tasks ด้วย AI และ Submit to GitLab',
+                  desc: 'ใช้ AI Task Generator ในหน้า Tasks เพื่อสร้าง Tasks จาก Requirements อัตโนมัติ แล้ว Submit ไปยัง GitLab',
+                  details: ['คลิก Generate with AI', 'Copy Requirements จากหน้า Requirements', 'กำหนด Sprint Start Date และ Duration', 'Review Tasks ที่ AI สร้างให้', '✅ Submit to GitLab → สร้าง Issues, Milestones, Assignees']
                 },
                 {
                   num: 4,
@@ -378,10 +415,10 @@ export default function GuidePage() {
           </Card>
 
           {/* Support */}
-          <Card className="border-2 border-gray-200 shadow-lg">
-            <CardHeader className="bg-gradient-to-r from-gray-50 to-gray-100">
+          <Card className="border border-slate-200 shadow-xl bg-white">
+            <CardHeader className="bg-gradient-to-r from-slate-50 to-slate-100 border-b">
               <CardTitle className="flex items-center gap-2 text-2xl">
-                <BookOpen className="h-6 w-6 text-gray-600" />
+                <BookOpen className="h-6 w-6 text-slate-600" />
                 ต้องการความช่วยเหลือ?
               </CardTitle>
             </CardHeader>
