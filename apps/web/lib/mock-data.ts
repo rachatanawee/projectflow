@@ -631,8 +631,8 @@ export const mockRequirements: MockRequirement[] = [
   {
     id: '1',
     projectId: '1',
-    title: 'User Authentication',
-    description: 'Users must be able to register, login, and manage their accounts securely',
+    title: 'User Authentication System',
+    description: 'Users must be able to register, login, and logout securely using email/password or social authentication (Google, Facebook, GitHub)',
     priority: 'critical',
     status: 'in_progress',
     owner: 'John Doe',
@@ -642,31 +642,38 @@ export const mockRequirements: MockRequirement[] = [
       {
         id: 'ac1',
         requirementId: '1',
-        text: 'Users can register with email and password',
+        text: 'User can register with email and password',
         status: 'passed',
         testCases: ['tc1', 'tc2']
       },
       {
         id: 'ac2',
         requirementId: '1',
-        text: 'Users can login with valid credentials',
+        text: 'User can login with valid credentials',
         status: 'passed',
         testCases: ['tc3']
       },
       {
         id: 'ac3',
         requirementId: '1',
-        text: 'Users can reset forgotten passwords',
+        text: 'User can logout successfully',
         status: 'in_progress',
-        testCases: ['tc4']
+        testCases: []
+      },
+      {
+        id: 'ac4',
+        requirementId: '1',
+        text: 'Social login works for Google, Facebook, GitHub',
+        status: 'not_started',
+        testCases: []
       }
     ]
   },
   {
     id: '2',
     projectId: '1',
-    title: 'Product Catalog',
-    description: 'Display products with search, filter, and sort capabilities',
+    title: 'Password Reset Functionality',
+    description: 'Users should be able to reset their password via email verification link with token expiration',
     priority: 'high',
     status: 'approved',
     owner: 'Jane Smith',
@@ -674,16 +681,64 @@ export const mockRequirements: MockRequirement[] = [
     linkedIssues: ['2'],
     acceptanceCriteria: [
       {
-        id: 'ac4',
+        id: 'ac5',
         requirementId: '2',
-        text: 'Products display with images, prices, and descriptions',
+        text: 'User receives reset email within 5 minutes',
+        status: 'in_progress',
+        testCases: ['tc4']
+      },
+      {
+        id: 'ac6',
+        requirementId: '2',
+        text: 'Reset link expires after 1 hour',
         status: 'not_started',
         testCases: []
       },
       {
-        id: 'ac5',
+        id: 'ac7',
         requirementId: '2',
-        text: 'Users can search products by name or category',
+        text: 'User can set new password successfully',
+        status: 'not_started',
+        testCases: []
+      }
+    ]
+  },
+  {
+    id: '3',
+    projectId: '1',
+    title: 'Dashboard with Analytics',
+    description: 'Display key metrics and charts showing user activity, sales data, and performance indicators with real-time updates',
+    priority: 'high',
+    status: 'draft',
+    owner: 'Bob Wilson',
+    category: 'Features',
+    linkedIssues: [],
+    acceptanceCriteria: [
+      {
+        id: 'ac8',
+        requirementId: '3',
+        text: 'Dashboard loads within 2 seconds',
+        status: 'not_started',
+        testCases: []
+      },
+      {
+        id: 'ac9',
+        requirementId: '3',
+        text: 'Charts update in real-time',
+        status: 'not_started',
+        testCases: []
+      },
+      {
+        id: 'ac10',
+        requirementId: '3',
+        text: 'All metrics are accurate',
+        status: 'not_started',
+        testCases: []
+      },
+      {
+        id: 'ac11',
+        requirementId: '3',
+        text: 'Responsive on mobile devices',
         status: 'not_started',
         testCases: []
       }

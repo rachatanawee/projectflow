@@ -45,16 +45,21 @@ export function ProjectSidebar({ collapsed, onToggle, projectId }: ProjectSideba
 
   const menuItems = projectId ? [
     { href: `/${locale}/projects`, icon: GitBranch, label: '← All Projects', isBack: true },
-    { href: `/${locale}/projects/${projectId}/dashboard`, icon: LayoutDashboard, label: 'Dashboard' },
-    { href: `/${locale}/projects/${projectId}/tasks`, icon: ListTodo, label: 'Tasks' },
-    { href: `/${locale}/projects/${projectId}/gantt`, icon: Calendar, label: 'Gantt Chart' },
+    { section: 'Planning' },
     { href: `/${locale}/projects/${projectId}/requirements`, icon: FileText, label: 'Requirements' },
     { href: `/${locale}/projects/${projectId}/epics`, icon: GitBranch, label: 'Epics' },
+    { section: 'Execution' },
+    { href: `/${locale}/projects/${projectId}/tasks`, icon: ListTodo, label: 'Tasks' },
+    { href: `/${locale}/projects/${projectId}/gantt`, icon: Calendar, label: 'Gantt Chart' },
+    { href: `/${locale}/projects/${projectId}/acceptance`, icon: CheckSquare, label: 'Acceptance' },
+    { section: 'Monitoring' },
+    { href: `/${locale}/projects/${projectId}/dashboard`, icon: LayoutDashboard, label: 'Dashboard' },
     { href: `/${locale}/projects/${projectId}/costs`, icon: DollarSign, label: 'Costs' },
     { href: `/${locale}/projects/${projectId}/risks`, icon: AlertTriangle, label: 'Risks' },
+    { section: 'Team & Tools' },
     { href: `/${locale}/projects/${projectId}/team`, icon: Users, label: 'Team' },
     { href: `/${locale}/projects/${projectId}/ai`, icon: Sparkles, label: 'AI Tools' },
-    { href: `/${locale}/projects/${projectId}/acceptance`, icon: CheckSquare, label: 'Acceptance' },
+    { section: 'Settings' },
     { href: `/${locale}/projects/${projectId}/settings`, icon: Settings, label: 'Settings' },
   ] : [
     { href: `/${locale}/projects`, icon: GitBranch, label: 'Projects' },
@@ -89,6 +94,16 @@ export function ProjectSidebar({ collapsed, onToggle, projectId }: ProjectSideba
       {/* Navigation */}
       <nav className="flex-1 space-y-1 p-2 overflow-y-auto">
         {menuItems.map((item, index) => {
+          if ((item as any).section) {
+            return !collapsed ? (
+              <div key={index} className="px-3 pt-4 pb-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                {(item as any).section}
+              </div>
+            ) : (
+              <div key={index} className="border-t my-2"></div>
+            )
+          }
+
           const Icon = item.icon
           const isActive = pathname === item.href || pathname.startsWith(item.href + '/')
           const isBackButton = (item as any).isBack

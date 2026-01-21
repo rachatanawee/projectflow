@@ -1,7 +1,6 @@
 'use client'
 
 import { ProjectSidebar } from './project-sidebar'
-import { PageTransition } from './page-transition'
 import { useState } from 'react'
 
 interface ProjectLayoutProps {
@@ -24,7 +23,7 @@ export function ProjectLayout({ children, projectId }: ProjectLayoutProps) {
           collapsed ? 'ml-16' : 'ml-64'
         }`}
       >
-        <PageTransition>{children}</PageTransition>
+        {children}
       </main>
     </div>
   )

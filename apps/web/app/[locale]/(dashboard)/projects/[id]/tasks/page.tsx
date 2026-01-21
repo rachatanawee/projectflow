@@ -26,7 +26,7 @@ import {
 } from '@/components/ui/select'
 import { 
   Search, CheckCircle2, Clock, Circle, XCircle,
-  Calendar, User, Sparkles, Trash2
+  Calendar, User, Sparkles, Trash2, GitBranch
 } from 'lucide-react'
 import { mockTasksAPI, type MockTask } from '@/lib/mock-data'
 import { toast } from 'sonner'
@@ -64,6 +64,7 @@ export default function TasksPage() {
   
   // Review Dialog
   const [showReviewDialog, setShowReviewDialog] = useState(false)
+  const [isSyncing, setIsSyncing] = useState(false)
 
   const filteredTasks = tasks.filter(task => {
     const matchesSearch = task.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -175,6 +176,14 @@ export default function TasksPage() {
     setShowReviewDialog(false)
     setGeneratedTasks([])
     setChatHistory([])
+  }
+
+  const handleSyncGitLab = async () => {
+    setIsSyncing(true)
+    setTimeout(() => {
+      toast.success('Synced 12 issues from GitLab')
+      setIsSyncing(false)
+    }, 1500)
   }
 
   const handleDeleteTask = (index: number) => {
@@ -343,15 +352,26 @@ export default function TasksPage() {
                   {filteredTasks.length} total
                 </p>
               </div>
-              {generatedTasks.length > 0 && (
+              <div className="flex gap-2">
                 <Button
-                  onClick={() => setShowReviewDialog(true)}
+                  onClick={handleSyncGitLab}
+                  disabled={isSyncing}
                   size="sm"
-                  className="bg-purple-600 hover:bg-purple-700"
+                  variant="outline"
                 >
-                  Review & Submit ({generatedTasks.length})
+                  <GitBranch className="h-3 w-3 mr-1" />
+                  {isSyncing ? 'Syncing...' : 'Sync GitLab'}
                 </Button>
-              )}
+                {generatedTasks.length > 0 && (
+                  <Button
+                    onClick={() => setShowReviewDialog(true)}
+                    size="sm"
+                    className="bg-purple-600 hover:bg-purple-700"
+                  >
+                    Review & Submit ({generatedTasks.length})
+                  </Button>
+                )}
+              </div>
             </div>
 
             <div className="flex gap-2">
