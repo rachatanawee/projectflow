@@ -6,6 +6,7 @@ import {
   BarChart3, Users, Settings, Sparkles, Calendar, CheckSquare, AlertTriangle, BookOpen
 } from 'lucide-react'
 import { Button } from './ui/button'
+import { QuickSearch } from './quick-search'
 import Link from 'next/link'
 import { useParams, usePathname, useRouter } from 'next/navigation'
 import { useState, useEffect } from 'react'
@@ -94,6 +95,13 @@ export function ProjectSidebar({ collapsed, onToggle, projectId }: ProjectSideba
           {collapsed ? <ChevronRight className="h-5 w-5" /> : <ChevronLeft className="h-5 w-5" />}
         </Button>
       </div>
+
+      {/* Quick Search */}
+      {!collapsed && projectId && (
+        <div className="p-2 border-b">
+          <QuickSearch />
+        </div>
+      )}
 
       {/* Navigation */}
       <nav className="flex-1 space-y-1 p-2 overflow-y-auto">
